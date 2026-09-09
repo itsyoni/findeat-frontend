@@ -1,6 +1,6 @@
 import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import { router } from "expo-router";
+import { Link } from "expo-router";
 import { StarIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";
 import { TouchableOpacity, View } from "react-native";
@@ -26,14 +26,13 @@ export default function ReviewFeedEmptyState() {
         {t("emptyReviewsBody")}
       </Text>
 
-      <TouchableOpacity
-        onPress={() => router.push("/create/review")}
-        className="mt-6 rounded-xl bg-ink px-7 py-3.5 dark:bg-white"
-      >
-        <Text className="font-bold text-white dark:text-black">
-          {t("writeFirstReview")}
-        </Text>
-      </TouchableOpacity>
+      <Link href="/create/review" push asChild>
+        <TouchableOpacity className="mt-6 rounded-xl bg-ink px-7 py-3.5 dark:bg-white">
+          <Text className="font-bold text-white dark:text-black">
+            {t("writeFirstReview")}
+          </Text>
+        </TouchableOpacity>
+      </Link>
     </View>
   );
 }

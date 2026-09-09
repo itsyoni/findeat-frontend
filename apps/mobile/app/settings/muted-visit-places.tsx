@@ -8,10 +8,10 @@ import { api } from "@/lib/api";
 import { refreshVisitGeofences } from "@/lib/visitDetection/manager";
 import { setLocallyMutedVisitRestaurant } from "@/lib/visitDetection/storage";
 import type { MutedVisitRestaurant } from "@findeat/types";
-import { useFocusEffect } from "expo-router";
+import { Redirect, useFocusEffect } from "expo-router";
 import { MapPinIcon } from "phosphor-react-native";
 import { useCallback, useState } from "react";
-import { ScrollView, TouchableOpacity, View } from "react-native";
+import { Platform, ScrollView, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -25,6 +25,7 @@ export default function MutedVisitPlacesScreen() {
 
   useFocusEffect(
     useCallback(() => {
+      if (Platform.OS === "android") return;
       let active = true;
       setLoading(true);
       void api.restaurants
@@ -53,7 +54,7 @@ export default function MutedVisitPlacesScreen() {
         api.restaurants.unmuteVisitRestaurant(restaurantId),
         setLocallyMutedVisitRestaurant(user.id, restaurantId, false),
       ]);
-      await refreshVisitGeofences(user.id, true);
+      await refreshVisitGeofences(user.id, { force: true, reason: "unmute" });
     } catch (error) {
       console.warn("Could not unmute visit place", error);
       setItems(await api.restaurants.mutedVisitRestaurants());
@@ -61,6 +62,8 @@ export default function MutedVisitPlacesScreen() {
       setWorkingId(null);
     }
   }
+
+  if (Platform.OS === "android") return <Redirect href="/settings" />;
 
   return (
     <SafeAreaView

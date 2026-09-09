@@ -2,6 +2,7 @@ import Text from "@/components/common/AppText";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
+import { getSharedForegroundLocation } from "@/lib/location/foregroundLocation";
 import type { ActiveCountry } from "@findeat/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQueryClient } from "@tanstack/react-query";
@@ -65,11 +66,12 @@ export function ActiveCountryProvider({ children }: { children: ReactNode }) {
     if (!user) return;
     const permission = await Location.getForegroundPermissionsAsync();
     if (!permission.granted) return;
-    const position =
-      (await Location.getLastKnownPositionAsync({ maxAge: 60 * 60 * 1000 })) ??
-      (await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      }));
+    const locationResult = await getSharedForegroundLocation({
+      maxAge: 60 * 60 * 1000,
+      currentOptions: { accuracy: Location.Accuracy.Balanced },
+    });
+    if (!locationResult) return;
+    const position = locationResult.location;
     const result = (
       await Location.reverseGeocodeAsync({
         latitude: position.coords.latitude,

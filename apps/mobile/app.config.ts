@@ -15,6 +15,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 
   const isDevelopment = variant === "development";
   const isPreview = variant === "preview";
+  const visitDetectionDiagnosticsInspectorEnabled =
+    isDevelopment ||
+    isPreview ||
+    process.env.EXPO_PUBLIC_VISIT_DETECTION_DIAGNOSTICS_UI === "true";
 
   const name = isDevelopment
     ? "FindEat Dev"
@@ -47,6 +51,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     extra: {
       ...config.extra,
       appVariant: variant,
+      visitDetectionDiagnosticsInspectorEnabled,
     },
 
     name,

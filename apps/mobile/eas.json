@@ -42,6 +42,14 @@
           "EAS_GRADLE_CACHE": "1"
         }
       }
+    },
+    "visit-diagnostics-testflight": {
+      "extends": "production",
+      "environment": "production",
+      "env": {
+        "APP_VARIANT": "production",
+        "EXPO_PUBLIC_VISIT_DETECTION_DIAGNOSTICS_UI": "true"
+      }
     }
   },
   "submit": {

@@ -6,6 +6,7 @@ import {
 } from "@/hooks/useNotifications";
 import { API_URL, api } from "@/lib/api";
 import { visitReminderRoute } from "@/lib/visitDetection/routing";
+import { isVisitDetectionSupported } from "@/lib/visitDetection/platform";
 import type { AppNotification, NotificationsPage } from "@findeat/types";
 import { InfiniteData, useQueryClient } from "@tanstack/react-query";
 import { router, usePathname, useRootNavigationState } from "expo-router";
@@ -139,7 +140,8 @@ Notifications.setNotificationHandler({
   handleNotification: async (notification) => {
     const notificationType = notification.request.content.data?.type;
     const isLocalReminder =
-      notificationType === "RESTAURANT_VISIT_REMINDER" ||
+      (notificationType === "RESTAURANT_VISIT_REMINDER" &&
+        isVisitDetectionSupported(Platform.OS)) ||
       notificationType === "TRIP_PLAN_REMINDER";
     return {
       shouldPlaySound: isLocalReminder,
@@ -176,7 +178,9 @@ async function hydrateNotificationActor(item: AppNotification) {
 
 function openPushData(data?: Record<string, unknown>) {
   if (!data) return;
-  const visitRoute = visitReminderRoute(data);
+  const visitRoute = isVisitDetectionSupported(Platform.OS)
+    ? visitReminderRoute(data)
+    : null;
   const conversationId = stringPushValue(data.conversationId);
   const postId = stringPushValue(data.postId);
   const commentId = stringPushValue(data.commentId);
@@ -273,6 +277,8 @@ export function NotificationProvider({
     if (authIsLoading) return;
 
     if (!userId) {
+      // Clearing queued navigation when authentication ends is intentional.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPendingPushData(null);
       return;
     }

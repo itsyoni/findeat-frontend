@@ -17,9 +17,9 @@ import {
 import { isVisitCandidateActionable } from "@/lib/visitDetection/visitCandidateLogic";
 import type { Restaurant, RestaurantVisitCandidate } from "@findeat/types";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { TouchableOpacity, View } from "react-native";
+import { Platform, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
   ClockCounterClockwiseIcon,
@@ -44,6 +44,10 @@ export default function VisitReminderScreen() {
   const [working, setWorking] = useState(false);
 
   useEffect(() => {
+    if (Platform.OS === "android") {
+      const frame = requestAnimationFrame(() => setLoading(false));
+      return () => cancelAnimationFrame(frame);
+    }
     if (!user?.id || !restaurantId || !visitCandidateId) {
       const frame = requestAnimationFrame(() => setLoading(false));
       return () => cancelAnimationFrame(frame);
@@ -72,6 +76,8 @@ export default function VisitReminderScreen() {
   }, [restaurantId, user?.id, visitCandidateId]);
 
   const actionable = isVisitCandidateActionable(candidate);
+
+  if (Platform.OS === "android") return <Redirect href="/(tabs)" />;
 
   function close() {
     if (router.canGoBack()) router.back();
@@ -106,7 +112,7 @@ export default function VisitReminderScreen() {
     await finishVisitCandidate(user.id, candidate.id, "DISMISSED");
     try {
       await api.restaurants.muteVisitRestaurant(candidate.restaurantId);
-      await refreshVisitGeofences(user.id, true);
+      await refreshVisitGeofences(user.id, { force: true, reason: "mute" });
     } catch (error) {
       console.warn("Could not sync muted visit place", error);
     }

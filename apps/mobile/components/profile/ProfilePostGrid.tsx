@@ -1,4 +1,5 @@
 import { Post, PostType } from "@findeat/types/post";
+import { Link } from "expo-router";
 import { Pressable, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
 import Text from "../common/AppText";
@@ -17,7 +18,7 @@ type Props = {
   posts: Post[];
   type: PostType;
   onPressPost: (postId: string) => void;
-  onCreatePost?: () => void;
+  canCreatePost?: boolean;
   loading?: boolean;
 };
 
@@ -105,7 +106,7 @@ export default function ProfilePostGrid({
   posts,
   type,
   onPressPost,
-  onCreatePost,
+  canCreatePost = false,
   loading = false,
 }: Props) {
   const { t } = useTranslation("profile");
@@ -133,6 +134,7 @@ export default function ProfilePostGrid({
   if (profilePosts.length === 0) {
     const isReview = type === "REVIEW";
     const Icon = isReview ? StarIcon : ImagesSquareIcon;
+    const createHref = isReview ? "/create/review" : "/create/content";
 
     return (
       <View
@@ -146,7 +148,7 @@ export default function ProfilePostGrid({
           {isReview ? t("noReviewsTitle") : t("noContentTitle")}
         </Text>
         <Text className="mt-2 text-center text-gray-500">
-          {onCreatePost
+          {canCreatePost
             ? isReview
               ? t("noReviewsOwnBody")
               : t("noContentOwnBody")
@@ -154,12 +156,14 @@ export default function ProfilePostGrid({
               ? t("noReviewsBody")
               : t("noContentBody")}
         </Text>
-        {onCreatePost ? (
-          <TouchableOpacity onPress={onCreatePost} className="mt-5 rounded-xl bg-ink px-6 py-3 dark:bg-white">
-            <Text weight="bold" className="text-white dark:text-black">
-              {isReview ? t("createReview") : t("createPost")}
-            </Text>
-          </TouchableOpacity>
+        {canCreatePost ? (
+          <Link href={createHref} push asChild>
+            <TouchableOpacity className="mt-5 rounded-xl bg-ink px-6 py-3 dark:bg-white">
+              <Text weight="bold" className="text-white dark:text-black">
+                {isReview ? t("createReview") : t("createPost")}
+              </Text>
+            </TouchableOpacity>
+          </Link>
         ) : null}
       </View>
     );

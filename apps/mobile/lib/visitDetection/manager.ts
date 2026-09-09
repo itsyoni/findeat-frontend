@@ -6,6 +6,7 @@ import type {
   VisitDetectionPreferences,
 } from "@findeat/types";
 import { api } from "@/lib/api";
+import { getSharedForegroundLocation } from "@/lib/location/foregroundLocation";
 import {
   VISIT_DEFAULT_MAX_GEOFENCES,
   VISIT_GEOFENCE_REFRESH_INTERVAL_MS,
@@ -14,7 +15,16 @@ import {
   VISIT_REGION_STRATEGY_VERSION,
 } from "./config";
 import { processVisitGeofenceEvent } from "./geofenceTask";
+import { isVisitDetectionSupported } from "./platform";
 import { clearVisitNotification } from "./reminders";
+import { logVisitDetectionDiagnostic } from "./diagnostics";
+import {
+  isVisitRegionCacheFresh,
+  registerVisitGeofencesIfNeeded,
+  sameVisitNativeRegionConfiguration,
+  stopGeofencingIfStarted,
+} from "./geofenceRegistration";
+import { createRefreshSingleFlight } from "./refreshSingleFlight";
 import {
   discardStaleDwelling,
   resolveVisitDetectionMode,
@@ -48,7 +58,36 @@ function distanceMeters(
   return 2 * earthRadius * Math.asin(Math.sqrt(value));
 }
 
+export type VisitDetectionRefreshReason =
+  | "initial-enable"
+  | "provider-mount"
+  | "provider-sync"
+  | "app-became-active"
+  | "mute"
+  | "unmute"
+  | "manual-refresh"
+  | "unspecified";
+
+type VisitDetectionRefreshOptions = {
+  force?: boolean;
+  reason?: VisitDetectionRefreshReason;
+};
+
+type VisitDetectionStopReason =
+  | "user-disabled"
+  | "account-change"
+  | "permission-unavailable"
+  | "platform-unsupported"
+  | "no-candidates";
+
+const activeRefreshes = new Map<
+  string,
+  Promise<VisitDetectionPreferences>
+>();
+
 async function determineVisitDetectionMode(): Promise<VisitDetectionMode> {
+  if (!isVisitDetectionSupported(Platform.OS)) return "UNAVAILABLE";
+
   const [foreground, background, available] = await Promise.all([
     Location.getForegroundPermissionsAsync(),
     Location.getBackgroundPermissionsAsync(),
@@ -62,6 +101,10 @@ async function determineVisitDetectionMode(): Promise<VisitDetectionMode> {
 }
 
 export async function requestVisitDetectionPermissions() {
+  if (!isVisitDetectionSupported(Platform.OS)) {
+    return "UNAVAILABLE" as const;
+  }
+
   let foreground = await Location.getForegroundPermissionsAsync();
   if (foreground.status !== "granted") {
     foreground = await Location.requestForegroundPermissionsAsync();
@@ -95,7 +138,10 @@ export async function enableVisitDetection(userId: string, language: string) {
   await saveVisitDetectionPreferences(userId, preferences);
   if (!preferences.enabled) return preferences;
   await setActiveVisitDetectionUser(userId, language);
-  return refreshVisitGeofences(userId, true);
+  return refreshVisitGeofences(userId, {
+    force: true,
+    reason: "initial-enable",
+  });
 }
 
 export async function disableVisitDetection(userId: string) {
@@ -111,38 +157,94 @@ export async function disableVisitDetection(userId: string) {
   await Promise.all(
     candidates.map((candidate) => clearVisitNotification(candidate.notificationId)),
   );
-  await stopVisitGeofencing(userId);
+  await stopVisitGeofencing(userId, "user-disabled");
+  // A refresh that was already past its preference check may have persisted its
+  // previous mode while disable waited for it. Make the user's final choice win.
+  await saveVisitDetectionPreferences(userId, preferences);
   return preferences;
 }
 
-export async function stopVisitGeofencing(userId: string) {
-  try {
-    if (await Location.hasStartedGeofencingAsync(VISIT_GEOFENCE_TASK)) {
-      await Location.stopGeofencingAsync(VISIT_GEOFENCE_TASK);
-    }
-  } catch (error) {
-    console.warn("Could not stop visit geofencing", error);
-  }
-  await clearActiveVisitDetectionUser(userId);
-}
-
-export async function suspendVisitDetection(userId: string) {
+export async function disableUnsupportedVisitDetection(userId: string) {
+  const current = await getVisitDetectionPreferences(userId);
+  const preferences: VisitDetectionPreferences = {
+    ...current,
+    enabled: false,
+    promptSeen: true,
+    promptSuppressed: true,
+    mode: "UNAVAILABLE",
+  };
+  await saveVisitDetectionPreferences(userId, preferences);
   const candidates = await getVisitCandidates(userId);
   await Promise.all(
     candidates.map((candidate) => clearVisitNotification(candidate.notificationId)),
   );
-  await stopVisitGeofencing(userId);
+  await stopVisitGeofencing(userId, "platform-unsupported", false);
+  return preferences;
 }
 
-export async function refreshVisitGeofences(userId: string, force = false) {
+export async function stopVisitGeofencing(
+  userId: string,
+  reason: VisitDetectionStopReason = "user-disabled",
+  waitForRefresh = true,
+) {
+  if (waitForRefresh) {
+    await activeRefreshes.get(userId)?.catch(() => undefined);
+  }
+  try {
+    const stopped = await stopGeofencingIfStarted(VISIT_GEOFENCE_TASK, Location);
+    logVisitDetectionDiagnostic("geofencing-stop", { reason, stopped });
+  } catch (error) {
+    console.warn("Could not stop visit geofencing", error);
+    logVisitDetectionDiagnostic("geofencing-stop-error", {
+      reason,
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+  await clearActiveVisitDetectionUser(userId);
+}
+
+export async function suspendVisitDetection(
+  userId: string,
+  reason: VisitDetectionStopReason = "account-change",
+) {
+  const candidates = await getVisitCandidates(userId);
+  await Promise.all(
+    candidates.map((candidate) => clearVisitNotification(candidate.notificationId)),
+  );
+  await stopVisitGeofencing(userId, reason);
+}
+
+async function performVisitGeofenceRefresh(
+  userId: string,
+  force: boolean,
+  reason: VisitDetectionRefreshReason,
+) {
+  logVisitDetectionDiagnostic("refresh-start", { force, reason });
+  if (!isVisitDetectionSupported(Platform.OS)) {
+    logVisitDetectionDiagnostic("refresh-skipped", {
+      force,
+      reason,
+      skippedBecause: "platform-unsupported",
+    });
+    return disableUnsupportedVisitDetection(userId);
+  }
+
   const storedCandidates = await getVisitCandidates(userId);
   const retainedCandidates = discardStaleDwelling(storedCandidates, Date.now());
   if (retainedCandidates.length !== storedCandidates.length) {
     await saveVisitCandidates(userId, retainedCandidates);
   }
   const preferences = await getVisitDetectionPreferences(userId);
-  if (!preferences.enabled) return preferences;
+  if (!preferences.enabled) {
+    logVisitDetectionDiagnostic("refresh-skipped", {
+      force,
+      reason,
+      skippedBecause: "feature-disabled",
+    });
+    return preferences;
+  }
   const mode = await determineVisitDetectionMode();
+  logVisitDetectionDiagnostic("mode-resolved", { force, reason, mode });
   const nextPreferences = {
     ...preferences,
     enabled: mode !== "UNAVAILABLE",
@@ -158,7 +260,7 @@ export async function refreshVisitGeofences(userId: string, force = false) {
         clearVisitNotification(candidate.notificationId),
       ),
     );
-    await stopVisitGeofencing(userId);
+    await stopVisitGeofencing(userId, "permission-unavailable", false);
     return nextPreferences;
   }
 
@@ -167,92 +269,213 @@ export async function refreshVisitGeofences(userId: string, force = false) {
       ? VISIT_IOS_MAX_GEOFENCES
       : VISIT_DEFAULT_MAX_GEOFENCES;
   const registered = await getRegisteredVisitRegions(userId);
-  const registeredIsValid =
-    !!registered &&
-    registered.strategyVersion === VISIT_REGION_STRATEGY_VERSION &&
-    Number.isFinite(registered.refreshedAt) &&
-    Number.isFinite(registered.center?.latitude) &&
-    Number.isFinite(registered.center?.longitude) &&
-    Array.isArray(registered.restaurants) &&
-    registered.restaurants.length <= maxGeofences;
+  const cacheIsFresh = isVisitRegionCacheFresh({
+    registered,
+    force,
+    now: Date.now(),
+    refreshIntervalMs: VISIT_GEOFENCE_REFRESH_INTERVAL_MS,
+    strategyVersion: VISIT_REGION_STRATEGY_VERSION,
+    maxGeofences,
+  });
 
-  // Opening or returning to the app used to request a location every time just
-  // to prove that the cached regions were still nearby. Besides being wasteful,
-  // those checks made iOS's location-access map look like a movement trail.
-  // A fresh region set is safe to reuse without touching Core Location again.
-  if (
-    !force &&
-    registeredIsValid &&
-    Date.now() - registered.refreshedAt <
-      VISIT_GEOFENCE_REFRESH_INTERVAL_MS
-  ) {
-    if (mode !== "FULL") return nextPreferences;
-    if (await Location.hasStartedGeofencingAsync(VISIT_GEOFENCE_TASK)) {
+  if (cacheIsFresh && registered) {
+    if (mode !== "FULL") {
+      logVisitDetectionDiagnostic("refresh-skipped", {
+        force,
+        reason,
+        mode,
+        skippedBecause: "cache-valid",
+        locationLookupNeeded: false,
+        candidateRegionCount: registered.restaurants.length,
+      });
       return nextPreferences;
     }
+    const nativeRegistrationStarted =
+      await Location.hasStartedGeofencingAsync(VISIT_GEOFENCE_TASK);
+    if (nativeRegistrationStarted) {
+      logVisitDetectionDiagnostic("refresh-skipped", {
+        force,
+        reason,
+        mode,
+        skippedBecause: "cache-valid",
+        locationLookupNeeded: false,
+        candidateRegionCount: registered.restaurants.length,
+        nativeGeofencingRegistered: false,
+      });
+      return nextPreferences;
+    }
+
+    if (registered.restaurants.length > 0) {
+      await registerVisitGeofencesIfNeeded({
+        taskName: VISIT_GEOFENCE_TASK,
+        nativeRegistrationStarted: false,
+        previous: registered.restaurants,
+        next: registered.restaurants,
+        location: Location,
+      });
+      logVisitDetectionDiagnostic("native-geofencing-registration", {
+        force,
+        reason,
+        mode,
+        registrationReason: "native-task-missing-with-valid-cache",
+        locationLookupNeeded: false,
+        candidateRegionCount: registered.restaurants.length,
+        regionSetChanged: false,
+        nativeGeofencingRegistered: true,
+        regionIds: registered.restaurants.map((restaurant) => restaurant.id),
+      });
+    }
+    return nextPreferences;
   }
 
-  const currentLocation =
-    (await Location.getLastKnownPositionAsync({ maxAge: 10 * 60 * 1_000 })) ??
-    (await Location.getCurrentPositionAsync({
-      accuracy: Location.Accuracy.Balanced,
-    }));
+  logVisitDetectionDiagnostic("location-lookup-requested", {
+    force,
+    reason,
+    mode,
+    locationLookupNeeded: true,
+  });
+  const locationResult = await getSharedForegroundLocation({
+    maxAge: 10 * 60 * 1_000,
+    currentOptions: { accuracy: Location.Accuracy.Balanced },
+  });
+  if (!locationResult) {
+    throw new Error("Visit Detection could not obtain a foreground location");
+  }
+  const currentLocation = locationResult.location;
+  logVisitDetectionDiagnostic("location-lookup-completed", {
+    force,
+    reason,
+    mode,
+    locationSource: locationResult.source,
+    reusedInFlightCurrentRequest:
+      locationResult.reusedInFlightCurrentRequest,
+  });
   const center = {
     latitude: currentLocation.coords.latitude,
     longitude: currentLocation.coords.longitude,
   };
-  const canReuse =
-    !force &&
-    registeredIsValid &&
-    Date.now() - registered.refreshedAt <
-      VISIT_GEOFENCE_REFRESH_INTERVAL_MS;
-  const candidates = canReuse
-    ? registered.restaurants
-    : await api.restaurants.visitDetectionCandidates({
-        ...center,
-        limit: maxGeofences,
-      });
-  const regions = canReuse
-    ? registered
-    : {
-        strategyVersion: VISIT_REGION_STRATEGY_VERSION,
-        refreshedAt: Date.now(),
-        center,
-        restaurants: Array.isArray(candidates) ? candidates : [],
-      };
-  if (!canReuse) await saveRegisteredVisitRegions(userId, regions);
+  const candidates = await api.restaurants.visitDetectionCandidates({
+    ...center,
+    limit: maxGeofences,
+  });
+  const regions = {
+    strategyVersion: VISIT_REGION_STRATEGY_VERSION,
+    refreshedAt: Date.now(),
+    center,
+    restaurants: Array.isArray(candidates) ? candidates : [],
+  };
+  const regionSetChanged = !sameVisitNativeRegionConfiguration(
+    registered?.restaurants ?? [],
+    regions.restaurants,
+  );
+  await saveRegisteredVisitRegions(userId, regions);
+  logVisitDetectionDiagnostic("candidate-regions-refreshed", {
+    force,
+    reason,
+    mode,
+    candidateRegionCount: regions.restaurants.length,
+    regionSetChanged,
+    regionIds: regions.restaurants.map((restaurant) => restaurant.id),
+  });
+
   if (mode === "FULL") {
-    const alreadyStarted = await Location.hasStartedGeofencingAsync(
+    const nativeRegistrationStarted = await Location.hasStartedGeofencingAsync(
       VISIT_GEOFENCE_TASK,
     );
     if (regions.restaurants.length === 0) {
-      if (alreadyStarted) {
-        await Location.stopGeofencingAsync(VISIT_GEOFENCE_TASK);
+      if (nativeRegistrationStarted) {
+        await stopGeofencingIfStarted(VISIT_GEOFENCE_TASK, Location);
       }
+      logVisitDetectionDiagnostic("native-geofencing-registration", {
+        force,
+        reason,
+        mode,
+        candidateRegionCount: 0,
+        regionSetChanged,
+        nativeGeofencingRegistered: false,
+        nativeGeofencingStopped: nativeRegistrationStarted,
+      });
       return nextPreferences;
     }
-    if (canReuse && alreadyStarted) return nextPreferences;
-    await Location.startGeofencingAsync(
-      VISIT_GEOFENCE_TASK,
-      regions.restaurants.map((restaurant) => ({
-        identifier: restaurant.id,
-        latitude: restaurant.latitude,
-        longitude: restaurant.longitude,
-        radius: restaurant.radius,
-        notifyOnEnter: true,
-        notifyOnExit: true,
-      })),
-    );
+    const nativeGeofencingRegistered = await registerVisitGeofencesIfNeeded({
+      taskName: VISIT_GEOFENCE_TASK,
+      nativeRegistrationStarted,
+      previous: registered?.restaurants ?? [],
+      next: regions.restaurants,
+      location: Location,
+    });
+    if (!nativeGeofencingRegistered) {
+      logVisitDetectionDiagnostic("native-geofencing-registration", {
+        force,
+        reason,
+        mode,
+        candidateRegionCount: regions.restaurants.length,
+        regionSetChanged: false,
+        nativeGeofencingRegistered: false,
+        skippedBecause: "native-region-set-unchanged",
+        regionIds: regions.restaurants.map((restaurant) => restaurant.id),
+      });
+      return nextPreferences;
+    }
+    logVisitDetectionDiagnostic("native-geofencing-registration", {
+      force,
+      reason,
+      mode,
+      candidateRegionCount: regions.restaurants.length,
+      regionSetChanged,
+      nativeGeofencingRegistered: true,
+      regionIds: regions.restaurants.map((restaurant) => restaurant.id),
+    });
   } else if (await Location.hasStartedGeofencingAsync(VISIT_GEOFENCE_TASK)) {
-    await Location.stopGeofencingAsync(VISIT_GEOFENCE_TASK);
+    await stopGeofencingIfStarted(VISIT_GEOFENCE_TASK, Location);
+    logVisitDetectionDiagnostic("native-geofencing-registration", {
+      force,
+      reason,
+      mode,
+      candidateRegionCount: regions.restaurants.length,
+      regionSetChanged,
+      nativeGeofencingRegistered: false,
+      nativeGeofencingStopped: true,
+    });
   }
   return nextPreferences;
+}
+
+const coordinatedRefresh = createRefreshSingleFlight(
+  performVisitGeofenceRefresh,
+  (_userId, details) => {
+    logVisitDetectionDiagnostic("refresh-in-flight-reused", {
+      requestedForce: details.requestedForce,
+      activeForce: details.activeForce,
+      queuedForcedRefresh: details.queuedForcedRefresh,
+    });
+  },
+);
+
+export function refreshVisitGeofences(
+  userId: string,
+  options: boolean | VisitDetectionRefreshOptions = {},
+) {
+  const normalized =
+    typeof options === "boolean" ? { force: options } : options;
+  const force = normalized.force ?? false;
+  const reason = normalized.reason ?? "unspecified";
+  const refresh = coordinatedRefresh(userId, force, reason);
+  activeRefreshes.set(userId, refresh);
+  void refresh
+    .catch(() => undefined)
+    .finally(() => {
+      if (activeRefreshes.get(userId) === refresh) activeRefreshes.delete(userId);
+    });
+  return refresh;
 }
 
 export async function processForegroundVisitLocation(
   userId: string,
   location: { latitude: number; longitude: number },
 ) {
+  if (!isVisitDetectionSupported(Platform.OS)) return;
+
   const [regions, candidates] = await Promise.all([
     getRegisteredVisitRegions(userId),
     getVisitCandidates(userId),

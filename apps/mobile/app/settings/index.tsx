@@ -10,7 +10,7 @@ import { router, useFocusEffect } from 'expo-router';
 import Constants from 'expo-constants';
 import { ArchiveIcon, BellIcon, BookmarkSimpleIcon, BugIcon, ChartLineUpIcon, DeviceMobileIcon, FileTextIcon, ForkKnifeIcon, GiftIcon, GlobeHemisphereWestIcon, HeadsetIcon, LockKeyIcon, MapPinIcon, MoonIcon, PersonArmsSpreadIcon, RocketLaunchIcon, ShieldCheckIcon, SignOutIcon, SparkleIcon, TagIcon, TrophyIcon } from 'phosphor-react-native';
 import { useTranslation } from 'react-i18next';
-import { ScrollView } from 'react-native';
+import { Platform, ScrollView } from 'react-native';
 import { useCallback, useState } from 'react';
 import { api } from '@/lib/api';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -69,7 +69,9 @@ export default function SettingsScreen() {
         <SettingsSection title={t('settings:howYouUseFindEat')}>
           <SettingsRow icon={<BellIcon size={23} color={color} />} title={t('settings:notifications')} subtitle={t('settings:notificationsSubtitle')} onPress={() => router.push('/settings/notifications')} />
           <SettingsRow icon={<DeviceMobileIcon size={23} color={color} />} title={t('settings:appPermissions')} subtitle={t('settings:appPermissionsSubtitle')} onPress={() => router.push('/settings/permissions')} />
-          <SettingsRow icon={<MapPinIcon size={23} color="#FF5B35" weight="duotone" />} title={t('settings:visitDetection')} subtitle={t('settings:visitDetectionSubtitle')} onPress={() => router.push('/settings/visit-detection')} />
+          {Platform.OS !== 'android' ? (
+            <SettingsRow icon={<MapPinIcon size={23} color="#FF5B35" weight="duotone" />} title={t('settings:visitDetection')} subtitle={t('settings:visitDetectionSubtitle')} onPress={() => router.push('/settings/visit-detection')} />
+          ) : null}
           <SettingsRow icon={<GlobeHemisphereWestIcon size={23} color="#D1A928" weight="duotone" />} title={t('settings:discoveryCountry')} subtitle={t('settings:discoveryCountrySubtitle')} value={activeCountry?.name} onPress={() => router.push('/country-picker')} />
           <SettingsRow icon={<PersonArmsSpreadIcon size={23} color={color} weight="fill" />} title={t('settings:accessibility')} subtitle={t('settings:accessibilitySubtitle')} onPress={() => router.push('/settings/accessibility')} />
           <SettingsRow icon={<ShieldCheckIcon size={23} color={color} />} title={t('settings:privacy')} subtitle={t('settings:privacySubtitle')} onPress={() => router.push('/settings/privacy')} />

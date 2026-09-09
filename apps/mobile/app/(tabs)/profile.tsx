@@ -130,9 +130,7 @@ export default function ProfileScreen() {
         posts={posts}
         loading={loading}
         type={activeFeed}
-        onCreatePost={() =>
-          router.push(activeFeed === "CONTENT" ? "/create/content" : "/create/review")
-        }
+        canCreatePost
         onPressPost={(postId) => {
           router.push({
             pathname:

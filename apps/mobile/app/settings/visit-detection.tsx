@@ -4,9 +4,15 @@ import SettingsRow from "@/components/settings/SettingsRow";
 import SettingsSection from "@/components/settings/SettingsSection";
 import { useVisitDetection } from "@/contexts/VisitDetectionContext";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import { router } from "expo-router";
-import { MapPinIcon, ShieldCheckIcon, SlidersHorizontalIcon } from "phosphor-react-native";
-import { ScrollView, Switch, View } from "react-native";
+import { isVisitDetectionDiagnosticInspectorEnabled } from "@/lib/visitDetection/diagnostics";
+import { Redirect, router } from "expo-router";
+import {
+  BugIcon,
+  MapPinIcon,
+  ShieldCheckIcon,
+  SlidersHorizontalIcon,
+} from "phosphor-react-native";
+import { Platform, ScrollView, Switch, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -15,6 +21,8 @@ export default function VisitDetectionSettingsScreen() {
   const { isDark } = useAppTheme();
   const { preferences, loading, showDisclosure, disable } = useVisitDetection();
   const color = isDark ? "#F5F2EC" : "#171717";
+
+  if (Platform.OS === "android") return <Redirect href="/settings" />;
 
   return (
     <SafeAreaView
@@ -77,6 +85,19 @@ export default function VisitDetectionSettingsScreen() {
             onPress={() => router.push("/settings/muted-visit-places")}
           />
         </SettingsSection>
+
+        {isVisitDetectionDiagnosticInspectorEnabled() ? (
+          <SettingsSection title="Development">
+            <SettingsRow
+              icon={<BugIcon size={23} color="#D97706" weight="duotone" />}
+              title="Visit Detection diagnostics"
+              subtitle="Inspect or copy the bounded on-device event history"
+              onPress={() =>
+                router.push("/settings/visit-detection-diagnostics")
+              }
+            />
+          </SettingsSection>
+        ) : null}
 
         <View className="mx-5 mt-5 flex-row rounded-2xl bg-gray-100 p-4 dark:bg-gray-900">
           <ShieldCheckIcon size={22} color="#6B7280" weight="duotone" />

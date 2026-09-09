@@ -1,6 +1,6 @@
 import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import { router } from "expo-router";
+import { Link } from "expo-router";
 import {
   CameraIcon,
   NotePencilIcon,
@@ -18,10 +18,7 @@ export default function EmptyPostsState({ type }: Props) {
   const { isDark } = useAppTheme();
   const isReview = type === "REVIEW";
   const Icon = isReview ? NotePencilIcon : CameraIcon;
-
-  function openCreatePage() {
-    router.push(isReview ? "/create/review" : "/create/content");
-  }
+  const createHref = isReview ? "/create/review" : "/create/content";
 
   return (
     <View className="flex-1 items-center justify-center bg-canvas px-8 pb-20 dark:bg-black">
@@ -42,26 +39,27 @@ export default function EmptyPostsState({ type }: Props) {
         {t(isReview ? "emptyReviewsBody" : "emptyContentBody")}
       </Text>
 
-      <TouchableOpacity
-        className={`mt-7 flex-row items-center rounded-2xl px-6 py-4 ${
-          isReview ? "bg-brand" : "bg-ink dark:bg-white"
-        }`}
-        activeOpacity={0.8}
-        onPress={openCreatePage}
-      >
-        <PlusIcon
-          size={19}
-          color={isReview ? "#FAF9F6" : isDark ? "#171717" : "#FAF9F6"}
-          weight="bold"
-        />
-        <Text
-          className={`ml-2 font-bold ${
-            isReview ? "text-white" : "text-white dark:text-black"
+      <Link href={createHref} push asChild>
+        <TouchableOpacity
+          className={`mt-7 flex-row items-center rounded-2xl px-6 py-4 ${
+            isReview ? "bg-brand" : "bg-ink dark:bg-white"
           }`}
+          activeOpacity={0.8}
         >
-          {t(isReview ? "writeFirstReview" : "createFirstPost")}
-        </Text>
-      </TouchableOpacity>
+          <PlusIcon
+            size={19}
+            color={isReview ? "#FAF9F6" : isDark ? "#171717" : "#FAF9F6"}
+            weight="bold"
+          />
+          <Text
+            className={`ml-2 font-bold ${
+              isReview ? "text-white" : "text-white dark:text-black"
+            }`}
+          >
+            {t(isReview ? "writeFirstReview" : "createFirstPost")}
+          </Text>
+        </TouchableOpacity>
+      </Link>
 
       <Text className="mt-4 text-center text-xs text-gray-400">
         {t(isReview ? "reviewEmptyHint" : "contentEmptyHint")}

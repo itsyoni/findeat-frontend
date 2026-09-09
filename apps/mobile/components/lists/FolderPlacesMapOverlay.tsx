@@ -168,7 +168,10 @@ export default function FolderPlacesMapOverlay({
         <Mapbox.MapView
           style={{ flex: 1 }}
           styleURL={isDark ? Mapbox.StyleURL.Dark : Mapbox.StyleURL.Street}
-          scaleBarPosition={{ top: insets.top + 68, left: 16 }}
+          scaleBarPosition={{
+            top: insets.top + 68,
+            left: 16,
+          }}
           onDidFinishLoadingMap={fitPlaces}
         >
           <Mapbox.Camera ref={cameraRef} />

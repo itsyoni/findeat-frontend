@@ -7,11 +7,14 @@ import {
 } from "@/lib/visitDetection/engagement";
 import {
   disableVisitDetection,
+  disableUnsupportedVisitDetection,
   enableVisitDetection,
   processForegroundVisitLocation,
   refreshVisitGeofences,
   suspendVisitDetection,
 } from "@/lib/visitDetection/manager";
+import { isVisitDetectionSupported } from "@/lib/visitDetection/platform";
+import { logVisitDetectionDiagnostic } from "@/lib/visitDetection/diagnostics";
 import {
   defaultVisitDetectionPreferences,
   getVisitDetectionPreferences,
@@ -30,7 +33,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { AppState, Modal, TouchableOpacity, View } from "react-native";
+import { AppState, Modal, Platform, TouchableOpacity, View } from "react-native";
 import { MapPinIcon, ShieldCheckIcon, XIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";
 
@@ -55,6 +58,8 @@ export function useVisitDetection() {
 
 export function VisitDetectionProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
+  const userId = user?.id;
+  const userCreatedAt = user?.createdAt;
   const { t, i18n } = useTranslation("visitDetection");
   const pathname = usePathname();
   const [preferences, setPreferences] = useState(
@@ -65,33 +70,45 @@ export function VisitDetectionProvider({ children }: { children: React.ReactNode
   const [prompt, setPrompt] = useState<"intro" | "disclosure" | null>(null);
   const lastUserIdRef = useRef<string | null>(null);
   const enablingRef = useRef(false);
+  const hasStartedProviderRefreshRef = useRef(false);
+  const supported = isVisitDetectionSupported(Platform.OS);
 
-  const load = useCallback(async () => {
-    if (!user?.id) {
-      setPreferences(defaultVisitDetectionPreferences);
+  useEffect(() => {
+    let active = true;
+    const preferencesPromise = userId
+      ? supported
+        ? getVisitDetectionPreferences(userId)
+        : disableUnsupportedVisitDetection(userId)
+      : Promise.resolve(defaultVisitDetectionPreferences);
+
+    void preferencesPromise.then((stored) => {
+      if (!active) return;
+      setPreferences(stored);
       setLoading(false);
-      return;
-    }
-    const stored = await getVisitDetectionPreferences(user.id);
-    setPreferences(stored);
-    setLoading(false);
-  }, [user?.id]);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [supported, userId]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!supported || !userId) return;
+    void recordVisitDetectionSession(userId);
+  }, [supported, userId]);
 
   useEffect(() => {
-    if (!user?.id) return;
-    void recordVisitDetectionSession(user.id);
-  }, [user?.id]);
-
-  useEffect(() => {
-    if (!user?.id || !user.createdAt || loading || preferences.enabled) return;
+    if (
+      !supported ||
+      !userId ||
+      !userCreatedAt ||
+      loading ||
+      preferences.enabled
+    ) return;
     if (pathname.startsWith("/create") || pathname.startsWith("/settings")) return;
     let active = true;
     const timer = setTimeout(() => {
-      void shouldIntroduceVisitDetection(user.id, user.createdAt).then(
+      void shouldIntroduceVisitDetection(userId, userCreatedAt).then(
         (eligible) => {
           if (active && eligible) setPrompt("intro");
         },
@@ -101,17 +118,23 @@ export function VisitDetectionProvider({ children }: { children: React.ReactNode
       active = false;
       clearTimeout(timer);
     };
-  }, [loading, pathname, preferences.enabled, user?.createdAt, user?.id]);
+  }, [loading, pathname, preferences.enabled, supported, userCreatedAt, userId]);
 
   useEffect(() => {
-    if (!user?.id || !preferences.enabled) return;
-    void setActiveVisitDetectionUser(user.id, i18n.language);
-    void refreshVisitGeofences(user.id).then(setPreferences).catch((error) =>
-      console.warn("Could not refresh visit detection", error),
-    );
+    if (!supported || !userId || !preferences.enabled) return;
+    const initialReason = hasStartedProviderRefreshRef.current
+      ? "provider-sync"
+      : "provider-mount";
+    hasStartedProviderRefreshRef.current = true;
+    void setActiveVisitDetectionUser(userId, i18n.language);
+    void refreshVisitGeofences(userId, { reason: initialReason })
+      .then(setPreferences)
+      .catch((error) =>
+        console.warn("Could not refresh visit detection", error),
+      );
     const appState = AppState.addEventListener("change", (state) => {
       if (state === "active") {
-        void refreshVisitGeofences(user.id)
+        void refreshVisitGeofences(userId, { reason: "app-became-active" })
           .then(setPreferences)
           .catch((error) =>
             console.warn("Could not refresh visit detection", error),
@@ -119,14 +142,22 @@ export function VisitDetectionProvider({ children }: { children: React.ReactNode
       }
     });
     return () => appState.remove();
-  }, [i18n.language, preferences.enabled, user?.id]);
+  }, [i18n.language, preferences.enabled, supported, userId]);
 
   useEffect(() => {
-    if (!user?.id || !preferences.enabled || preferences.mode !== "FOREGROUND") {
+    if (
+      !supported ||
+      !userId ||
+      !preferences.enabled ||
+      preferences.mode !== "FOREGROUND"
+    ) {
       return;
     }
     let subscription: Location.LocationSubscription | null = null;
     let cancelled = false;
+    logVisitDetectionDiagnostic("foreground-watch-start-requested", {
+      mode: preferences.mode,
+    });
     void Location.watchPositionAsync(
       {
         accuracy: Location.Accuracy.Balanced,
@@ -134,37 +165,54 @@ export function VisitDetectionProvider({ children }: { children: React.ReactNode
         timeInterval: 60_000,
       },
       (location) => {
-        void processForegroundVisitLocation(user.id, {
+        void processForegroundVisitLocation(userId, {
           latitude: location.coords.latitude,
           longitude: location.coords.longitude,
         });
       },
     ).then((result) => {
-      if (cancelled) result.remove();
-      else subscription = result;
+      if (cancelled) {
+        result.remove();
+        logVisitDetectionDiagnostic("foreground-watch-stopped", {
+          mode: "FOREGROUND",
+          reason: "effect-cancelled-before-start",
+        });
+      } else {
+        subscription = result;
+        logVisitDetectionDiagnostic("foreground-watch-started", {
+          mode: "FOREGROUND",
+        });
+      }
     }).catch((error) =>
       console.warn("Could not start foreground visit detection", error),
     );
     return () => {
       cancelled = true;
       subscription?.remove();
+      if (subscription) {
+        logVisitDetectionDiagnostic("foreground-watch-stopped", {
+          mode: "FOREGROUND",
+          reason: "effect-cleanup",
+        });
+      }
     };
-  }, [preferences.enabled, preferences.mode, user?.id]);
+  }, [preferences.enabled, preferences.mode, supported, userId]);
 
   useEffect(() => {
     const previousUserId = lastUserIdRef.current;
-    if (previousUserId && previousUserId !== user?.id) {
-      void suspendVisitDetection(previousUserId);
+    if (previousUserId && previousUserId !== userId) {
+      void suspendVisitDetection(previousUserId, "account-change");
     }
-    lastUserIdRef.current = user?.id ?? null;
-  }, [user?.id]);
+    if (previousUserId !== userId) hasStartedProviderRefreshRef.current = false;
+    lastUserIdRef.current = userId ?? null;
+  }, [userId]);
 
   const enable = useCallback(async () => {
-    if (!user?.id || enablingRef.current) return;
+    if (!supported || !userId || enablingRef.current) return;
     enablingRef.current = true;
     setEnabling(true);
     try {
-      const next = await enableVisitDetection(user.id, i18n.language);
+      const next = await enableVisitDetection(userId, i18n.language);
       setPreferences(next);
       setPrompt(null);
     } catch (error) {
@@ -174,10 +222,10 @@ export function VisitDetectionProvider({ children }: { children: React.ReactNode
       enablingRef.current = false;
       setEnabling(false);
     }
-  }, [i18n.language, t, user?.id]);
+  }, [i18n.language, supported, t, userId]);
 
   const dismissIntro = useCallback(async () => {
-    if (!user?.id) return;
+    if (!supported || !userId) return;
     const next = {
       ...preferences,
       promptSeen: true,
@@ -185,8 +233,8 @@ export function VisitDetectionProvider({ children }: { children: React.ReactNode
     };
     setPreferences(next);
     setPrompt(null);
-    await saveVisitDetectionPreferences(user.id, next);
-  }, [preferences, user?.id]);
+    await saveVisitDetectionPreferences(userId, next);
+  }, [preferences, supported, userId]);
 
   const closePrompt = useCallback(() => {
     if (prompt === "intro") void dismissIntro();
@@ -194,32 +242,39 @@ export function VisitDetectionProvider({ children }: { children: React.ReactNode
   }, [dismissIntro, prompt]);
 
   const disable = useCallback(async () => {
-    if (!user?.id) return;
-    setPreferences(await disableVisitDetection(user.id));
-  }, [user?.id]);
+    if (!supported || !userId) return;
+    setPreferences(await disableVisitDetection(userId));
+  }, [supported, userId]);
 
   const refresh = useCallback(async () => {
-    if (!user?.id) return;
-    setPreferences(await refreshVisitGeofences(user.id, true));
-  }, [user?.id]);
+    if (!supported || !userId) return;
+    setPreferences(
+      await refreshVisitGeofences(userId, {
+        force: true,
+        reason: "manual-refresh",
+      }),
+    );
+  }, [supported, userId]);
 
   const value = useMemo(
     () => ({
       preferences,
       loading,
       enabling,
-      showDisclosure: () => setPrompt("disclosure"),
+      showDisclosure: () => {
+        if (supported) setPrompt("disclosure");
+      },
       disable,
       refresh,
     }),
-    [disable, enabling, loading, preferences, refresh],
+    [disable, enabling, loading, preferences, refresh, supported],
   );
 
   return (
     <VisitDetectionContext.Provider value={value}>
       {children}
       <Modal
-        visible={prompt !== null}
+        visible={supported && prompt !== null}
         transparent
         animationType="fade"
         onRequestClose={closePrompt}
