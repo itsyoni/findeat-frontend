@@ -4,7 +4,7 @@ import { HeartIcon } from "@phosphor-icons/react/dist/csr/Heart";
 import { LockSimpleIcon } from "@phosphor-icons/react/dist/csr/LockSimple";
 import { StarIcon } from "@phosphor-icons/react/dist/csr/Star";
 import { XIcon } from "@phosphor-icons/react/dist/csr/X";
-import type { Dish } from "@findeat/types";
+import type { Dish } from "@rpik/types";
 
 type DishInsightsModalProps = {
   dish: Dish;
@@ -118,7 +118,7 @@ export function DishInsightsModal({
             <div className="dish-insights-pro-lock [position:absolute] [left:50%] [bottom:32px] [display:flex] [align-items:center] [gap:11px] [width:max-content] [max-width:calc(100%_-_36px)] [padding:11px_14px] [border:1px_solid_#d7cdf1] [border-radius:13px] [background:#fffffff2] [box-shadow:0_12px_30px_#5d438f1c] [color:#6742c1] [transform:translateX(-50%)] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[font-size:11px] [&_small]:[margin-top:2px] [&_small]:[color:var(--muted)] [&_small]:[font-size:9px] max-[600px]:[bottom:24px] max-[600px]:[&_small]:[display:none] dark:[border-color:#554773] dark:[background:#211d2af2] dark:[color:#c7b6ff]">
               <LockSimpleIcon size={22} weight="fill" aria-hidden="true" />
               <div>
-                <strong>Available with FindEat Pro</strong>
+                <strong>Available with Rpik Pro</strong>
                 <small>Historical tracking and plan upgrades are coming next.</small>
               </div>
             </div>

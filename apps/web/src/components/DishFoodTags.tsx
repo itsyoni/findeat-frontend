@@ -4,7 +4,7 @@ import {
   DISH_DIETARY_OPTIONS,
   DISH_TAG_OPTIONS,
   DISH_INGREDIENT_FLAG_OPTIONS,
-} from "@findeat/types";
+} from "@rpik/types";
 import { foodTagLabel } from "../lib/foodTags";
 import { useState } from "react";
 

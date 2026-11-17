@@ -7,7 +7,7 @@ import useSettingsDirection from "@/components/settings/useSettingsDirection";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
-import type { Post, Snap } from "@findeat/types";
+import type { Post, Snap } from "@rpik/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useVideoPlayer, VideoView } from "expo-video";
 import {

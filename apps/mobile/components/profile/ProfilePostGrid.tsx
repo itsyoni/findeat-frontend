@@ -1,4 +1,4 @@
-import { Post, PostType } from "@findeat/types/post";
+import { Post, PostType } from "@rpik/types/post";
 import { Link } from "expo-router";
 import { Pressable, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";

@@ -10,8 +10,8 @@ import {
   loadGoogleAuthModule,
   requestGoogleAuth,
 } from "@/lib/googleAuth";
-import { getErrorMessage } from "@findeat/utils";
-import type { SocialAuthInput } from "@findeat/types";
+import { getErrorMessage } from "@rpik/utils";
+import type { SocialAuthInput } from "@rpik/types";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { useEffect, useState } from "react";
 import {

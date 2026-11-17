@@ -63,4 +63,4 @@ export function createApiFromClient(client: AxiosInstance) {
   };
 }
 
-export type FindEatApi = ReturnType<typeof createApi>;
+export type RpikApi = ReturnType<typeof createApi>;

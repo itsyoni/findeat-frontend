@@ -94,7 +94,7 @@ export default function VisitDetectionDiagnosticsScreen() {
 
   async function shareHistory() {
     await Share.share({
-      title: "FindEat Visit Detection diagnostics",
+      title: "Rpik Visit Detection diagnostics",
       message: formatted,
     });
   }

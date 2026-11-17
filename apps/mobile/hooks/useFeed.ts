@@ -1,6 +1,11 @@
 import { api } from "@/lib/api";
-import type { FeedPage, FeedScope, Post, PostType } from "@findeat/types";
-import type { UserRestaurant } from "@findeat/types";
+import type {
+  FeedPage,
+  FeedScope,
+  Post,
+  PostType,
+  UserRestaurant,
+} from "@rpik/types";
 import {
   InfiniteData,
   QueryClient,
@@ -74,9 +79,9 @@ export function useAreaFeed(
   type: PostType,
   area: {
     id: string;
-    latitude: number;
-    longitude: number;
-    radiusKm?: number;
+    latitude?: number;
+    longitude?: number;
+    radiusKm?: number | null;
     countryCode?: string | null;
     bounds?: { south: number; west: number; north: number; east: number } | null;
   } | null,
@@ -89,7 +94,7 @@ export function useAreaFeed(
       type,
       area?.latitude,
       area?.longitude,
-      area?.radiusKm ?? 25,
+      area?.radiusKm,
       area?.countryCode,
       area?.bounds,
     ],
@@ -99,7 +104,7 @@ export function useAreaFeed(
         limit: feedPageSize,
         latitude: area?.latitude,
         longitude: area?.longitude,
-        radiusKm: area?.radiusKm ?? 25,
+        radiusKm: area?.radiusKm ?? undefined,
         countryCode: area?.countryCode ?? undefined,
         ...(area?.bounds ?? {}),
       }),

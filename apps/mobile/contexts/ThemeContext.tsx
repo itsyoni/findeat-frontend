@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { Appearance, useColorScheme } from "react-native";
-import type { ThemePreference } from "@findeat/types";
+import type { ThemePreference } from "@rpik/types";
 
 type ThemeContextValue = {
   preference: ThemePreference;

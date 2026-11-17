@@ -10,7 +10,7 @@ import type {
   AdminUser,
   RestaurantOwnershipRecord,
   RestaurantOwnershipUser,
-} from "@findeat/types";
+} from "@rpik/types";
 import { request } from "../lib/api";
 import { confirmAction } from "../lib/appConfirm";
 import { UserIdentity } from "./UserIdentity";
@@ -355,7 +355,7 @@ export function RestaurantOwnershipManager() {
                     <strong>
                       {action.kind === "add" ? "Add an owner" : "Transfer ownership"}
                     </strong>
-                    <p>Choose an existing FindEat user.</p>
+                    <p>Choose an existing Rpik user.</p>
                   </div>
                   <button className="ownership-close [display:flex] [align-items:center] [gap:5px] [padding:8px_9px] [border:0] [border-radius:9px] [background:var(--soft)] [color:#555] [font-size:11px] [font-weight:800] [align-self:start] [background:transparent] [color:var(--muted)]" onClick={() => setAction(null)}>
                     Cancel

@@ -6,7 +6,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
 import { getFreshDeviceLocation } from "@/lib/currentLocation";
 import { mergeRestaurantSearchResults } from "@/lib/restaurantSearchResults";
-import type { SelectedRestaurant } from "@findeat/types";
+import type { SelectedRestaurant } from "@rpik/types";
 import {
   CheckCircleIcon,
   MagnifyingGlassIcon,
@@ -208,7 +208,7 @@ export default function FullPageRestaurantPicker({
 
   function keyFor(item: SelectedRestaurant) {
     return item.source === "FINDEAT"
-      ? `findeat-${item.restaurant.id}`
+      ? `rpik-${item.restaurant.id}`
       : `google-${item.googlePlaceId}`;
   }
 

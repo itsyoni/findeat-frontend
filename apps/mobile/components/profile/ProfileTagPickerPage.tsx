@@ -29,7 +29,7 @@ import {
   FOOD_PREFERENCE_OPTIONS,
   PRONOUN_OPTIONS,
   RESTAURANT_DIETARY_REQUIREMENT_OPTIONS,
-} from "@findeat/types";
+} from "@rpik/types";
 
 export type ProfileTagField =
   | "pronouns"

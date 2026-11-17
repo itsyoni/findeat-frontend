@@ -1,4 +1,4 @@
-import type { UserRelationship } from "@findeat/types";
+import type { UserRelationship } from "@rpik/types";
 import {
   type GestureResponderEvent,
   type StyleProp,

@@ -9,7 +9,7 @@ import {
   getNextCreatorLevel,
   type CreatorImpactAction,
   type CreatorImpactSummary,
-} from "@findeat/types";
+} from "@rpik/types";
 import { useFocusEffect } from "expo-router";
 import { CheckIcon, LockKeyIcon, TrophyIcon } from "phosphor-react-native";
 import { useCallback, useState } from "react";

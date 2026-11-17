@@ -9,7 +9,7 @@ import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus";
 import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash";
 import { WarningCircleIcon } from "@phosphor-icons/react/dist/csr/WarningCircle";
 import { XIcon } from "@phosphor-icons/react/dist/csr/X";
-import type { MenuCollection, MenuSectionType } from "@findeat/types";
+import type { MenuCollection, MenuSectionType } from "@rpik/types";
 import { request } from "../lib/api";
 
 type DraftItem = {
@@ -215,7 +215,7 @@ export function MenuImportModal({
             <div className="mx-auto grid max-w-160 gap-5 py-4">
               <div className="text-center">
                 <h4 className="m-0 text-2xl tracking-tight">Turn your file into an editable menu</h4>
-                <p className="mx-auto mt-2 max-w-135 text-sm leading-6 text-muted">Upload it, check what FindEat found, fix anything you want, then publish. Your menu stays unchanged until you confirm.</p>
+                <p className="mx-auto mt-2 max-w-135 text-sm leading-6 text-muted">Upload it, check what Rpik found, fix anything you want, then publish. Your menu stays unchanged until you confirm.</p>
               </div>
               <input ref={fileInputRef} type="file" className="hidden" accept={ACCEPTED_FILES} onChange={fileChanged} />
               <div

@@ -1,4 +1,4 @@
-import type { ReviewDishDraft } from "@findeat/types/review";
+import type { ReviewDishDraft } from "@rpik/types/review";
 
 export function calculateReviewBill(items: ReviewDishDraft[]) {
   const prices = items

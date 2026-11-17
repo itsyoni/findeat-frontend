@@ -13,7 +13,7 @@ import type {
   AppNotification,
   NotificationsPage,
   UserRelationship,
-} from '@findeat/types';
+} from '@rpik/types';
 import { InfiniteData, useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { BellIcon } from 'phosphor-react-native';
@@ -26,7 +26,7 @@ import {
   getNextRelationshipAfterToggle,
   isFollowingRelationship,
   shouldRemoveFollowRelationship,
-} from '@findeat/utils';
+} from '@rpik/utils';
 import { useAuth } from '@/contexts/AuthContext';
 
 type NotificationAction = {

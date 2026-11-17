@@ -1,4 +1,4 @@
-import { Restaurant } from '@findeat/types';
+import { Restaurant } from '@rpik/types';
 import { ImagesSquareIcon, PlayCircleIcon, StarIcon } from 'phosphor-react-native';
 import { ActivityIndicator, Pressable, StyleSheet, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';

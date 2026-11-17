@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { RestaurantMessage } from "@findeat/types";
+import type { RestaurantMessage } from "@rpik/types";
 import { io } from "socket.io-client";
 import { API_URL, getAccessToken } from "../lib/api";
 import { SOCKET_CLIENT_METADATA } from "../lib/socketMetadata";

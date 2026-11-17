@@ -1,4 +1,4 @@
-import type { ManagedRestaurant } from '@findeat/types'
+import type { ManagedRestaurant } from '@rpik/types'
 import { CheckIcon } from '@phosphor-icons/react/dist/csr/Check'
 import { PlusIcon } from '@phosphor-icons/react/dist/csr/Plus'
 

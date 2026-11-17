@@ -3,7 +3,7 @@ import { ArrowClockwiseIcon } from "@phosphor-icons/react/dist/csr/ArrowClockwis
 import { ImageSquareIcon } from "@phosphor-icons/react/dist/csr/ImageSquare";
 import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus";
 import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash";
-import type { ManagedRestaurant, RestaurantPostsPage } from "@findeat/types";
+import type { ManagedRestaurant, RestaurantPostsPage } from "@rpik/types";
 import { request, uploadImage } from "../lib/api";
 
 const MAX_IMAGES = 10;

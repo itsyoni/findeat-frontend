@@ -1,4 +1,4 @@
-import type { SnapTextFont, SnapTextOverlay } from "@findeat/types";
+import type { SnapTextFont, SnapTextOverlay } from "@rpik/types";
 
 export const SNAP_TEXT_FONTS: ReadonlyArray<{
   id: SnapTextFont;

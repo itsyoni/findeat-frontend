@@ -9,7 +9,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { removePostFromAppCache } from "@/hooks/useFeed";
 import { useRestaurantPostFeed } from "@/hooks/useRestaurantPostFeed";
 import { api } from "@/lib/api";
-import type { RestaurantPostSection } from "@findeat/types";
+import type { RestaurantPostSection } from "@rpik/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";

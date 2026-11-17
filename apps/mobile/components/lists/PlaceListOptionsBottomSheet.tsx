@@ -1,6 +1,6 @@
 import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Text from "@/components/common/AppText";
-import type { PlaceListDetail } from "@findeat/types";
+import type { PlaceListDetail } from "@rpik/types";
 import { BottomSheetView } from "@gorhom/bottom-sheet";
 import { router } from "expo-router";
 import {

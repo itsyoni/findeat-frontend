@@ -1,6 +1,6 @@
 import Text from "@/components/common/AppText";
 import RestaurantSearch from "@/components/restaurants/RestaurantSearch";
-import { SelectedRestaurant } from "@findeat/types/restaurant";
+import { SelectedRestaurant } from "@rpik/types/restaurant";
 import { TouchableOpacity, View } from "react-native";
 import { Skeleton, SkeletonPulse, ThemedSafeAreaView } from "@/components/common";
 import SaveDraftButton from "@/components/posts/SaveDraftButton";

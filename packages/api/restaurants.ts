@@ -22,7 +22,7 @@ import type {
   MutedVisitRestaurant,
   VisitDetectionCandidate,
   StayLocationSuggestion,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createRestaurantsApi(api: AxiosInstance) {
@@ -73,7 +73,7 @@ export function createRestaurantsApi(api: AxiosInstance) {
       return data;
     },
 
-    async searchFindEat(query: string, options: SearchOptions = {}) {
+    async searchRpik(query: string, options: SearchOptions = {}) {
       const { data } = await api.get<Restaurant[]>(
         "/restaurants/search/findeat",
         {

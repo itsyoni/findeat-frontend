@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import { ReviewDishDraft } from "@findeat/types/review";
+import { ReviewDishDraft } from "@rpik/types/review";
 import { TouchableOpacity, View } from "react-native";
 import { MinusIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";

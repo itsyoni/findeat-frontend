@@ -12,7 +12,7 @@ import type {
   RestaurantOfferAnalytics,
   RestaurantOfferAudienceType,
   RestaurantOfferType,
-} from "@findeat/types";
+} from "@rpik/types";
 import { request } from "../lib/api";
 
 const audienceOptions: Array<{ value: RestaurantOfferAudienceType; label: string; hint: string }> = [

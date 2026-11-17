@@ -1,4 +1,4 @@
-import type { SearchResultItem } from "@findeat/types";
+import type { SearchResultItem } from "@rpik/types";
 
 const priority = {
   FRIENDS: 0,

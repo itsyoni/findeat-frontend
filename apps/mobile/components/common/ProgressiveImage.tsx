@@ -1,4 +1,4 @@
-import { getThumbnailUrl } from "@findeat/utils";
+import { getThumbnailUrl } from "@rpik/utils";
 import {
   Image as ExpoImage,
   type ImageProps,

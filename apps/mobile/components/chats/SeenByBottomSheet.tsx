@@ -1,7 +1,7 @@
 import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Avatar from "@/components/common/Avatar";
 import Text from "@/components/common/AppText";
-import type { UserSummary } from "@findeat/types";
+import type { UserSummary } from "@rpik/types";
 import { BottomSheetFlatList } from "@gorhom/bottom-sheet";
 import { ChecksIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";

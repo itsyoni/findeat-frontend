@@ -1,5 +1,5 @@
 import type { AxiosInstance } from "axios";
-import type { ProductUpdate } from "@findeat/types";
+import type { ProductUpdate } from "@rpik/types";
 
 export function createProductUpdatesApi(client: AxiosInstance) {
   return {

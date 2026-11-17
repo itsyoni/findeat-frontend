@@ -3,7 +3,7 @@ import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
 import ReportForm from "@/components/moderation/ReportForm";
-import type { Post } from "@findeat/types";
+import type { Post } from "@rpik/types";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import {
   ArchiveIcon,

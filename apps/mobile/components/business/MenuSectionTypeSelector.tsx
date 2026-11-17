@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import type { MenuSectionType } from "@findeat/types";
+import type { MenuSectionType } from "@rpik/types";
 import { ForkKnifeIcon, MartiniIcon } from "phosphor-react-native";
 import { TouchableOpacity, View } from "react-native";
 

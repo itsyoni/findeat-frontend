@@ -31,7 +31,7 @@ import type {
   RestaurantClaim,
   RestaurantConversation,
   RestaurantReview,
-} from "@findeat/types";
+} from "@rpik/types";
 import { AccountAvatar } from "../components/AccountAvatar";
 import { AppLink } from "../components/AppLink";
 import { NotificationsPopover } from "../components/NotificationsPopover";
@@ -784,10 +784,10 @@ export function DashboardPage({ onLogout }: { onLogout: () => void }) {
         </button>
         <div className="brand [display:flex] [align-items:center] [gap:12px] [padding:0_8px_25px] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[font-size:18px] [&_small]:[color:var(--muted)] [&_small]:[font-size:12px] [.restaurant-setup-topbar_&]:[display:flex] [.restaurant-setup-topbar_&]:[align-items:center] [.restaurant-setup-topbar_&]:[gap:10px] [.restaurant-setup-topbar_&>div:last-child]:[display:flex] [.restaurant-setup-topbar_&>div:last-child]:[flex-direction:column] [.admin-layout_header_&]:[padding:0] max-[800px]:[aside_&]:[display:none]">
           <span className="login-brand-mark [display:grid] [place-items:center] [width:46px] [height:46px] [overflow:hidden] [border:1px_solid_var(--line)] [border-radius:15px] [background:#fff8ef] [box-shadow:0_8px_22px_#4d2a1614] [&_img]:[width:37px] [&_img]:[height:37px] [&_img]:[object-fit:contain] dark:[border-color:var(--line)] dark:[background:var(--surface-subtle)] dark:[box-shadow:0_8px_24px_#0005]">
-            <img src="/findeat-favicon.svg" alt="" />
+            <img src="/rpik-logo.png" alt="" />
           </span>
           <div>
-            <strong>FindEat</strong>
+            <strong>Rpik</strong>
             <small>Business</small>
           </div>
         </div>
@@ -796,7 +796,7 @@ export function DashboardPage({ onLogout }: { onLogout: () => void }) {
             <StorefrontIcon size={20} weight="duotone" aria-hidden="true" />
             <div>
               <div className="mobile-nav-title-row max-[800px]:[display:flex] max-[800px]:[align-items:center] max-[800px]:[min-width:0] max-[800px]:[gap:7px] max-[800px]:[&>strong]:[min-width:0]">
-                <strong>FindEat Business</strong>
+                <strong>Rpik Business</strong>
               </div>
               <small>Restaurant workspace</small>
             </div>

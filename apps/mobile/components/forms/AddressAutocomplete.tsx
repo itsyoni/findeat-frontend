@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { TouchableOpacity, View } from "react-native";
 import Text from "../common/AppText";
 import TextInput from "../common/inputs/AppTextInput";
-import type { SelectedAddress } from "@findeat/types";
+import type { SelectedAddress } from "@rpik/types";
 import { useTranslation } from "react-i18next";
 
 type MapboxFeature = {

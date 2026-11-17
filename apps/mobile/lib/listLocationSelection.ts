@@ -1,4 +1,4 @@
-import type { SelectedAddress } from "@findeat/types";
+import type { SelectedAddress } from "@rpik/types";
 
 const pendingSelections = new Map<string, SelectedAddress>();
 

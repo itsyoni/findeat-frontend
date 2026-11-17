@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ActivityIndicator, FlatList, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import FullPageRestaurantPicker from "@/components/restaurants/FullPageRestaurantPicker";
-import type { SelectedRestaurant } from "@findeat/types";
+import type { SelectedRestaurant } from "@rpik/types";
 import { useState } from "react";
 
 type Dispute = {
@@ -107,7 +107,7 @@ export default function RestaurantDisputesScreen() {
                   </TouchableOpacity>
                 </View>
               ) : (
-                <Text weight="bold" className="mt-4 text-amber-600">Waiting for FindEat review</Text>
+                <Text weight="bold" className="mt-4 text-amber-600">Waiting for Rpik review</Text>
               )}
             </View>
           )}

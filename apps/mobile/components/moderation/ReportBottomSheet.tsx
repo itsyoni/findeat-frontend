@@ -1,5 +1,5 @@
 import AppBottomSheet from "@/components/common/AppBottomSheet";
-import type { ReportTargetType } from "@findeat/types";
+import type { ReportTargetType } from "@rpik/types";
 import { BottomSheetView } from "@gorhom/bottom-sheet";
 import ReportForm from "./ReportForm";
 

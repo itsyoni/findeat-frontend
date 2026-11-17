@@ -3,7 +3,7 @@ import SettingsHeader from "@/components/settings/SettingsHeader";
 import useSettingsDirection from "@/components/settings/useSettingsDirection";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { PlannedFeature, PlannedFeatureStatus } from "@findeat/types";
+import type { PlannedFeature, PlannedFeatureStatus } from "@rpik/types";
 import { router } from "expo-router";
 import { CheckCircleIcon, LightbulbIcon, RocketLaunchIcon } from "phosphor-react-native";
 import { useCallback, useEffect, useMemo, useState } from "react";

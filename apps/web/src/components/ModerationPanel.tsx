@@ -7,7 +7,7 @@ import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash";
 import type {
   ModerationReport,
   ReportStatus,
-} from "@findeat/types";
+} from "@rpik/types";
 import { request } from "../lib/api";
 import { UserIdentity } from "./UserIdentity";
 import { confirmAction } from "../lib/appConfirm";
@@ -172,7 +172,7 @@ export function ModerationPanel() {
       title: `${verb[0]?.toUpperCase()}${verb.slice(1)} ${report.reportedUser.username}?`,
       message: suspended
         ? "They will lose access until an admin restores the account."
-        : "Their access to FindEat will be restored.",
+        : "Their access to Rpik will be restored.",
       confirmLabel: suspended ? "Suspend user" : "Restore user",
       tone: suspended ? "warning" : "default",
     }))) return;

@@ -2,7 +2,7 @@ import Text from '@/components/common/AppText';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAppTheme } from '@/contexts/ThemeContext';
 import { api } from '@/lib/api';
-import type { ProductUpdate } from '@findeat/types';
+import type { ProductUpdate } from '@rpik/types';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, TouchableOpacity, View } from 'react-native';
 import ProgressiveImage from "@/components/common/ProgressiveImage";

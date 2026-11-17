@@ -1,5 +1,5 @@
 import { MedalIcon } from '@phosphor-icons/react/dist/csr/Medal'
-import type { ManagedRestaurant } from '@findeat/types'
+import type { ManagedRestaurant } from '@rpik/types'
 
 export function BadgesPage({ restaurant }: { restaurant: ManagedRestaurant }) {
   const badges = restaurant.earnedBadges ?? []

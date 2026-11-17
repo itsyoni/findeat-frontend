@@ -1,7 +1,7 @@
-# FindEat social authentication setup
+# Rpik social authentication setup
 
 The app uses native Google and Apple sign-in. Provider identity tokens are sent
-to the FindEat backend, verified there, and exchanged for normal FindEat access
+to the Rpik backend, verified there, and exchanged for normal Rpik access
 and refresh tokens.
 
 ## Google
@@ -9,8 +9,8 @@ and refresh tokens.
 Create OAuth clients in the same Google Cloud/Firebase project:
 
 - a Web application client (used as the ID-token audience);
-- an Android client for every FindEat package variant and signing certificate;
-- an iOS client for every FindEat bundle identifier.
+- an Android client for every Rpik package variant and signing certificate;
+- an iOS client for every Rpik bundle identifier.
 
 Android packages:
 
@@ -36,10 +36,10 @@ Configure Railway/backend with:
 
 ## Apple
 
-Enable Sign in with Apple for every FindEat App ID in Apple Developer. EAS reads
+Enable Sign in with Apple for every Rpik App ID in Apple Developer. EAS reads
 `ios.usesAppleSignIn` and the Expo config plugin from the project configuration.
 
-The backend accepts the three FindEat native bundle identifiers by default.
+The backend accepts the three Rpik native bundle identifiers by default.
 Override them, if needed, with comma-separated `APPLE_AUTH_AUDIENCES` values.
 
 ## Deploy
@@ -49,4 +49,4 @@ Override them, if needed, with comma-separated `APPLE_AUTH_AUDIENCES` values.
 3. Rebuild the native development apps; Expo Go and older development builds do
    not contain the new native sign-in modules.
 4. Test first-time signup, returning login, email hiding with Apple, and linking
-   a provider to an existing FindEat account with the same verified email.
+   a provider to an existing Rpik account with the same verified email.

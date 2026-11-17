@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createApiClient, createApiFromClient } from "@findeat/api";
+import { createApiClient, createApiFromClient } from "@rpik/api";
 import { TOKEN_KEY } from "@/constants/storage";
 import { refreshStoredSession } from "@/lib/authSession";
 

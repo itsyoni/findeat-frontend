@@ -1,6 +1,6 @@
-# FindEat versioning
+# Rpik versioning
 
-FindEat keeps separate semantic versions for the mobile app and business web
+Rpik keeps separate semantic versions for the mobile app and business web
 app.
 
 ## Mobile

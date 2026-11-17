@@ -2,7 +2,7 @@ import type {
   ProfileTagCollection,
   ProfileTagKey,
   ProfileTagStatus,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createProfileTagsApi(api: AxiosInstance) {

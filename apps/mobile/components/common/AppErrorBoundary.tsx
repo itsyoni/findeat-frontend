@@ -21,7 +21,7 @@ export default class AppErrorBoundary extends Component<Props, State> {
     return (
       <View className="flex-1 items-center justify-center bg-[#FBFAF8] px-8 dark:bg-[#0B0B0A]">
         <Text className="text-center text-2xl font-bold text-[#171716] dark:text-[#F7F6F2]">
-          FindEat needs to reload this screen
+          Rpik needs to reload this screen
         </Text>
         <TouchableOpacity
           className="mt-5 rounded-2xl bg-brand px-6 py-3.5"

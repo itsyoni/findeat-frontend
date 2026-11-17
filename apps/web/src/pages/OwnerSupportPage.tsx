@@ -4,7 +4,7 @@ import type {
   SupportTicket,
   SupportTicketCategory,
   SupportTicketStatus,
-} from "@findeat/types";
+} from "@rpik/types";
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle";
 import { request } from "../lib/api";
 
@@ -117,7 +117,7 @@ export function OwnerSupportPage({ restaurant }: { restaurant: ManagedRestaurant
 
       <div className="owner-support-grid [display:grid] [grid-template-columns:minmax(300px,.78fr)_minmax(0,1.22fr)] [gap:20px] [align-items:start] max-[900px]:[grid-template-columns:1fr]">
         <form className="card [border:1px_solid_var(--line)] [border-radius:18px] [background:var(--surface)] [.performance-grid>&]:[padding:25px] [.pro-secondary-grid>&]:[padding:23px] max-[600px]:[.pro-secondary-grid>&]:[padding:18px] owner-support-form [display:grid] [gap:16px] [padding:24px] [position:sticky] [top:24px] [&_h3]:[margin:0] [&>p]:[margin:0] [&>p]:[color:var(--muted)] [&>p]:[font-size:13px] [&>p]:[line-height:1.5] [&_label>span]:[display:block] [&_label>span]:[margin-bottom:7px] [&_label>span]:[color:var(--muted)] [&_label>span]:[font-size:11px] [&_label>span]:[font-weight:800] [&_label>span]:[letter-spacing:.05em] [&_label>span]:[text-transform:uppercase] [&_select]:[width:100%] [&_input]:[width:100%] [&_textarea]:[width:100%] [&_textarea]:[min-height:140px] [&_textarea]:[resize:vertical] [&_.primary]:[width:100%] max-[900px]:[position:static] max-[600px]:[padding:18px]" onSubmit={(event) => void submit(event)}>
-          <h3>Contact FindEat support</h3>
+          <h3>Contact Rpik support</h3>
           <p>Tell us what you need help with. This request will include the selected restaurant.</p>
           <label>
             <span>Topic</span>
@@ -142,7 +142,7 @@ export function OwnerSupportPage({ restaurant }: { restaurant: ManagedRestaurant
 
         <section className="owner-ticket-history [display:grid] [gap:12px] [min-width:0] [&_.section-title]:[margin-bottom:2px]">
           <div className="section-title [&_h3]:[margin:0] [&_p]:[margin:0] [&_p]:[margin-top:5px] [&_p]:[color:var(--muted)] [&_p]:[font-size:13px] [.owner-ticket-history_&]:[margin-bottom:2px] max-[800px]:[&>div]:[min-width:0]">
-            <div><h3>Your requests</h3><p>Replies from FindEat support appear here.</p></div>
+            <div><h3>Your requests</h3><p>Replies from Rpik support appear here.</p></div>
           </div>
           {loading ? <div className="support-loading [display:grid] [min-height:300px] [place-items:center] [padding:28px] [color:var(--muted)] [text-align:center]">Loading requests…</div> : tickets.length === 0 ? (
             <div className="empty [padding:65px_20px] [border:1px_dashed_#d8d5cf] [border-radius:20px] [text-align:center] [color:var(--muted)] [&_span]:[font-size:35px] [&_h3]:[color:var(--ink)] [&_h3]:[margin:12px_0_6px]">
@@ -157,7 +157,7 @@ export function OwnerSupportPage({ restaurant }: { restaurant: ManagedRestaurant
                 <span className={`support-status [border-radius:999px] [padding:7px_10px] [background:var(--soft)] [color:var(--text)] [white-space:nowrap] [font-size:11px] [font-weight:900] [&.resolved]:[background:#dff5e5] [&.resolved]:[color:#196537] [&.closed]:[background:#dff5e5] [&.closed]:[color:#196537] [&.resolved]:[background:var(--success-soft)] [&.resolved]:[color:var(--success)] [&.closed]:[background:var(--success-soft)] [&.closed]:[color:var(--success)] ${ticket.status.toLowerCase()}`}>{statusLabels[ticket.status]}</span>
               </div>
               <p className="owner-ticket-message [margin:16px_0] [white-space:pre-wrap] [line-height:1.55]">{ticket.message}</p>
-              {ticket.adminReply ? <div className="owner-ticket-reply [margin:14px_0] [padding:14px] [border-left:4px_solid_var(--accent)] [border-radius:12px] [background:var(--soft)] [&_strong]:[font-size:12px] [&_p]:[margin:5px_0_0] [&_p]:[white-space:pre-wrap] [&_p]:[line-height:1.5]"><strong>FindEat support</strong><p>{ticket.adminReply}</p></div> : <small className="muted [.login-card>&]:[line-height:1.55] [color:var(--muted)] max-[650px]:[.messages-heading_&]:[display:none] max-[800px]:[.support-admin-content_.support-heading_&]:[display:none]">Awaiting a response</small>}
+              {ticket.adminReply ? <div className="owner-ticket-reply [margin:14px_0] [padding:14px] [border-left:4px_solid_var(--accent)] [border-radius:12px] [background:var(--soft)] [&_strong]:[font-size:12px] [&_p]:[margin:5px_0_0] [&_p]:[white-space:pre-wrap] [&_p]:[line-height:1.5]"><strong>Rpik support</strong><p>{ticket.adminReply}</p></div> : <small className="muted [.login-card>&]:[line-height:1.55] [color:var(--muted)] max-[650px]:[.messages-heading_&]:[display:none] max-[800px]:[.support-admin-content_.support-heading_&]:[display:none]">Awaiting a response</small>}
               <time>{new Date(ticket.createdAt).toLocaleString()}</time>
             </article>
           ))}

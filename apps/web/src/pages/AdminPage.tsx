@@ -29,7 +29,7 @@ import type {
   AdminUser,
   BusinessAccount,
   RestaurantClaim,
-} from "@findeat/types";
+} from "@rpik/types";
 import { AccountAvatar } from "../components/AccountAvatar";
 import { RestaurantOwnershipManager } from "../components/RestaurantOwnershipManager";
 import { SupportTicketsPanel } from "../components/SupportTicketsPanel";
@@ -323,10 +323,10 @@ export function AdminPage({
         </button>
         <div className="brand [display:flex] [align-items:center] [gap:12px] [padding:0_8px_25px] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[font-size:18px] [&_small]:[color:var(--muted)] [&_small]:[font-size:12px] [.restaurant-setup-topbar_&]:[display:flex] [.restaurant-setup-topbar_&]:[align-items:center] [.restaurant-setup-topbar_&]:[gap:10px] [.restaurant-setup-topbar_&>div:last-child]:[display:flex] [.restaurant-setup-topbar_&>div:last-child]:[flex-direction:column] [.admin-layout_header_&]:[padding:0] max-[800px]:[aside_&]:[display:none]">
           <span className="login-brand-mark [display:grid] [place-items:center] [width:46px] [height:46px] [overflow:hidden] [border:1px_solid_var(--line)] [border-radius:15px] [background:#fff8ef] [box-shadow:0_8px_22px_#4d2a1614] [&_img]:[width:37px] [&_img]:[height:37px] [&_img]:[object-fit:contain] dark:[border-color:var(--line)] dark:[background:var(--surface-subtle)] dark:[box-shadow:0_8px_24px_#0005]">
-            <img src="/findeat-favicon.svg" alt="" />
+            <img src="/rpik-logo.png" alt="" />
           </span>
           <div>
-            <strong>FindEat</strong>
+            <strong>Rpik</strong>
             <small>Admin workspace</small>
           </div>
         </div>
@@ -335,7 +335,7 @@ export function AdminPage({
             <ShieldCheckIcon size={20} weight="duotone" aria-hidden="true" />
             <div>
               <strong>Admin workspace</strong>
-              <small>FindEat administration</small>
+              <small>Rpik administration</small>
             </div>
           </div>
           <button
@@ -761,7 +761,7 @@ export function AdminPage({
                   <p className="eyebrow [color:var(--accent)] [font-size:12px] [font-weight:800] [letter-spacing:0.12em] [margin:20px_0_8px] [.error-page-copy_&]:[margin:0_0_14px] [.error-page-copy>p:not(&)]:[max-width:570px] [.error-page-copy>p:not(&)]:[margin-bottom:0] [.error-page-copy>p:not(&)]:[color:var(--muted)] [.error-page-copy>p:not(&)]:[font-size:clamp(16px,_2vw,_19px)] [.error-page-copy>p:not(&)]:[line-height:1.65] max-[760px]:[.error-page-copy>p:not(&)]:[margin-inline:auto] [.legal-hero_&]:[margin-top:0] [.legal-hero>p:not(&):not(.legal-effective)]:[color:#625d56] [.legal-hero>p:not(&):not(.legal-effective)]:[font-size:16px] [.legal-hero>p:not(&):not(.legal-effective)]:[line-height:1.75] [.deletion-hero_&]:[margin-top:0] [.admin-monitor-card-heading_&]:[margin:0_0_5px] [.premium-title_&]:[margin-bottom:8px] max-[650px]:[.messages-heading_&]:[display:none] dark:[.legal-hero>p:not(&):not(.legal-effective)]:[color:#bcb5ac] [.restaurant-badges-page_&]:[color:#ff7255] [.restaurant-badges-page_&]:[font-size:12px] [.restaurant-badges-page_&]:[font-weight:800] [.restaurant-badges-page_&]:[letter-spacing:0.14em] [.restaurant-badges-page_&]:[text-transform:uppercase]">ACCESS CONTROL</p>
                   <h2>Admins</h2>
                   <p className="muted [.login-card>&]:[line-height:1.55] [color:var(--muted)] max-[650px]:[.messages-heading_&]:[display:none] max-[800px]:[.support-admin-content_.support-heading_&]:[display:none]">
-                    Give trusted existing FindEat users access to this web
+                    Give trusted existing Rpik users access to this web
                     administration area.
                   </p>
                 </div>

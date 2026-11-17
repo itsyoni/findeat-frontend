@@ -15,10 +15,10 @@ import {
 import { api } from "@/lib/api";
 import { getFreshDeviceLocation } from "@/lib/currentLocation";
 import { refreshRecentSearchItems, searchGlobal } from "@/services/search";
-import type { FeedScope } from "@findeat/types/post";
-import { SearchEntityType, SearchResultItem } from "@findeat/types/search";
+import type { FeedScope } from "@rpik/types/post";
+import { SearchEntityType, SearchResultItem } from "@rpik/types/search";
 import { InfiniteData, useQueryClient } from "@tanstack/react-query";
-import type { FeedPage, RecentSearchItem } from "@findeat/types";
+import type { FeedPage, RecentSearchItem } from "@rpik/types";
 import { router, useFocusEffect } from "expo-router";
 import {
   useCallback,

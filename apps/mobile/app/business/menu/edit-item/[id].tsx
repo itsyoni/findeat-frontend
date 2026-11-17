@@ -3,7 +3,7 @@ import { AppButton, TextInput , ThemedSafeAreaView } from "@/components/common";
 import Text from "@/components/common/AppText";
 import KeyboardAwareFormScrollView from "@/components/common/layout/KeyboardAwareFormScrollView";
 import { api } from "@/lib/api";
-import { getErrorMessage } from "@findeat/utils";
+import { getErrorMessage } from "@rpik/utils";
 import { uploadImage } from "@/lib/uploadImage";
 import * as ImagePicker from "expo-image-picker";
 import { router, useLocalSearchParams } from "expo-router";

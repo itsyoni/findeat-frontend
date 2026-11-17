@@ -7,7 +7,7 @@ import type {
   RestaurantOffer,
   RestaurantOfferClaim,
   RewardSavingsSummary,
-} from "@findeat/types";
+} from "@rpik/types";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";

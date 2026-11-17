@@ -1,4 +1,4 @@
-# FindEat mobile versioning
+# Rpik mobile versioning
 
 `app.json` is the source of truth for the user-facing app version. The version commands keep `apps/mobile/package.json` and the workspace lockfile synchronized with it.
 

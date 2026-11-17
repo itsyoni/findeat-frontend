@@ -4,13 +4,13 @@ import type {
   ManagedRestaurant,
   ReservationProvider,
   RestaurantReservationConfig,
-} from "@findeat/types";
+} from "@rpik/types";
 import { request } from "../lib/api";
 import { CustomDropdown } from "./CustomDropdown";
 
 const providerOptions = [
   { value: "NONE", label: "Choose a booking service" },
-  { value: "FINDEAT", label: "FindEat native booking · Pro" },
+  { value: "FINDEAT", label: "Rpik native booking · Pro" },
   { value: "ONTOP", label: "Ontopo" },
   { value: "TABIT", label: "Tabit" },
   { value: "OTHER", label: "Other provider" },
@@ -114,7 +114,7 @@ export function ReservationSettingsPanel({
             <p className="m-0 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">Reservations</p>
             <h3 className="m-0 mt-1 text-xl font-black text-[var(--ink)]">Online booking</h3>
             <p className="m-0 mt-1 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-              Add your existing booking page so guests can open it directly from your FindEat profile.
+              Add your existing booking page so guests can open it directly from your Rpik profile.
             </p>
           </div>
         </div>
@@ -177,7 +177,7 @@ export function ReservationSettingsPanel({
             />
           </label>
           <p className="m-0 text-xs leading-5 text-[var(--muted)] md:col-span-2">
-            Copy the public booking link from Ontopo, Tabit, or your other booking service. FindEat will open that page when a guest taps Book a Table.
+            Copy the public booking link from Ontopo, Tabit, or your other booking service. Rpik will open that page when a guest taps Book a Table.
           </p>
         </div>
       ) : (

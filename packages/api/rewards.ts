@@ -3,7 +3,7 @@ import type {
   AvailableRewardsResponse,
   RestaurantOfferClaim,
   RewardSavingsSummary,
-} from "@findeat/types";
+} from "@rpik/types";
 
 export function createRewardsApi(client: AxiosInstance) {
   return {

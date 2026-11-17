@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus";
 import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash";
 import { UserCircleIcon } from "@phosphor-icons/react/dist/csr/UserCircle";
-import type { ManagedRestaurant, RestaurantPermission, RestaurantTeam } from "@findeat/types";
+import type { ManagedRestaurant, RestaurantPermission, RestaurantTeam } from "@rpik/types";
 import { request } from "../lib/api";
 
 const permissionCopy: Record<RestaurantPermission, { title: string; detail: string }> = {
@@ -16,7 +16,7 @@ const permissionCopy: Record<RestaurantPermission, { title: string; detail: stri
   MANAGE_PROFILE: { title: "Restaurant profile", detail: "Update public restaurant details, hours, and media." },
   MANAGE_MESSAGES: { title: "Messages", detail: "Read and reply to restaurant conversations." },
   VIEW_NOTIFICATIONS: { title: "Business notifications", detail: "See activity addressed to the restaurant." },
-  CONTACT_SUPPORT: { title: "Support", detail: "Contact FindEat support for this restaurant." },
+  CONTACT_SUPPORT: { title: "Support", detail: "Contact Rpik support for this restaurant." },
 };
 
 export function TeamPage({ restaurant }: { restaurant: ManagedRestaurant }) {
@@ -90,7 +90,7 @@ export function TeamPage({ restaurant }: { restaurant: ManagedRestaurant }) {
     <div className="mx-auto w-full max-w-280 px-10.5 py-11 max-[800px]:px-4 max-[800px]:py-6">
       <p className="mb-2 text-xs font-black tracking-[.12em] text-accent">BUSINESS ACCESS</p>
       <h2 className="mb-2 text-[clamp(30px,4vw,44px)] tracking-[-.04em]">Team & roles</h2>
-      <p className="m-0 max-w-3xl text-sm leading-6 text-muted">Add an existing FindEat user to {restaurant.name} first, then assign a role. Their personal profile stays separate from everything they do for the restaurant.</p>
+      <p className="m-0 max-w-3xl text-sm leading-6 text-muted">Add an existing Rpik user to {restaurant.name} first, then assign a role. Their personal profile stays separate from everything they do for the restaurant.</p>
       {error ? <p className="mt-5 rounded-xl bg-danger-soft px-4 py-3 text-sm font-bold text-danger">{error}</p> : null}
 
       <div className="mt-7 grid grid-cols-[minmax(0,1fr)_minmax(320px,.8fr)] gap-5 max-[900px]:grid-cols-1">

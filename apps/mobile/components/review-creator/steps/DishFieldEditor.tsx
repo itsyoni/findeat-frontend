@@ -1,7 +1,7 @@
 import Text from "@/components/common/AppText";
 import { TextInput } from "@/components/common";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import type { ReviewDishFormDraft } from "@findeat/types/review";
+import type { ReviewDishFormDraft } from "@rpik/types/review";
 import * as Haptics from "expo-haptics";
 import { ChatTextIcon, ForkKnifeIcon } from "phosphor-react-native";
 import {

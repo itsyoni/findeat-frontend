@@ -6,7 +6,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
 import { signupSchema } from "@/lib/validation/auth";
-import { getErrorMessage } from "@findeat/utils";
+import { getErrorMessage } from "@rpik/utils";
 import {
   CheckCircleIcon,
   EnvelopeSimpleIcon,

@@ -21,7 +21,7 @@ import {
   saveVisitDetectionPreferences,
   setActiveVisitDetectionUser,
 } from "@/lib/visitDetection/storage";
-import type { VisitDetectionPreferences } from "@findeat/types";
+import type { VisitDetectionPreferences } from "@rpik/types";
 import * as Location from "expo-location";
 import { usePathname } from "expo-router";
 import {

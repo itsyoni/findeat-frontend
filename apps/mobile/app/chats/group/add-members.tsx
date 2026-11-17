@@ -5,7 +5,7 @@ import SearchResultRow from "@/components/search/SearchResultRow";
 import SearchResultsView from "@/components/search/SearchResultsView";
 import { api } from "@/lib/api";
 import { searchFriends } from "@/services/search";
-import { SearchResultItem } from "@findeat/types/search";
+import { SearchResultItem } from "@rpik/types/search";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { UserPlusIcon } from "phosphor-react-native";
 import DirectionalIcon from "@/components/common/icons/DirectionalIcon";

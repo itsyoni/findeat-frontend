@@ -4,7 +4,7 @@ import PostOptionsBottomSheet from "@/components/chats/PostOptionsBottomSheet";
 import SharePostBottomSheet from "@/components/chats/share/SharePostBottomSheet";
 import ContentFeedList from "@/components/posts/content/ContentFeed";
 import { api } from "@/lib/api";
-import { Post } from "@findeat/types/post";
+import { Post } from "@rpik/types/post";
 import {
   router,
   useFocusEffect,

@@ -9,7 +9,7 @@ import type {
   SelectedReviewDish,
   SelectedRestaurant,
   SoundSelection,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { PhotoFilterId } from "@/lib/photoFilters";
 import type { ContentCropRect } from "@/components/create/ContentCropPreview";
 import type { ImageMarkupState } from "@/lib/renderImageMarkup";

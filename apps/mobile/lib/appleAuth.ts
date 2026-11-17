@@ -1,5 +1,5 @@
 import * as AppleAuthentication from "expo-apple-authentication";
-import type { SocialAuthInput } from "@findeat/types";
+import type { SocialAuthInput } from "@rpik/types";
 
 export async function requestAppleAuth(): Promise<SocialAuthInput> {
   const credential = await AppleAuthentication.signInAsync({

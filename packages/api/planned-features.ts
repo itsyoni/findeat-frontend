@@ -1,5 +1,5 @@
 import type { AxiosInstance } from "axios";
-import type { PlannedFeature } from "@findeat/types";
+import type { PlannedFeature } from "@rpik/types";
 
 export function createPlannedFeaturesApi(client: AxiosInstance) {
   return {

@@ -5,7 +5,7 @@ import KeyboardAwareFormScrollView from '@/components/common/layout/KeyboardAwar
 import SettingsHeader from '@/components/settings/SettingsHeader';
 import { useAppTheme } from '@/contexts/ThemeContext';
 import { api } from '@/lib/api';
-import type { SupportTicket, SupportTicketCategory, SupportTicketStatus } from '@findeat/types';
+import type { SupportTicket, SupportTicketCategory, SupportTicketStatus } from '@rpik/types';
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

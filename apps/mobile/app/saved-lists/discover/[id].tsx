@@ -9,6 +9,9 @@ import PostOptionsBottomSheet from "@/components/chats/PostOptionsBottomSheet";
 import SharePostBottomSheet from "@/components/chats/share/SharePostBottomSheet";
 import ContentFeed from "@/components/posts/content/ContentFeed";
 import MapRestaurantListCard from "@/components/restaurants/MapRestaurantListCard";
+import RestaurantBadge from "@/components/restaurants/RestaurantBadge";
+import RestaurantStats from "@/components/restaurants/RestaurantStats";
+import { useActiveCountry } from "@/contexts/ActiveCountryContext";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { useToast } from "@/contexts/ToastContext";
 import {
@@ -20,7 +23,7 @@ import { api } from "@/lib/api";
 import { AppAlert as Alert } from "@/lib/appAlert";
 import { getFreshDeviceLocation } from "@/lib/currentLocation";
 import { mergeRestaurantSearchResults } from "@/lib/restaurantSearchResults";
-import type { PlaceListDetail, Restaurant, SelectedRestaurant } from "@findeat/types";
+import type { PlaceListDetail, Restaurant, SelectedRestaurant } from "@rpik/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQueryClient } from "@tanstack/react-query";
 import { BottomSheetView } from "@gorhom/bottom-sheet";
@@ -37,6 +40,7 @@ import {
   PencilSimpleIcon,
   PlusIcon,
   StorefrontIcon,
+  XIcon,
 } from "phosphor-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -51,6 +55,7 @@ export default function DiscoverListPlacesScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation("common");
   const { isDark } = useAppTheme();
+  const { activeCountry } = useActiveCountry();
   const { showToast } = useToast();
   const queryClient = useQueryClient();
   const camera = useRef<Mapbox.Camera>(null);
@@ -70,6 +75,8 @@ export default function DiscoverListPlacesScreen() {
     new Set(),
   );
   const [stayInfoOpen, setStayInfoOpen] = useState(false);
+  const [selectedMapPlace, setSelectedMapPlace] =
+    useState<SelectedRestaurant | null>(null);
 
   async function returnToMyLocation() {
     try {
@@ -105,21 +112,68 @@ export default function DiscoverListPlacesScreen() {
     void AsyncStorage.setItem(`trip-discovery-mode.${id}`, mode);
   }, [id, mode]);
 
+  const isRegularFolder = Boolean(list && !list.eventType);
+  const activeCountryBounds = useMemo(
+    () =>
+      activeCountry?.viewport
+        ? {
+            south: activeCountry.viewport.southwest[1],
+            west: activeCountry.viewport.southwest[0],
+            north: activeCountry.viewport.northeast[1],
+            east: activeCountry.viewport.northeast[0],
+          }
+        : null,
+    [activeCountry],
+  );
+  const discoveryLatitude = isRegularFolder
+    ? activeCountry?.latitude
+    : list?.stayLocation?.latitude ?? list?.eventLocationLatitude;
+  const discoveryLongitude = isRegularFolder
+    ? activeCountry?.longitude
+    : list?.stayLocation?.longitude ?? list?.eventLocationLongitude;
+  const discoveryCountryCode = isRegularFolder
+    ? activeCountry?.code
+    : list?.destinationCountryCode;
+  const discoveryBounds = isRegularFolder
+    ? activeCountryBounds
+    : list?.destinationBounds;
+
   useEffect(() => {
-    if (!list || list.eventLocationLatitude == null || list.eventLocationLongitude == null) return;
-    const bounds = list.destinationBounds;
+    if (!list) return;
+    if (isRegularFolder && !discoveryCountryCode) return;
+    if (
+      !isRegularFolder &&
+      (discoveryLatitude == null || discoveryLongitude == null)
+    ) {
+      return;
+    }
     void api.restaurants
       .discoverForMap({
-        latitude: list.stayLocation?.latitude ?? list.eventLocationLatitude,
-        longitude: list.stayLocation?.longitude ?? list.eventLocationLongitude,
-        radiusKm: bounds ? undefined : 40,
-        limit: 200,
-        countryCode: list.destinationCountryCode ?? undefined,
-        ...(bounds ?? {}),
+        ...(discoveryLatitude != null && discoveryLongitude != null
+          ? {
+              latitude: discoveryLatitude,
+              longitude: discoveryLongitude,
+            }
+          : {}),
+        radiusKm: isRegularFolder
+          ? undefined
+          : discoveryBounds
+            ? undefined
+            : 40,
+        limit: isRegularFolder ? 2_000 : 200,
+        countryCode: discoveryCountryCode ?? undefined,
+        ...(discoveryBounds ?? {}),
       })
       .then(setRestaurants)
       .catch(() => setRestaurants([]));
-  }, [list]);
+  }, [
+    discoveryBounds,
+    discoveryCountryCode,
+    discoveryLatitude,
+    discoveryLongitude,
+    isRegularFolder,
+    list,
+  ]);
 
   useEffect(() => {
     const query = placeQuery.trim();
@@ -129,15 +183,14 @@ export default function DiscoverListPlacesScreen() {
       setSearchingPlaces(true);
       void api.restaurants
         .search(query, {
-          ...(list?.eventLocationLatitude != null &&
-          list.eventLocationLongitude != null
+          ...(discoveryLatitude != null && discoveryLongitude != null
             ? {
-                latitude: list.eventLocationLatitude,
-                longitude: list.eventLocationLongitude,
+                latitude: discoveryLatitude,
+                longitude: discoveryLongitude,
               }
             : {}),
           languageCode: i18n.resolvedLanguage ?? i18n.language,
-          countryCode: list?.destinationCountryCode ?? undefined,
+          countryCode: discoveryCountryCode ?? undefined,
         })
         .then((response) => {
           if (active) {
@@ -157,17 +210,28 @@ export default function DiscoverListPlacesScreen() {
       active = false;
       clearTimeout(timeout);
     };
-  }, [i18n.language, i18n.resolvedLanguage, list, mode, placeQuery]);
+  }, [
+    discoveryCountryCode,
+    discoveryLatitude,
+    discoveryLongitude,
+    i18n.language,
+    i18n.resolvedLanguage,
+    mode,
+    placeQuery,
+  ]);
 
-  const area =
-    list?.eventLocationLatitude != null && list.eventLocationLongitude != null
+  const area = list &&
+    ((isRegularFolder && discoveryCountryCode) ||
+      (discoveryLatitude != null && discoveryLongitude != null))
       ? {
-          id: list.id,
-          latitude: list.eventLocationLatitude,
-          longitude: list.eventLocationLongitude,
-          radiusKm: list.destinationBounds ? 200 : 40,
-          countryCode: list.destinationCountryCode,
-          bounds: list.destinationBounds,
+          id: isRegularFolder
+            ? `${list.id}:${discoveryCountryCode}`
+            : list.id,
+          latitude: discoveryLatitude ?? undefined,
+          longitude: discoveryLongitude ?? undefined,
+          radiusKm: isRegularFolder ? null : discoveryBounds ? 200 : 40,
+          countryCode: discoveryCountryCode,
+          bounds: discoveryBounds,
         }
       : null;
   const feed = useAreaFeed("CONTENT", area);
@@ -206,7 +270,7 @@ export default function DiscoverListPlacesScreen() {
 
   function searchResultKey(item: SelectedRestaurant) {
     return item.source === "FINDEAT"
-      ? `findeat-${item.restaurant.id}`
+      ? `rpik-${item.restaurant.id}`
       : `google-${item.googlePlaceId}`;
   }
 
@@ -243,6 +307,50 @@ export default function DiscoverListPlacesScreen() {
     } finally {
       setAddingPlaceKey(null);
     }
+  }
+
+  function selectMapPlace(item: SelectedRestaurant) {
+    const restaurant =
+      item.source === "FINDEAT" ? item.restaurant : item;
+    setStayInfoOpen(false);
+    setSelectedMapPlace(item);
+
+    if (restaurant.latitude != null && restaurant.longitude != null) {
+      camera.current?.setCamera({
+        centerCoordinate: [restaurant.longitude, restaurant.latitude],
+        zoomLevel: 15,
+        padding: {
+          paddingTop: 60,
+          paddingRight: 32,
+          paddingBottom: 280,
+          paddingLeft: 32,
+        },
+        animationDuration: 500,
+      });
+    }
+
+    if (item.source !== "FINDEAT") return;
+    const restaurantId = item.restaurant.id;
+    void api.restaurants
+      .get(restaurantId)
+      .then((details) => {
+        setSelectedMapPlace((current) =>
+          current?.source === "FINDEAT" &&
+          current.restaurant.id === restaurantId
+            ? {
+                source: "FINDEAT",
+                restaurant: {
+                  ...details,
+                  userRestaurant:
+                    item.restaurant.userRestaurant ?? details.userRestaurant,
+                },
+              }
+            : current,
+        );
+      })
+      .catch((error: unknown) => {
+        console.error("Could not load restaurant preview", error);
+      });
   }
 
   function renderPlaceSearchResult(item: SelectedRestaurant) {
@@ -290,7 +398,7 @@ export default function DiscoverListPlacesScreen() {
             ) : null}
             {item.source === "GOOGLE" ? (
               <Text className="mt-1 text-[10px] font-bold text-amber-600 dark:text-amber-300">
-                New to FindEat
+                New to Rpik
               </Text>
             ) : null}
           </View>
@@ -349,6 +457,36 @@ export default function DiscoverListPlacesScreen() {
     );
   }
 
+  const selectedPreview = selectedMapPlace
+    ? selectedMapPlace.source === "FINDEAT"
+      ? selectedMapPlace.restaurant
+      : selectedMapPlace
+    : null;
+  const selectedPreviewRestaurant =
+    selectedMapPlace?.source === "FINDEAT"
+      ? selectedMapPlace.restaurant
+      : null;
+  const selectedReviews =
+    selectedPreviewRestaurant?.posts?.filter((post) => post.type === "REVIEW") ??
+    [];
+  const selectedRatings = selectedReviews
+    .map((post) => post.rating)
+    .filter((rating): rating is number => rating != null);
+  const selectedAverageRating =
+    selectedPreviewRestaurant?.averageRating ??
+    (selectedRatings.length > 0
+      ? selectedRatings.reduce((total, rating) => total + rating, 0) /
+        selectedRatings.length
+      : null);
+  const selectedMapPlaceKey = selectedMapPlace
+    ? searchResultKey(selectedMapPlace)
+    : null;
+  const selectedMapPlaceAdded = selectedMapPlace
+    ? selectedMapPlace.source === "FINDEAT"
+      ? savedIds.has(selectedMapPlace.restaurant.id)
+      : addedGooglePlaceIds.has(selectedMapPlace.googlePlaceId)
+    : false;
+
   const background = isDark ? "#0B0B0A" : "#FBFAF8";
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: background }}>
@@ -358,14 +496,25 @@ export default function DiscoverListPlacesScreen() {
         </TouchableOpacity>
         <View className="min-w-0 flex-1 items-center">
           <Text numberOfLines={1} className="text-lg font-bold text-black dark:text-white">{list?.name ?? t("addPlaces")}</Text>
-          {list?.eventLocation ? <Text numberOfLines={1} className="text-xs text-gray-500">{list.eventLocation}</Text> : null}
+          {isRegularFolder && activeCountry?.name ? (
+            <Text numberOfLines={1} className="text-xs text-gray-500">
+              {activeCountry.name}
+            </Text>
+          ) : list?.eventLocation ? (
+            <Text numberOfLines={1} className="text-xs text-gray-500">
+              {list.eventLocation}
+            </Text>
+          ) : null}
         </View>
         <View className="h-11 w-11" />
       </View>
 
       <Tabs
         activeTab={mode}
-        onChange={setMode}
+        onChange={(nextMode) => {
+          setSelectedMapPlace(null);
+          setMode(nextMode);
+        }}
         tabs={[
           { label: "Feed", value: "FEED" },
           { label: "Map", value: "MAP" },
@@ -435,22 +584,61 @@ export default function DiscoverListPlacesScreen() {
             <Mapbox.Camera
               ref={camera}
               defaultSettings={{
-                centerCoordinate: [list?.eventLocationLongitude ?? 0, list?.eventLocationLatitude ?? 0],
+                centerCoordinate: [
+                  discoveryLongitude ?? 0,
+                  discoveryLatitude ?? 0,
+                ],
                 zoomLevel: 11,
               }}
             />
-            {restaurants.filter((restaurant) => restaurant.latitude != null && restaurant.longitude != null).map((restaurant) => (
-              <Mapbox.PointAnnotation
-                key={restaurant.id}
-                id={`trip-${restaurant.id}`}
-                coordinate={[restaurant.longitude!, restaurant.latitude!]}
-                onSelected={() => router.push({ pathname: "/restaurants/[id]", params: { id: restaurant.id } })}
-              >
-                <View className="h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-brand">
-                  <MapPinIcon size={18} color="#FAF9F6" weight="fill" />
-                </View>
-              </Mapbox.PointAnnotation>
-            ))}
+            {restaurants
+              .filter(
+                (restaurant) =>
+                  restaurant.latitude != null && restaurant.longitude != null,
+              )
+              .map((restaurant) => {
+                const selected =
+                  selectedMapPlace?.source === "FINDEAT" &&
+                  selectedMapPlace.restaurant.id === restaurant.id;
+                return (
+                  <Mapbox.MarkerView
+                    key={restaurant.id}
+                    coordinate={[restaurant.longitude!, restaurant.latitude!]}
+                    anchor={{ x: 0.5, y: 0.5 }}
+                    allowOverlap
+                    allowOverlapWithPuck
+                    isSelected={selected}
+                  >
+                    <TouchableOpacity
+                      activeOpacity={0.85}
+                      onPress={() =>
+                        selectMapPlace({ source: "FINDEAT", restaurant })
+                      }
+                      style={{
+                        width: selected ? 52 : 48,
+                        height: selected ? 52 : 48,
+                        borderRadius: selected ? 26 : 24,
+                        borderWidth: selected ? 4 : 3,
+                        borderColor: selected ? "#111827" : "#6B7280",
+                        backgroundColor: isDark ? "#111827" : "#FAF9F6",
+                        padding: 3,
+                        shadowColor: "#0B0B0A",
+                        shadowOpacity: 0.22,
+                        shadowRadius: 4,
+                        shadowOffset: { width: 0, height: 2 },
+                        elevation: 5,
+                      }}
+                    >
+                      <Avatar
+                        uri={restaurant.logoUrl}
+                        username={restaurant.name}
+                        fallbackType="restaurant"
+                        size={selected ? 38 : 36}
+                      />
+                    </TouchableOpacity>
+                  </Mapbox.MarkerView>
+                );
+              })}
             {placeQuery.trim().length >= 2
               ? placeSearchResults.map((item) => {
                   const restaurant =
@@ -459,15 +647,31 @@ export default function DiscoverListPlacesScreen() {
                   const longitude = restaurant.longitude;
                   if (latitude == null || longitude == null) return null;
                   return (
-                    <Mapbox.PointAnnotation
+                    <Mapbox.MarkerView
                       key={`search-${searchResultKey(item)}`}
-                      id={`search-${searchResultKey(item)}`}
                       coordinate={[longitude, latitude]}
+                      anchor={{ x: 0.5, y: 0.5 }}
+                      allowOverlap
+                      allowOverlapWithPuck
+                      isSelected={selectedMapPlaceKey === searchResultKey(item)}
                     >
-                      <View className="h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-amber-600">
-                        <StorefrontIcon size={17} color="#FAF9F6" weight="fill" />
-                      </View>
-                    </Mapbox.PointAnnotation>
+                      <TouchableOpacity
+                        activeOpacity={0.85}
+                        onPress={() => selectMapPlace(item)}
+                        className="h-12 w-12 items-center justify-center rounded-full border-[3px] border-gray-500 bg-white p-[3px] shadow-lg dark:bg-gray-900"
+                      >
+                        <Avatar
+                          uri={
+                            item.source === "FINDEAT"
+                              ? item.restaurant.logoUrl
+                              : null
+                          }
+                          username={restaurant.name}
+                          fallbackType="restaurant"
+                          size={36}
+                        />
+                      </TouchableOpacity>
+                    </Mapbox.MarkerView>
                   );
                 })
               : null}
@@ -475,7 +679,10 @@ export default function DiscoverListPlacesScreen() {
               <Mapbox.PointAnnotation
                 id="trip-stay"
                 coordinate={[list.stayLocation.longitude, list.stayLocation.latitude]}
-                onSelected={() => setStayInfoOpen(true)}
+                onSelected={() => {
+                  setSelectedMapPlace(null);
+                  setStayInfoOpen(true);
+                }}
               >
                 <View
                   className="h-14 w-14 items-center justify-center rounded-full bg-white dark:bg-gray-900"
@@ -584,6 +791,132 @@ export default function DiscoverListPlacesScreen() {
           }
         />
       )}
+
+      <AppBottomSheet
+        open={Boolean(selectedMapPlace && selectedPreview)}
+        onClose={() => setSelectedMapPlace(null)}
+        snapPoints={[selectedPreviewRestaurant ? "58%" : "42%"]}
+      >
+        <BottomSheetView className="flex-1 px-5 pb-7 pt-1">
+          {selectedMapPlace && selectedPreview ? (
+            <>
+              <TouchableOpacity
+                accessibilityRole="button"
+                accessibilityLabel={t("close")}
+                onPress={() => setSelectedMapPlace(null)}
+                className="absolute right-4 top-1 z-10 rounded-full bg-gray-100 p-2 dark:bg-gray-800"
+              >
+                <XIcon size={18} color="#6B7280" weight="bold" />
+              </TouchableOpacity>
+
+              <View className="flex-row items-center pt-2">
+                <Avatar
+                  uri={selectedPreviewRestaurant?.logoUrl}
+                  username={selectedPreview.name}
+                  size={56}
+                  fallbackType="restaurant"
+                />
+                <View className="ml-4 min-w-0 flex-1 pr-8">
+                  <View className="flex-row items-center">
+                    <Text
+                      numberOfLines={1}
+                      className="min-w-0 flex-shrink text-lg font-bold text-black dark:text-white"
+                    >
+                      {selectedPreview.name}
+                    </Text>
+                    {selectedPreviewRestaurant ? (
+                      <RestaurantBadge status={selectedPreviewRestaurant.status} />
+                    ) : null}
+                  </View>
+                  {selectedPreview.address || selectedPreview.city ? (
+                    <Text numberOfLines={2} className="mt-2 text-gray-500">
+                      {[selectedPreview.address, selectedPreview.city]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </Text>
+                  ) : null}
+                  {selectedMapPlace.source === "GOOGLE" ? (
+                    <Text className="mt-1 text-xs font-bold text-amber-600 dark:text-amber-300">
+                      New to Rpik
+                    </Text>
+                  ) : null}
+                </View>
+              </View>
+
+              {selectedPreviewRestaurant?.bio ? (
+                <Text
+                  numberOfLines={3}
+                  className="mt-4 leading-5 text-gray-600 dark:text-gray-300"
+                >
+                  {selectedPreviewRestaurant.bio}
+                </Text>
+              ) : null}
+
+              {selectedPreviewRestaurant ? (
+                <RestaurantStats
+                  averageRating={selectedAverageRating}
+                  reviewsCount={
+                    selectedPreviewRestaurant.reviewsCount ??
+                    selectedReviews.length
+                  }
+                  followersCount={selectedPreviewRestaurant.followersCount ?? 0}
+                />
+              ) : null}
+
+              <View className="mt-5 flex-row gap-3">
+                {selectedPreviewRestaurant ? (
+                  <TouchableOpacity
+                    className="h-12 flex-1 items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800"
+                    onPress={() => {
+                      const restaurantId = selectedPreviewRestaurant.id;
+                      setSelectedMapPlace(null);
+                      router.push({
+                        pathname: "/restaurants/[id]",
+                        params: { id: restaurantId },
+                      });
+                    }}
+                  >
+                    <Text className="font-bold text-black dark:text-white">
+                      {t("map:viewRestaurant")}
+                    </Text>
+                  </TouchableOpacity>
+                ) : null}
+                <TouchableOpacity
+                  disabled={
+                    selectedMapPlaceAdded ||
+                    addingPlaceKey === selectedMapPlaceKey
+                  }
+                  onPress={() => void addSearchResult(selectedMapPlace)}
+                  className={`h-12 flex-1 flex-row items-center justify-center rounded-2xl ${
+                    selectedMapPlaceAdded
+                      ? "bg-green-100 dark:bg-green-950"
+                      : "bg-brand"
+                  }`}
+                >
+                  {addingPlaceKey === selectedMapPlaceKey ? (
+                    <ActivityIndicator size="small" color="#FAF9F6" />
+                  ) : selectedMapPlaceAdded ? (
+                    <CheckIcon size={18} color="#16A34A" weight="bold" />
+                  ) : (
+                    <PlusIcon size={18} color="#FAF9F6" weight="bold" />
+                  )}
+                  {addingPlaceKey !== selectedMapPlaceKey ? (
+                    <Text
+                      className={`ml-2 font-bold ${
+                        selectedMapPlaceAdded
+                          ? "text-green-700 dark:text-green-300"
+                          : "text-white"
+                      }`}
+                    >
+                      {selectedMapPlaceAdded ? t("inList") : t("addToList")}
+                    </Text>
+                  ) : null}
+                </TouchableOpacity>
+              </View>
+            </>
+          ) : null}
+        </BottomSheetView>
+      </AppBottomSheet>
 
       <AppBottomSheet
         open={stayInfoOpen && Boolean(list?.stayLocation)}

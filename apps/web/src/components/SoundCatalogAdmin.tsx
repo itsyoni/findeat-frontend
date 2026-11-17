@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import type { Sound, SoundStatus } from "@findeat/types";
+import type { Sound, SoundStatus } from "@rpik/types";
 import { request, uploadImage, uploadSound } from "../lib/api";
 
 type AdminSound = Sound & {
@@ -77,7 +77,7 @@ export function SoundCatalogAdmin() {
         <div>
           <p className="eyebrow [color:var(--accent)] [font-size:12px] [font-weight:800] [letter-spacing:0.12em] [margin:20px_0_8px] [.error-page-copy_&]:[margin:0_0_14px] [.error-page-copy>p:not(&)]:[max-width:570px] [.error-page-copy>p:not(&)]:[margin-bottom:0] [.error-page-copy>p:not(&)]:[color:var(--muted)] [.error-page-copy>p:not(&)]:[font-size:clamp(16px,_2vw,_19px)] [.error-page-copy>p:not(&)]:[line-height:1.65] max-[760px]:[.error-page-copy>p:not(&)]:[margin-inline:auto] [.legal-hero_&]:[margin-top:0] [.legal-hero>p:not(&):not(.legal-effective)]:[color:#625d56] [.legal-hero>p:not(&):not(.legal-effective)]:[font-size:16px] [.legal-hero>p:not(&):not(.legal-effective)]:[line-height:1.75] [.deletion-hero_&]:[margin-top:0] [.admin-monitor-card-heading_&]:[margin:0_0_5px] [.premium-title_&]:[margin-bottom:8px] max-[650px]:[.messages-heading_&]:[display:none] dark:[.legal-hero>p:not(&):not(.legal-effective)]:[color:#bcb5ac] [.restaurant-badges-page_&]:[color:#ff7255] [.restaurant-badges-page_&]:[font-size:12px] [.restaurant-badges-page_&]:[font-weight:800] [.restaurant-badges-page_&]:[letter-spacing:0.14em] [.restaurant-badges-page_&]:[text-transform:uppercase]">CREATOR CATALOG</p>
           <h2>Sounds</h2>
-          <p className="muted [.login-card>&]:[line-height:1.55] [color:var(--muted)] max-[650px]:[.messages-heading_&]:[display:none] max-[800px]:[.support-admin-content_.support-heading_&]:[display:none]">Upload only tracks whose license explicitly permits FindEat’s UGC and streaming use.</p>
+          <p className="muted [.login-card>&]:[line-height:1.55] [color:var(--muted)] max-[650px]:[.messages-heading_&]:[display:none] max-[800px]:[.support-admin-content_.support-heading_&]:[display:none]">Upload only tracks whose license explicitly permits Rpik’s UGC and streaming use.</p>
         </div>
         <span className="admin-total [padding:8px_12px] [border-radius:20px] [background:#f0e9f8] [color:#68418b] [font-size:13px] [font-weight:800] [background:var(--purple-soft)] [color:var(--purple)]">{sounds.filter((sound) => sound.status === "ACTIVE").length} active</span>
       </div>
@@ -89,7 +89,7 @@ export function SoundCatalogAdmin() {
           <label>Audio file<input type="file" accept="audio/mpeg,audio/mp4,audio/wav,.mp3,.m4a,.wav" required onChange={(event) => setAudio(event.target.files?.[0] ?? null)} /></label>
           <label>Artwork<input type="file" accept="image/*" onChange={(event) => setArtwork(event.target.files?.[0] ?? null)} /></label>
           <label>Duration (seconds)<input name="durationSeconds" required type="number" min="1" max="3600" step="0.1" /></label>
-          <label>Provider<select name="provider" defaultValue="FINDEAT"><option>FINDEAT</option><option>INDEPENDENT</option><option>COMMERCIAL</option></select></label>
+          <label>Provider<select name="provider" defaultValue="FINDEAT"><option value="FINDEAT">Rpik</option><option>INDEPENDENT</option><option>COMMERCIAL</option></select></label>
           <label>Categories<input name="categories" placeholder="Chill, Food" required /></label>
           <label>Territories<input name="territories" placeholder="Leave blank for worldwide" /></label>
           <label>License type<input name="licenseType" required placeholder="CC0 1.0 / direct artist license" /></label>

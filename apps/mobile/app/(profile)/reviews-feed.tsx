@@ -2,7 +2,7 @@ import { AppAlert as Alert } from "@/lib/appAlert";
 import { CommentsBottomSheet } from "@/components/common";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import { api } from "@/lib/api";
-import { filterPostsByType } from "@findeat/utils";
+import { filterPostsByType } from "@rpik/utils";
 import PostOptionsBottomSheet from "@/components/chats/PostOptionsBottomSheet";
 import SharePostBottomSheet from "@/components/chats/share/SharePostBottomSheet";
 import { useCallback, useMemo, useState } from "react";

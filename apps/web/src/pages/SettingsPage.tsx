@@ -7,7 +7,7 @@ import { ShieldCheckIcon } from "@phosphor-icons/react/dist/csr/ShieldCheck";
 import { SunIcon } from "@phosphor-icons/react/dist/csr/Sun";
 import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash";
 import { XIcon } from "@phosphor-icons/react/dist/csr/X";
-import { LEGAL_URLS } from "@findeat/legal";
+import { LEGAL_URLS } from "@rpik/legal";
 import type { WebThemePreference } from "../contexts/webThemeContext";
 import { useWebTheme } from "../hooks/useWebTheme";
 import { WEB_VERSION } from "../lib/version";
@@ -41,13 +41,13 @@ const appearanceOptions: {
 const legalLinks = [
   {
     title: "Privacy Policy",
-    description: "How FindEat collects, uses, and protects information",
+    description: "How Rpik collects, uses, and protects information",
     href: LEGAL_URLS.privacy,
     icon: ShieldCheckIcon,
   },
   {
     title: "Terms of Service",
-    description: "The rules for using FindEat and FindEat for Business",
+    description: "The rules for using Rpik and Rpik for Business",
     href: LEGAL_URLS.terms,
     icon: FileTextIcon,
   },
@@ -69,7 +69,7 @@ export function SettingsPage() {
           <p className="mb-2 text-xs font-extrabold tracking-[.12em] text-accent">PREFERENCES</p>
           <h2 className="mb-2 text-[clamp(30px,4vw,44px)] tracking-[-.04em]">Settings</h2>
           <p className="m-0 text-muted">
-            Personalize this dashboard and review FindEat’s legal information.
+            Personalize this dashboard and review Rpik’s legal information.
           </p>
         </div>
       </div>
@@ -135,7 +135,7 @@ export function SettingsPage() {
         </div>
       </section>
       <p className="mt-1.5 mb-0 text-center text-[11px] font-bold text-muted">
-        FindEat for Business · Version {WEB_VERSION}
+        Rpik for Business · Version {WEB_VERSION}
       </p>
     </div>
   );

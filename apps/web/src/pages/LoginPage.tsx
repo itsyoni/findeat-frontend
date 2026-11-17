@@ -50,11 +50,11 @@ export function LoginPage({ onLogin }: LoginPageProps) {
       <section className="relative z-1 w-full max-w-117.5 rounded-[28px] border border-line bg-surface p-10.5 shadow-[0_24px_70px_#2f211418] max-[520px]:p-6">
         <div className="flex items-center gap-2.75">
           <span className="grid size-11.5 place-items-center overflow-hidden rounded-[15px] border border-line bg-[#fff8ef] shadow-[0_8px_22px_#4d2a1614]">
-            <img className="size-12.5 object-contain" src="/findeat-favicon.svg" alt="" />
+            <img className="size-12.5 object-contain" src="/rpik-logo.png" alt="" />
           </span>
-          <strong className="text-[19px] tracking-[-.025em] text-ink">FindEat</strong>
+          <strong className="text-[19px] tracking-[-.025em] text-ink">Rpik</strong>
         </div>
-        <p className="mt-5 mb-2 text-xs font-extrabold tracking-[.12em] text-accent">FINDEAT FOR BUSINESS</p>
+        <p className="mt-5 mb-2 text-xs font-extrabold tracking-[.12em] text-accent">RPIK FOR BUSINESS</p>
         <h1 className="mb-4 text-[42px] leading-[1.02] tracking-[-.04em] max-[520px]:text-4xl">Run your restaurant in one place.</h1>
         <p className="m-0 leading-[1.55] text-muted">Manage your public details and menus. Create official photo posts from your computer or mobile browser.</p>
         <form className="mt-7 grid gap-4.25" onSubmit={submit}>
@@ -98,7 +98,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
           <button className="mt-0.5 min-h-12.25 rounded-xl border-0 bg-accent px-4 py-3 font-extrabold text-[#faf9f6] shadow-[0_10px_24px_color-mix(in_srgb,var(--accent)_25%,transparent)] transition hover:-translate-y-px hover:brightness-95 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
         </form>
         <div className="mt-6 border-t border-line pt-5">
-          <p className="m-0 mb-3 text-xs font-extrabold uppercase tracking-[.1em] text-muted">FindEat product updates</p>
+          <p className="m-0 mb-3 text-xs font-extrabold uppercase tracking-[.1em] text-muted">Rpik product updates</p>
           <nav className="grid grid-cols-3 gap-2.5 max-[560px]:grid-cols-1">
             <a href="/business-pro" className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-soft px-3 text-sm font-extrabold text-ink no-underline hover:bg-surface-hover"><CrownSimpleIcon size={18} weight="fill" /> Business Pro</a>
             <a href="/known-issues" className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-soft px-3 text-sm font-extrabold text-ink no-underline hover:bg-surface-hover"><BugIcon size={18} weight="duotone" /> Known issues</a>

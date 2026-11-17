@@ -7,7 +7,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { useToast } from "@/contexts/ToastContext";
 import { updatePostInFeedCache } from "@/hooks/useFeed";
 import { api } from "@/lib/api";
-import type { Post, ReviewItem } from "@findeat/types";
+import type { Post, ReviewItem } from "@rpik/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { ImageSquareIcon } from "phosphor-react-native";

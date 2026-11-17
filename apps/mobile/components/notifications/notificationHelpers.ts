@@ -1,4 +1,4 @@
-import type { AppNotification } from '@findeat/types';
+import type { AppNotification } from '@rpik/types';
 import type { Href } from 'expo-router';
 import type { TFunction } from 'i18next';
 import { userDisplayName } from '@/lib/userIdentity';

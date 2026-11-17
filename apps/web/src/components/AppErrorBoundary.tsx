@@ -17,7 +17,7 @@ export class AppErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("FindEat web app crashed", error, info.componentStack);
+    console.error("Rpik web app crashed", error, info.componentStack);
   }
 
   render() {

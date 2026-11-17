@@ -66,7 +66,7 @@ export default function SettingsScreen() {
           <SettingsRow icon={<TrophyIcon size={23} color="#D97706" weight="fill" />} title={t('settings:creatorLevels')} subtitle={t('settings:creatorLevelsSubtitle')} onPress={() => router.push('/settings/creator-levels')} />
           <SettingsRow icon={<TagIcon size={23} color="#D97706" weight="fill" />} title={t('settings:profileTagCollection')} subtitle={t('settings:profileTagCollectionSubtitle')} value={hasNewProfileTags ? t('settings:newTag') : undefined} valueEmphasis={hasNewProfileTags} onPress={() => router.push('/settings/profile-tags')} />
         </SettingsSection>
-        <SettingsSection title={t('settings:howYouUseFindEat')}>
+        <SettingsSection title={t('settings:howYouUseRpik')}>
           <SettingsRow icon={<BellIcon size={23} color={color} />} title={t('settings:notifications')} subtitle={t('settings:notificationsSubtitle')} onPress={() => router.push('/settings/notifications')} />
           <SettingsRow icon={<DeviceMobileIcon size={23} color={color} />} title={t('settings:appPermissions')} subtitle={t('settings:appPermissionsSubtitle')} onPress={() => router.push('/settings/permissions')} />
           {Platform.OS !== 'android' ? (

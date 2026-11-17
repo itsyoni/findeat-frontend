@@ -1,4 +1,4 @@
-import type { NotificationsPage } from '@findeat/types';
+import type { NotificationsPage } from '@rpik/types';
 import type { AxiosInstance } from 'axios';
 
 export function createNotificationsApi(api: AxiosInstance) {

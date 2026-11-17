@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import type { Comment, CommentContext, PostPoll } from "@findeat/types";
+import type { Comment, CommentContext, PostPoll } from "@rpik/types";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export const MAX_PINNED_COMMENTS = 3;

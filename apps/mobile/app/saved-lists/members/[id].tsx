@@ -12,7 +12,7 @@ import type {
   PlaceListMemberRole,
   PlaceListSentInvitation,
   UserSearchResult,
-} from "@findeat/types";
+} from "@rpik/types";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { HourglassIcon, MagnifyingGlassIcon, UserPlusIcon, UsersThreeIcon, XIcon } from "phosphor-react-native";
 import { useCallback, useState } from "react";

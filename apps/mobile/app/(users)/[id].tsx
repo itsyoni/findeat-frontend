@@ -17,13 +17,13 @@ import { api } from "@/lib/api";
 import { usernameLabel } from "@/lib/userIdentity";
 import { cacheProfilePostsForNavigation } from "@/lib/profilePostNavigationCache";
 import { useAuth } from "@/contexts/AuthContext";
-import { PostType } from "@findeat/types/post";
+import { PostType } from "@rpik/types/post";
 import {
   filterPostsByType,
   getRelationshipButtonText,
   isFollowingRelationship,
   shouldRemoveFollowRelationship,
-} from "@findeat/utils";
+} from "@rpik/utils";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import {
   ChatCircleIcon,

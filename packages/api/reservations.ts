@@ -4,7 +4,7 @@ import type {
   ReservationClickSource,
   ReservationProvider,
   RestaurantReservationConfig,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createReservationsApi(api: AxiosInstance) {

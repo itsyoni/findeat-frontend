@@ -141,7 +141,7 @@ export async function applyPhotoFilter(
   const outputBytes = snapshot.encodeToBytes(ImageFormat.JPEG, 92);
   const output = new File(
     Paths.cache,
-    `findeat-filter-${filterId.toLowerCase()}-${Date.now()}.jpg`,
+    `rpik-filter-${filterId.toLowerCase()}-${Date.now()}.jpg`,
   );
   output.create({ overwrite: true, intermediates: true });
   output.write(outputBytes);

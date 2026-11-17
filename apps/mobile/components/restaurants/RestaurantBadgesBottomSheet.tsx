@@ -1,6 +1,6 @@
 import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Text from "@/components/common/AppText";
-import type { RestaurantEarnedBadge } from "@findeat/types";
+import type { RestaurantEarnedBadge } from "@rpik/types";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { MedalIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";

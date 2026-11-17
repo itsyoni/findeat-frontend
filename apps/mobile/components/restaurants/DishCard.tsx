@@ -1,11 +1,11 @@
-import { Restaurant } from "@findeat/types";
+import { Restaurant } from "@rpik/types";
 import { Image, TouchableOpacity, View } from "react-native";
 import Text from "../common/AppText";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { DishCompatibilityChips } from "./FoodCompatibility";
 import { HeartIcon } from "phosphor-react-native";
-import { getMobileCompatibleImageUrl } from "@findeat/utils";
+import { getMobileCompatibleImageUrl } from "@rpik/utils";
 import { useState } from "react";
 import DishPrice from "./DishPrice";
 

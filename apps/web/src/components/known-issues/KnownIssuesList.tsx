@@ -1,5 +1,5 @@
 import { SparkleIcon } from "@phosphor-icons/react";
-import type { KnownIssue } from "@findeat/types";
+import type { KnownIssue } from "@rpik/types";
 import { KnownIssueCard } from "./KnownIssueCard";
 
 export function KnownIssuesList({ issues, empty }: { issues: KnownIssue[]; empty?: boolean }) {

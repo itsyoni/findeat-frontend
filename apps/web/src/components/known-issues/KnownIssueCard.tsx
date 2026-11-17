@@ -1,5 +1,5 @@
 import { CheckCircleIcon, UsersThreeIcon, WrenchIcon } from "@phosphor-icons/react";
-import type { KnownIssue } from "@findeat/types";
+import type { KnownIssue } from "@rpik/types";
 import { KnownIssueStatusBadge } from "./KnownIssueStatusBadge";
 
 function readableDate(value: string) {

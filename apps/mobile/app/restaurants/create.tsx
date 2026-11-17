@@ -4,7 +4,7 @@ import KeyboardAwareFormScrollView from "@/components/common/layout/KeyboardAwar
 import Text from "@/components/common/AppText";
 import AddressAutocomplete from "@/components/forms/AddressAutocomplete";
 import { api } from "@/lib/api";
-import type { SelectedAddress } from "@findeat/types";
+import type { SelectedAddress } from "@rpik/types";
 import { uploadImage } from "@/lib/uploadImage";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";

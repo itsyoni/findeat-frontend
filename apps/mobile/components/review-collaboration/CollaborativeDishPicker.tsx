@@ -4,7 +4,7 @@ import SearchBar from "@/components/common/inputs/SearchBar";
 import { SkeletonList, ThemedSafeAreaView } from "@/components/common";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { Dish, Restaurant } from "@findeat/types";
+import type { Dish, Restaurant } from "@rpik/types";
 import { PlusCircleIcon } from "phosphor-react-native";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -123,7 +123,7 @@ export default function ModerationActionDetailsScreen() {
             <Text className="mt-3 text-center leading-6 text-gray-500">
               {restored
                 ? `Your appeal was approved. Your ${targetLabel} is back in its original place.`
-                : "We reviewed this content and decided it didn’t follow FindEat’s community guidelines."}
+                : "We reviewed this content and decided it didn’t follow Rpik’s community guidelines."}
             </Text>
           </View>
 
@@ -165,7 +165,7 @@ export default function ModerationActionDetailsScreen() {
             <Text className="mt-2 leading-5 text-gray-500">
               {restored
                 ? `We reversed the original decision and restored your ${targetLabel}.`
-                : "Tell us what we should reconsider. A FindEat admin will review your appeal and notify you when a decision is made."}
+                : "Tell us what we should reconsider. A Rpik admin will review your appeal and notify you when a decision is made."}
             </Text>
 
             {item.reversedAt ? (

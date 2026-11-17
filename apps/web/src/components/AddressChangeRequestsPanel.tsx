@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle";
-import type { AdminRestaurantAddressChangeRequest } from "@findeat/types";
+import type { AdminRestaurantAddressChangeRequest } from "@rpik/types";
 import { request } from "../lib/api";
 import { UserIdentity } from "./UserIdentity";
 

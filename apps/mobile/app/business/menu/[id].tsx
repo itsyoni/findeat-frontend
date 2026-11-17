@@ -1,9 +1,9 @@
 import { AppAlert as Alert } from "@/lib/appAlert";
 import Text from "@/components/common/AppText";
 import { api } from "@/lib/api";
-import { getErrorMessage } from "@findeat/utils";
+import { getErrorMessage } from "@rpik/utils";
 import { uploadImage } from "@/lib/uploadImage";
-import { Menu } from "@findeat/types";
+import { Menu } from "@rpik/types";
 import * as ImagePicker from "expo-image-picker";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useState } from "react";

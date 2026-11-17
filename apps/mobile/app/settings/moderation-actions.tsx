@@ -3,7 +3,7 @@ import SettingsHeader from "@/components/settings/SettingsHeader";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
-import type { ModerationActionDecision } from "@findeat/types";
+import type { ModerationActionDecision } from "@rpik/types";
 import { router } from "expo-router";
 import { ShieldCheckIcon, ShieldWarningIcon } from "phosphor-react-native";
 import { ActivityIndicator, FlatList, TouchableOpacity, View } from "react-native";
@@ -46,7 +46,7 @@ export default function ModerationActionsScreen() {
                 No moderation decisions
               </Text>
               <Text className="mt-2 text-center leading-5 text-gray-500">
-                If FindEat ever takes action on your content, you’ll see the
+                If Rpik ever takes action on your content, you’ll see the
                 decision and appeal options here.
               </Text>
             </View>

@@ -7,7 +7,7 @@ import type {
   SocialAuthInput,
   SocialAuthResult,
   User,
-} from "@findeat/types";
+} from "@rpik/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { isAxiosError } from "axios";
 import React, {

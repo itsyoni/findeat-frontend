@@ -1,8 +1,8 @@
 import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Text from "@/components/common/AppText";
 import useSettingsDirection from "@/components/settings/useSettingsDirection";
-import type { ProfileTagKey } from "@findeat/types";
-import { PROFILE_TAG_THRESHOLDS } from "@findeat/types";
+import type { ProfileTagKey } from "@rpik/types";
+import { PROFILE_TAG_THRESHOLDS } from "@rpik/types";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { CheckCircleIcon, LockKeyIcon, TagIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";

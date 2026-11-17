@@ -1,6 +1,6 @@
 import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import { getErrorMessage } from "@findeat/utils";
+import { getErrorMessage } from "@rpik/utils";
 import { router } from "expo-router";
 import {
   ArrowClockwiseIcon,
@@ -25,7 +25,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { snapsQueryKey } from "@/hooks/useSnaps";
-import type { Snap, SnapGroup } from "@findeat/types";
+import type { Snap, SnapGroup } from "@rpik/types";
 
 type PostUploadKind = "content" | "review" | "snap";
 type PostUploadStatus = "uploading" | "completed" | "failed";

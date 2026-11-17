@@ -1,7 +1,7 @@
 import type {
   RestaurantSearchResponse,
   SelectedRestaurant,
-} from "@findeat/types";
+} from "@rpik/types";
 
 function normalize(value?: string | null) {
   return (value ?? "")

@@ -1,5 +1,5 @@
 import FullScreenImageViewer from "@/components/common/FullScreenImageViewer";
-import { Profile } from "@findeat/types/profile";
+import { Profile } from "@rpik/types/profile";
 import { router } from "expo-router";
 import { TouchableOpacity, View } from "react-native";
 import type { SharedValue } from "react-native-reanimated";

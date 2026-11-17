@@ -160,7 +160,7 @@ export async function renderImageMarkup(
   const bytes = snapshot.encodeToBytes(ImageFormat.JPEG, 94);
   const output = new File(
     Paths.cache,
-    `findeat-markup-${Date.now()}.jpg`,
+    `rpik-markup-${Date.now()}.jpg`,
   );
   output.create({ overwrite: true, intermediates: true });
   output.write(bytes);
@@ -246,7 +246,7 @@ export async function renderMarkupOverlay(
   surface.flush();
   const snapshot = surface.makeImageSnapshot();
   const bytes = snapshot.encodeToBytes(ImageFormat.PNG, 100);
-  const output = new File(Paths.cache, `findeat-video-overlay-${Date.now()}.png`);
+  const output = new File(Paths.cache, `rpik-video-overlay-${Date.now()}.png`);
   output.create({ overwrite: true, intermediates: true });
   output.write(bytes);
   snapshot.dispose();

@@ -1,7 +1,7 @@
 import { AppButton, Skeleton, SkeletonPulse, ThemedSafeAreaView } from "@/components/common";
 import Text from "@/components/common/AppText";
 import { api } from "@/lib/api";
-import { Menu } from "@findeat/types";
+import { Menu } from "@rpik/types";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { FlatList, View } from "react-native";

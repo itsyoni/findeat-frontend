@@ -7,7 +7,7 @@ import {
 import { API_URL, api } from "@/lib/api";
 import { visitReminderRoute } from "@/lib/visitDetection/routing";
 import { isVisitDetectionSupported } from "@/lib/visitDetection/platform";
-import type { AppNotification, NotificationsPage } from "@findeat/types";
+import type { AppNotification, NotificationsPage } from "@rpik/types";
 import { InfiniteData, useQueryClient } from "@tanstack/react-query";
 import { router, usePathname, useRootNavigationState } from "expo-router";
 import Constants from "expo-constants";
@@ -73,7 +73,7 @@ function currentPushEnvironment(): PushEnvironment {
   }
 
   // Older installed binaries do not contain appVariant in their manifest.
-  // Their native identifier still reliably distinguishes each FindEat app.
+  // Their native identifier still reliably distinguishes each Rpik app.
   const applicationId =
     Platform.OS === 'ios'
       ? Constants.expoConfig?.ios?.bundleIdentifier
@@ -384,7 +384,7 @@ export function NotificationProvider({
         return;
       }
 
-      // Friend-post alerts are push-only. While FindEat is open the feed/cache
+      // Friend-post alerts are push-only. While Rpik is open the feed/cache
       // still updates above, but we do not interrupt the user with a banner.
       if (item.type === "FRIEND_POST") {
         setPopup(null);
@@ -425,8 +425,8 @@ export function NotificationProvider({
       try {
         if (Platform.OS === "android") {
           await Notifications.setNotificationChannelAsync("findeat-alerts", {
-            name: "FindEat alerts",
-            description: "Messages and activity from FindEat",
+            name: "Rpik alerts",
+            description: "Messages and activity from Rpik",
             importance: Notifications.AndroidImportance.MAX,
             lockscreenVisibility:
               Notifications.AndroidNotificationVisibility.PUBLIC,

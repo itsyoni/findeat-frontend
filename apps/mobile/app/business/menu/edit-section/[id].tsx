@@ -3,10 +3,10 @@ import { AppButton, TextInput , ThemedSafeAreaView } from "@/components/common";
 import Text from "@/components/common/AppText";
 import KeyboardAwareFormScrollView from "@/components/common/layout/KeyboardAwareFormScrollView";
 import { api } from "@/lib/api";
-import { getErrorMessage } from "@findeat/utils";
+import { getErrorMessage } from "@rpik/utils";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import type { MenuSectionType } from "@findeat/types";
+import type { MenuSectionType } from "@rpik/types";
 import MenuSectionTypeSelector from "@/components/business/MenuSectionTypeSelector";
 
 export default function EditMenuSectionScreen() {

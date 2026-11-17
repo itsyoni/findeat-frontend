@@ -4,7 +4,7 @@ import Text from "@/components/common/AppText";
 import SettingsHeader from "@/components/settings/SettingsHeader";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { BlockedUser } from "@findeat/types";
+import type { BlockedUser } from "@rpik/types";
 import { ProhibitIcon } from "phosphor-react-native";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";

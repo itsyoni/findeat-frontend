@@ -10,7 +10,7 @@ import { persistReviewMediaUri } from "@/lib/postDrafts";
 import type { PickedReviewImage } from "@/lib/reviewImagePicker";
 import { useToast } from "@/contexts/ToastContext";
 import ContentPhotoCamera from "@/components/create/ContentPhotoCamera";
-import type { CreateReviewDraft } from "@findeat/types/review";
+import type { CreateReviewDraft } from "@rpik/types/review";
 import { CalendarBlankIcon, CameraIcon, ChatTextIcon, SparkleIcon, StarIcon, UsersThreeIcon } from "phosphor-react-native";
 import type { ReactNode } from "react";
 import { useRef, useState } from "react";

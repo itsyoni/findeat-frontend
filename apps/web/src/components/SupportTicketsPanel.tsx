@@ -6,7 +6,7 @@ import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle";
 import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus";
 import { TrashIcon } from "@phosphor-icons/react/dist/csr/Trash";
 import { XIcon } from "@phosphor-icons/react/dist/csr/X";
-import type { KnownIssueSeverity, KnownIssueStatus, PlannedFeatureStatus, SupportTicket, SupportTicketStatus } from "@findeat/types";
+import type { KnownIssueSeverity, KnownIssueStatus, PlannedFeatureStatus, SupportTicket, SupportTicketStatus } from "@rpik/types";
 import { request } from "../lib/api";
 import { CustomDropdown } from "./CustomDropdown";
 
@@ -87,7 +87,7 @@ const panelCopy: Record<SupportPanelMode, { eyebrow: string; title: string; desc
   support: {
     eyebrow: "CUSTOMER CARE",
     title: "Help and support",
-    description: "Review requests from FindEat users and keep every response in one place.",
+    description: "Review requests from Rpik users and keep every response in one place.",
   },
   bugs: {
     eyebrow: "BUGS & KNOWN ISSUES",
@@ -195,7 +195,7 @@ export function SupportTicketsPanel({ mode = "support" }: { mode?: SupportPanelM
   }
 
   function sourceLabel(ticket: SupportTicket) {
-    if (ticket.user?.isAdmin || ticket.submitterName === "FindEat admin") return "Admin";
+    if (ticket.user?.isAdmin || ticket.submitterName === "Rpik admin") return "Admin";
     return ticket.submittedFromWeb ? "Web" : "App";
   }
 
@@ -604,7 +604,7 @@ export function SupportTicketsPanel({ mode = "support" }: { mode?: SupportPanelM
                 </div>
               ) : null}
               <label>
-                <span className="mb-1.75 block text-[11px] font-extrabold tracking-[.05em] text-muted uppercase">{selected.user?.isAdmin || selected.submitterName === "FindEat admin" ? "Admin notes" : "Reply to the user"}</span>
+                <span className="mb-1.75 block text-[11px] font-extrabold tracking-[.05em] text-muted uppercase">{selected.user?.isAdmin || selected.submitterName === "Rpik admin" ? "Admin notes" : "Reply to the user"}</span>
                 <textarea className="min-h-37.5 w-full resize-y rounded-xl border border-line bg-surface px-3.5 py-3 text-ink outline-none focus:border-ink focus:ring-3 focus:ring-ink/5" value={reply} onChange={(event) => setReply(event.target.value)} maxLength={5000} placeholder="Write a helpful response…" />
               </label>
               <div className="mt-4 flex items-end justify-between gap-4 max-[800px]:flex-col max-[800px]:items-stretch">
@@ -616,7 +616,7 @@ export function SupportTicketsPanel({ mode = "support" }: { mode?: SupportPanelM
                   {confirmingDelete ? <button type="button" className="min-h-11 rounded-xl border border-line bg-surface px-4 py-3 text-sm font-extrabold text-ink" onClick={() => setConfirmingDelete(false)}>Cancel</button> : null}
                   <button type="button" className={`h-12 min-w-36 rounded-xl border px-5 text-sm font-extrabold transition disabled:opacity-55 ${confirmingDelete ? "border-danger bg-danger text-[#faf9f6]" : "border-danger/25 bg-danger-soft text-danger"}`} onClick={() => void deleteSelectedTicket()} disabled={deleting}>{deleting ? "Deleting…" : confirmingDelete ? "Confirm delete" : "Delete"}</button>
                   <button className="h-12 min-w-36 rounded-xl border-0 bg-ink px-5 text-sm font-extrabold text-surface disabled:opacity-55" onClick={() => void save()} disabled={saving}>
-                    {saving ? "Saving…" : selected.user?.isAdmin || selected.submitterName === "FindEat admin" ? "Save notes" : "Save response"}
+                    {saving ? "Saving…" : selected.user?.isAdmin || selected.submitterName === "Rpik admin" ? "Save notes" : "Save response"}
                   </button>
                 </div>
               </div>

@@ -1,7 +1,7 @@
 import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Avatar from "@/components/common/Avatar";
 import Text from "@/components/common/AppText";
-import type { ReviewItem } from "@findeat/types";
+import type { ReviewItem } from "@rpik/types";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { CheckCircleIcon, StarIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";

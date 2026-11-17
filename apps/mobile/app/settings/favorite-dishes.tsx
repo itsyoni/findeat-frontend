@@ -6,7 +6,7 @@ import useSettingsDirection from "@/components/settings/useSettingsDirection";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
 import { subscribeToDishFavoriteChanges } from "@/lib/dishFavorites";
-import type { DishSearchResult } from "@findeat/types";
+import type { DishSearchResult } from "@rpik/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFocusEffect } from "expo-router";
 import { ForkKnifeIcon } from "phosphor-react-native";

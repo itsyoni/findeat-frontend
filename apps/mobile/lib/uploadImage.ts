@@ -1,6 +1,6 @@
 import { apiClient } from '@/lib/api';
-import type { MediaPurpose, MediaUploadTicket } from '@findeat/types';
-import { getErrorMessage } from '@findeat/utils';
+import type { MediaPurpose, MediaUploadTicket } from '@rpik/types';
+import { getErrorMessage } from '@rpik/utils';
 import { isAxiosError } from 'axios';
 import { File } from 'expo-file-system';
 

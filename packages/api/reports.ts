@@ -2,7 +2,7 @@ import type {
   CreateReportInput,
   ModerationActionDecision,
   ModerationReport,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createReportsApi(api: AxiosInstance) {

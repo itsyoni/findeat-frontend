@@ -61,12 +61,12 @@ export function CustomDropdown({
       if (openerId !== instanceId.current) setIsOpen(false);
     };
     window.addEventListener(
-      "findeat:custom-dropdown-open",
+      "rpik:custom-dropdown-open",
       closeWhenAnotherDropdownOpens,
     );
     return () =>
       window.removeEventListener(
-        "findeat:custom-dropdown-open",
+        "rpik:custom-dropdown-open",
         closeWhenAnotherDropdownOpens,
       );
   }, []);
@@ -168,7 +168,7 @@ export function CustomDropdown({
           }
           highlight(value);
           window.dispatchEvent(
-            new CustomEvent("findeat:custom-dropdown-open", {
+            new CustomEvent("rpik:custom-dropdown-open", {
               detail: instanceId.current,
             }),
           );

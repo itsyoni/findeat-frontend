@@ -2,7 +2,7 @@ import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Text from "@/components/common/AppText";
 import Avatar from "@/components/common/Avatar";
 import RestaurantBadge from "@/components/restaurants/RestaurantBadge";
-import { Profile } from "@findeat/types/profile";
+import { Profile } from "@rpik/types/profile";
 import { BottomSheetFlatList } from "@gorhom/bottom-sheet";
 import { router } from "expo-router";
 import { StorefrontIcon } from "phosphor-react-native";

@@ -3,7 +3,7 @@ import type {
   KnownIssue,
   KnownIssueInput,
   KnownIssueStatus,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createKnownIssuesApi(api: AxiosInstance) {

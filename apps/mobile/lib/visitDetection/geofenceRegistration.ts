@@ -1,4 +1,4 @@
-import type { VisitDetectionCandidate } from "@findeat/types";
+import type { VisitDetectionCandidate } from "@rpik/types";
 import type { RegisteredVisitRegions } from "./storage";
 
 export type VisitNativeRegion = {

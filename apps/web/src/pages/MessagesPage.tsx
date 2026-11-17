@@ -6,7 +6,7 @@ import type {
   ManagedRestaurant,
   RestaurantConversation,
   RestaurantMessage,
-} from "@findeat/types";
+} from "@rpik/types";
 import { useConversationSocket } from "../hooks/useConversationSocket";
 import { fetchRestaurantMessages, sendRestaurantReply } from "../lib/api";
 

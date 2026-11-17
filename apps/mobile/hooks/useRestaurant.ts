@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import type { Restaurant } from "@findeat/types";
+import type { Restaurant } from "@rpik/types";
 import { useCallback, useEffect, useState } from "react";
 
 export function useRestaurant(id?: string) {

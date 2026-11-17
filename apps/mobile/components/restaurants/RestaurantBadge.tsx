@@ -1,6 +1,6 @@
 import { StorefrontIcon } from 'phosphor-react-native';
 import { View } from 'react-native';
-import type { RestaurantStatus } from '@findeat/types';
+import type { RestaurantStatus } from '@rpik/types';
 
 type Props = {
   size?: number;

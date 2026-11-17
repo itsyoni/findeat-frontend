@@ -14,7 +14,7 @@ import { UsersThreeIcon } from "@phosphor-icons/react/dist/csr/UsersThree";
 import type {
   AdminDashboardOverview,
   AdminDashboardSection,
-} from "@findeat/types";
+} from "@rpik/types";
 import { request } from "../lib/api";
 
 type Props = {
@@ -81,7 +81,7 @@ export function AdminOverviewPage({ onNavigate }: Props) {
       <div className="empty [padding:65px_20px] [border:1px_dashed_#d8d5cf] [border-radius:20px] [text-align:center] [color:var(--muted)] [&_span]:[font-size:35px] [&_h3]:[color:var(--ink)] [&_h3]:[margin:12px_0_6px] admin-monitor-empty [min-height:420px]">
         <PulseIcon size={34} weight="duotone" />
         <h2>Monitoring is unavailable</h2>
-        <p>{error || "FindEat could not load the current app status."}</p>
+        <p>{error || "Rpik could not load the current app status."}</p>
         <button className="secondary [border:0] [border-radius:12px] [padding:12px_17px] [font-weight:800] [background:var(--soft)] [color:var(--ink)] [border:1px_solid_var(--line)] [.error-page-actions_&:hover]:[background:var(--surface-hover)] [.error-page-actions_&:hover]:[transform:translateY(-1px)]" onClick={() => void load()}>
           Try again
         </button>
@@ -121,7 +121,7 @@ export function AdminOverviewPage({ onNavigate }: Props) {
       <div className="page-heading [display:flex] [align-items:flex-end] [justify-content:space-between] [gap:24px] [margin-bottom:30px] [&_.eyebrow]:[margin-top:0] [&_h2]:[margin-bottom:8px] [&_h2]:[font-size:36px] [&_h2]:[letter-spacing:-0.035em] [&_p]:[margin-bottom:0] [.performance-page_&_select]:[min-width:130px] [.performance-page_&_select]:[padding:10px_12px] [.performance-page_&_select]:[border:1px_solid_var(--line)] [.performance-page_&_select]:[border-radius:11px] [.performance-page_&_select]:[background:var(--surface)] [.performance-page_&_select]:[color:var(--ink)] [.pro-page>&]:[margin-bottom:12px] max-[800px]:[align-items:flex-start] max-[800px]:[flex-direction:column] max-[800px]:[gap:14px] max-[800px]:[margin-bottom:22px] max-[800px]:[&_h2]:[font-size:clamp(28px,_8vw,_34px)] max-[800px]:[&_h2]:[line-height:1.08] max-[800px]:[&_p]:[max-width:68ch] max-[800px]:[&_p]:[line-height:1.5] max-[800px]:[&>div]:[min-width:0] [.restaurant-badges-page_&]:[display:flex] [.restaurant-badges-page_&]:[align-items:flex-start] [.restaurant-badges-page_&]:[justify-content:space-between] [.restaurant-badges-page_&]:[gap:24px] [.restaurant-badges-page_&]:[margin-bottom:28px] max-[700px]:[.restaurant-badges-page_&]:[flex-direction:column] admin-monitor-heading [align-items:center] max-[700px]:[align-items:flex-start]">
         <div>
           <p className="eyebrow [color:var(--accent)] [font-size:12px] [font-weight:800] [letter-spacing:0.12em] [margin:20px_0_8px] [.error-page-copy_&]:[margin:0_0_14px] [.error-page-copy>p:not(&)]:[max-width:570px] [.error-page-copy>p:not(&)]:[margin-bottom:0] [.error-page-copy>p:not(&)]:[color:var(--muted)] [.error-page-copy>p:not(&)]:[font-size:clamp(16px,_2vw,_19px)] [.error-page-copy>p:not(&)]:[line-height:1.65] max-[760px]:[.error-page-copy>p:not(&)]:[margin-inline:auto] [.legal-hero_&]:[margin-top:0] [.legal-hero>p:not(&):not(.legal-effective)]:[color:#625d56] [.legal-hero>p:not(&):not(.legal-effective)]:[font-size:16px] [.legal-hero>p:not(&):not(.legal-effective)]:[line-height:1.75] [.deletion-hero_&]:[margin-top:0] [.admin-monitor-card-heading_&]:[margin:0_0_5px] [.premium-title_&]:[margin-bottom:8px] max-[650px]:[.messages-heading_&]:[display:none] dark:[.legal-hero>p:not(&):not(.legal-effective)]:[color:#bcb5ac] [.restaurant-badges-page_&]:[color:#ff7255] [.restaurant-badges-page_&]:[font-size:12px] [.restaurant-badges-page_&]:[font-weight:800] [.restaurant-badges-page_&]:[letter-spacing:0.14em] [.restaurant-badges-page_&]:[text-transform:uppercase]">APP MONITORING</p>
-          <h2>FindEat at a glance</h2>
+          <h2>Rpik at a glance</h2>
           <p className="muted [.login-card>&]:[line-height:1.55] [color:var(--muted)] max-[650px]:[.messages-heading_&]:[display:none] max-[800px]:[.support-admin-content_.support-heading_&]:[display:none]">
             Product activity, platform health, and queues that need attention.
           </p>
@@ -270,7 +270,7 @@ export function AdminOverviewPage({ onNavigate }: Props) {
           </div>
           <div className="rounded-2xl bg-surface-subtle p-4">
             <strong className="block text-[42px] tracking-[-.05em]">{overview.retention.activeRate7d}%</strong>
-            <span className="mt-1 block text-[11px] text-muted">of active accounts used FindEat in the last 7 days</span>
+            <span className="mt-1 block text-[11px] text-muted">of active accounts used Rpik in the last 7 days</span>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-soft"><span className="block h-full rounded-full bg-gradient-to-r from-accent to-warning" style={{ width: `${Math.min(100, overview.retention.activeRate7d)}%` }} /></div>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 [&>div]:rounded-xl [&>div]:bg-surface-subtle [&>div]:p-3 [&_strong]:block [&_strong]:text-xl [&_span]:mt-1 [&_span]:block [&_span]:text-[9px] [&_span]:text-muted">

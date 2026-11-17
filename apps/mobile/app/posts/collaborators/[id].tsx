@@ -2,7 +2,7 @@ import { SkeletonList } from "@/components/common";
 import ReviewParticipantsStep from "@/components/review-creator/steps/ReviewParticipantsStep";
 import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
-import type { ReviewInviteeDraft } from "@findeat/types";
+import type { ReviewInviteeDraft } from "@rpik/types";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";

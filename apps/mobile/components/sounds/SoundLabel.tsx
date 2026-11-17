@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import type { Sound } from "@findeat/types";
+import type { Sound } from "@rpik/types";
 import { MusicNoteIcon } from "phosphor-react-native";
 import { TouchableOpacity, View } from "react-native";
 

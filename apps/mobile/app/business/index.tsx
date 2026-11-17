@@ -12,7 +12,7 @@ export default function BusinessDashboardScreen() {
         </Text>
 
         <Text className="mt-3 text-center text-gray-500">
-          Restaurant management will be available from the FindEat web
+          Restaurant management will be available from the Rpik web
           dashboard.
         </Text>
 

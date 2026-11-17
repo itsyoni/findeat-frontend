@@ -15,7 +15,7 @@ import {
   setLocallyMutedVisitRestaurant,
 } from "@/lib/visitDetection/storage";
 import { isVisitCandidateActionable } from "@/lib/visitDetection/visitCandidateLogic";
-import type { Restaurant, RestaurantVisitCandidate } from "@findeat/types";
+import type { Restaurant, RestaurantVisitCandidate } from "@rpik/types";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";

@@ -1,4 +1,4 @@
-import type { Sound } from "@findeat/types";
+import type { Sound } from "@rpik/types";
 import { useActiveCountry } from "@/contexts/ActiveCountryContext";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { useIsFocused } from "expo-router";

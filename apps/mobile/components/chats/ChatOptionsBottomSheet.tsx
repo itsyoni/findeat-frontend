@@ -1,7 +1,7 @@
 import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import type { Chat } from "@findeat/types";
+import type { Chat } from "@rpik/types";
 import { BottomSheetView } from "@gorhom/bottom-sheet";
 import {
   ArchiveIcon,

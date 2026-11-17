@@ -1,10 +1,10 @@
 # Visit Detection
 
-Visit Detection is an optional, privacy-first restaurant reminder feature. It uses operating-system region monitoring around a limited set of nearby FindEat restaurants. It does not continuously upload GPS samples or build a route history.
+Visit Detection is an optional, privacy-first restaurant reminder feature. It uses operating-system region monitoring around a limited set of nearby Rpik restaurants. It does not continuously upload GPS samples or build a route history.
 
 ## Architecture
 
-- Nearby candidates come from FindEat's restaurant database.
+- Nearby candidates come from Rpik's restaurant database.
 - The backend excludes muted restaurants and ambiguous pairs whose geofences would overlap too closely.
 - The device registers at most 18 nearby restaurant regions and refreshes them only after significant movement or a six-hour cache expiry.
 - Entry/exit events, approximate times, duration, candidate state, and reminder state stay in local device storage.
@@ -16,9 +16,9 @@ Visit Detection is an optional, privacy-first restaurant reminder feature. It us
 
 ## Platform behavior
 
-- iOS background geofencing requires `UIBackgroundModes: location` and Always location access. iOS limits the number of monitored regions, so FindEat stays below the platform limit with 18 candidates.
+- iOS background geofencing requires `UIBackgroundModes: location` and Always location access. iOS limits the number of monitored regions, so Rpik stays below the platform limit with 18 candidates.
 - Android uses background geofencing when "Allow all the time" is granted. Android 11 and newer may route the user to system settings for that choice.
-- If background access is unavailable but foreground access exists, FindEat falls back to low-frequency proximity checks only while the app is active.
+- If background access is unavailable but foreground access exists, Rpik falls back to low-frequency proximity checks only while the app is active.
 - Android does not guarantee geofence delivery after the user force-stops the app. Device battery restrictions and OEM behavior can also delay events.
 - Background location and task execution require a development or production build; Expo Go is not sufficient for end-to-end testing.
 

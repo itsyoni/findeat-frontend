@@ -1,4 +1,4 @@
-import type { OnboardingState, UpdateOnboardingInput } from "@findeat/types";
+import type { OnboardingState, UpdateOnboardingInput } from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createOnboardingApi(api: AxiosInstance) {

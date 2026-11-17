@@ -1,6 +1,6 @@
 import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Text from "@/components/common/AppText";
-import type { Restaurant } from "@findeat/types";
+import type { Restaurant } from "@rpik/types";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import {
   GlobeIcon,

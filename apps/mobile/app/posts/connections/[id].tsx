@@ -4,7 +4,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
-import type { LinkedPost, Post } from "@findeat/types";
+import type { LinkedPost, Post } from "@rpik/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import {

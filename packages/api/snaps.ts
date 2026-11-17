@@ -4,7 +4,7 @@ import type {
   Snap,
   SnapGroup,
   SnapViewer,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createSnapsApi(api: AxiosInstance) {

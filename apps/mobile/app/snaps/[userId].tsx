@@ -5,7 +5,7 @@ import ReportBottomSheet from "@/components/moderation/ReportBottomSheet";
 import { snapsQueryKey, useSnaps } from "@/hooks/useSnaps";
 import { api } from "@/lib/api";
 import { AppAlert as Alert } from "@/lib/appAlert";
-import type { SnapGroup } from "@findeat/types";
+import type { SnapGroup } from "@rpik/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";

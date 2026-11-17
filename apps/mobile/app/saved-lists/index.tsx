@@ -7,7 +7,7 @@ import Avatar from "@/components/common/Avatar";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
-import type { PlaceListInvitation, PlaceListSummary } from "@findeat/types";
+import type { PlaceListInvitation, PlaceListSummary } from "@rpik/types";
 import { router, useFocusEffect } from "expo-router";
 import { FolderSimpleIcon, PlusIcon, UserPlusIcon } from "phosphor-react-native";
 import { useCallback, useEffect, useMemo, useState } from "react";

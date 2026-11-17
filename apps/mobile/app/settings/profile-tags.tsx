@@ -5,7 +5,7 @@ import useSettingsDirection from "@/components/settings/useSettingsDirection";
 import ProfileTagDetailsBottomSheet from "@/components/profile/ProfileTagDetailsBottomSheet";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { ProfileTagCollection, ProfileTagKey } from "@findeat/types";
+import type { ProfileTagCollection, ProfileTagKey } from "@rpik/types";
 import { useFocusEffect } from "expo-router";
 import { CheckCircleIcon, LockKeyIcon, TagIcon } from "phosphor-react-native";
 import { useCallback, useState } from "react";

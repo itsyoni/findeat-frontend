@@ -8,8 +8,8 @@ import {
   dismissCreatorInsightsPromotion,
   isCreatorInsightsPromotionDismissed,
 } from "@/lib/creatorInsightsPromotion";
-import { PostType } from "@findeat/types/post";
-import { filterPostsByType } from "@findeat/utils/posts";
+import { PostType } from "@rpik/types/post";
+import { filterPostsByType } from "@rpik/utils/posts";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

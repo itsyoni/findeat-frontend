@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/contexts/ThemeContext";
-import type { MenuCollection, Restaurant } from "@findeat/types";
+import type { MenuCollection, Restaurant } from "@rpik/types";
 import {
   BookOpenIcon,
   MagnifyingGlassIcon,

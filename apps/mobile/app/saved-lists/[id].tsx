@@ -11,7 +11,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
 import { AppAlert as Alert } from "@/lib/appAlert";
-import type { PlaceListDetail } from "@findeat/types";
+import type { PlaceListDetail } from "@rpik/types";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import {
   CalendarBlankIcon,
@@ -110,8 +110,9 @@ export default function SavedListDetailScreen() {
   function openAddPlaces() {
     if (!list) return;
     if (
-      list.eventLocationLatitude == null ||
-      list.eventLocationLongitude == null
+      list.eventType &&
+      (list.eventLocationLatitude == null ||
+        list.eventLocationLongitude == null)
     ) {
       router.push({
         pathname: "/saved-lists/edit/[id]",
@@ -132,9 +133,15 @@ export default function SavedListDetailScreen() {
         restaurant.latitude != null && restaurant.longitude != null,
     ),
   );
-  const needsFolderLocation =
-    list?.eventLocationLatitude == null ||
-    list?.eventLocationLongitude == null;
+  const isRegularFolder = Boolean(
+    list && !list.systemType && !list.eventType,
+  );
+  const canOpenFolderMap = hasMappablePlaces || isRegularFolder;
+  const needsFolderLocation = Boolean(
+    list?.eventType &&
+      (list.eventLocationLatitude == null ||
+        list.eventLocationLongitude == null),
+  );
 
   return (
     <View
@@ -272,7 +279,7 @@ export default function SavedListDetailScreen() {
                             />
                           </TouchableOpacity>
                         ) : null}
-                        {hasMappablePlaces ? (
+                        {canOpenFolderMap ? (
                           <TouchableOpacity
                             accessibilityRole="button"
                             accessibilityLabel={t("viewFolderOnMap")}

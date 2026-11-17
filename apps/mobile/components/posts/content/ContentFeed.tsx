@@ -1,4 +1,4 @@
-import { Post } from "@findeat/types/post";
+import { Post } from "@rpik/types/post";
 import {
   memo,
   type ReactElement,

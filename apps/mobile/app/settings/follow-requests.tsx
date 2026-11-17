@@ -5,7 +5,7 @@ import useSettingsDirection from "@/components/settings/useSettingsDirection";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
-import type { FollowRequest } from "@findeat/types";
+import type { FollowRequest } from "@rpik/types";
 import { router } from "expo-router";
 import { UserPlusIcon } from "phosphor-react-native";
 import { useEffect, useState } from "react";

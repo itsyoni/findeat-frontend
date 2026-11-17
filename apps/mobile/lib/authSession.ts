@@ -3,7 +3,7 @@ import {
   TOKEN_KEY,
   USER_SESSION_KEY,
 } from "@/constants/storage";
-import type { AuthSession, AuthTokens, User } from "@findeat/types";
+import type { AuthSession, AuthTokens, User } from "@rpik/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios, { isAxiosError } from "axios";
 import * as SecureStore from "expo-secure-store";

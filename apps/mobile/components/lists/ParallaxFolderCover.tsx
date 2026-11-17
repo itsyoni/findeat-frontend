@@ -1,7 +1,7 @@
 import Text from "@/components/common/AppText";
 import ProgressiveImage from "@/components/common/ProgressiveImage";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import type { PlaceListDetail } from "@findeat/types";
+import type { PlaceListDetail } from "@rpik/types";
 import { CalendarBlankIcon, MapPinIcon } from "phosphor-react-native";
 import { StyleSheet, View } from "react-native";
 import Animated, {

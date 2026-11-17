@@ -4,7 +4,7 @@ import type {
   DishSearchResult,
   Menu,
   MenuSectionType,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createMenuApi(api: AxiosInstance) {

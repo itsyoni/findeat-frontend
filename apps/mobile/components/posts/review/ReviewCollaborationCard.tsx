@@ -1,7 +1,7 @@
 import Text from "@/components/common/AppText";
 import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
-import type { Post } from "@findeat/types";
+import type { Post } from "@rpik/types";
 import { userDisplayName } from "@/lib/userIdentity";
 import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";

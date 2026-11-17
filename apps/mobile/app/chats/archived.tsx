@@ -12,7 +12,7 @@ import {
   type ChatDraft,
 } from "@/lib/chatDrafts";
 import { AppAlert as Alert } from "@/lib/appAlert";
-import type { Chat } from "@findeat/types";
+import type { Chat } from "@rpik/types";
 import { router, Stack, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";

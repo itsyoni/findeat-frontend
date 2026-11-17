@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { LoginFormData, SignupFormData } from "@findeat/types";
+import type { LoginFormData, SignupFormData } from "@rpik/types";
 
 export const loginSchema: z.ZodType<LoginFormData> = z.object({
   email: z.string().trim().email("Enter a valid email"),

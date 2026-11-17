@@ -10,7 +10,7 @@ import type {
   PlaceListDetail,
   PlaceListEventType,
   StayLocationSuggestion,
-} from "@findeat/types";
+} from "@rpik/types";
 import { uploadImage } from "@/lib/uploadImage";
 import ProgressiveImage from "@/components/common/ProgressiveImage";
 import * as ImagePicker from "expo-image-picker";

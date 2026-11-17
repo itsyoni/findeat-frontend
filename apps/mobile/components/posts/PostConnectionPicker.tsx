@@ -1,7 +1,7 @@
 import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { Post, PostType } from "@findeat/types";
+import type { Post, PostType } from "@rpik/types";
 import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircleIcon,

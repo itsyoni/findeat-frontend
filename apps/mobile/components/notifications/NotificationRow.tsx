@@ -1,7 +1,7 @@
 import Avatar from '@/components/common/Avatar';
 import Text from '@/components/common/AppText';
 import { useAppTheme } from '@/contexts/ThemeContext';
-import type { AppNotification } from '@findeat/types';
+import type { AppNotification } from '@rpik/types';
 import { useTranslation } from 'react-i18next';
 import { GestureResponderEvent, TouchableOpacity, View } from 'react-native';
 import ProgressiveImage from "@/components/common/ProgressiveImage";

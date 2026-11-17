@@ -1,6 +1,6 @@
 import Text from "@/components/common/AppText";
 import RestaurantBadge from "@/components/restaurants/RestaurantBadge";
-import type { PlaceListDetail } from "@findeat/types";
+import type { PlaceListDetail } from "@rpik/types";
 import ProgressiveImage from "@/components/common/ProgressiveImage";
 import {
   CaretDownIcon,

@@ -1,7 +1,7 @@
 import Text from "@/components/common/AppText";
 import Avatar from "@/components/common/Avatar";
 import ProgressiveImage from "@/components/common/ProgressiveImage";
-import { Post, type ContentPostMedia } from "@findeat/types/post";
+import { Post, type ContentPostMedia } from "@rpik/types/post";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import {

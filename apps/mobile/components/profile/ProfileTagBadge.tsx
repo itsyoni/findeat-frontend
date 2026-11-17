@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import type { ProfileTagKey } from "@findeat/types";
+import type { ProfileTagKey } from "@rpik/types";
 import { TagIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";

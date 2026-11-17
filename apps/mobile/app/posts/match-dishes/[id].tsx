@@ -6,7 +6,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { useToast } from "@/contexts/ToastContext";
 import { updatePostInFeedCache } from "@/hooks/useFeed";
 import { api } from "@/lib/api";
-import type { Dish, Post, ReviewItem } from "@findeat/types";
+import type { Dish, Post, ReviewItem } from "@rpik/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import {

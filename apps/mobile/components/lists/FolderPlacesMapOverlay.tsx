@@ -1,5 +1,5 @@
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
-import type { PlaceListDetail, Restaurant } from "@findeat/types";
+import type { PlaceListDetail, Restaurant } from "@rpik/types";
 import Mapbox from "@rnmapbox/maps";
 import { router } from "expo-router";
 import { HouseIcon, XIcon } from "phosphor-react-native";

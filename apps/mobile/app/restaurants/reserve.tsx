@@ -23,7 +23,7 @@ import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
 import { AppAlert as Alert } from "@/lib/appAlert";
-import type { RestaurantReservationConfig } from "@findeat/types";
+import type { RestaurantReservationConfig } from "@rpik/types";
 
 function roundedStart(config: RestaurantReservationConfig) {
   const date = new Date(Date.now() + config.minimumLeadMinutes * 60_000);
@@ -59,7 +59,7 @@ export default function RestaurantReservationScreen() {
       })
       .catch(() => {
         if (active) {
-          Alert.alert("Booking unavailable", "This restaurant is not accepting FindEat reservations right now.");
+          Alert.alert("Booking unavailable", "This restaurant is not accepting Rpik reservations right now.");
           router.back();
         }
       })
@@ -117,7 +117,7 @@ export default function RestaurantReservationScreen() {
         <View className="flex-1 items-center justify-center px-8">
           <View className="h-20 w-20 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/50"><CheckCircleIcon size={45} color="#10B981" weight="fill" /></View>
           <Text className="mt-6 text-center text-3xl font-bold text-black dark:text-white">Your table is booked</Text>
-          <Text className="mt-3 text-center text-base leading-6 text-gray-500 dark:text-gray-400">The reservation is {config?.autoConfirm ? "confirmed" : "waiting for the restaurant to confirm"}. You’ll receive updates from FindEat.</Text>
+          <Text className="mt-3 text-center text-base leading-6 text-gray-500 dark:text-gray-400">The reservation is {config?.autoConfirm ? "confirmed" : "waiting for the restaurant to confirm"}. You’ll receive updates from Rpik.</Text>
           <TouchableOpacity className="mt-8 w-full items-center rounded-2xl bg-[#FF7255] py-4" onPress={() => router.back()}><Text className="font-bold text-white">Back to restaurant</Text></TouchableOpacity>
         </View>
       ) : config ? (
@@ -142,7 +142,7 @@ export default function RestaurantReservationScreen() {
             <TextInput value={notes} onChangeText={setNotes} placeholder="Accessibility needs, celebration, allergies…" placeholderTextColor={muted} multiline maxLength={1000} className="min-h-28 rounded-2xl bg-gray-50 p-4 text-base text-black dark:bg-neutral-900 dark:text-white" textAlignVertical="top" />
           </View>
           <TouchableOpacity disabled={saving} className="mt-5 min-h-14 items-center justify-center rounded-2xl bg-[#FF7255] disabled:opacity-60" onPress={() => void submit()}>{saving ? <ActivityIndicator color="#FFFFFF" /> : <Text className="text-base font-bold text-white">Confirm reservation</Text>}</TouchableOpacity>
-          <Text className="mt-3 text-center text-xs leading-5 text-gray-500">The restaurant manages this reservation directly in FindEat.</Text>
+          <Text className="mt-3 text-center text-xs leading-5 text-gray-500">The restaurant manages this reservation directly in Rpik.</Text>
         </ScrollView>
       ) : null}
     </SafeAreaView>

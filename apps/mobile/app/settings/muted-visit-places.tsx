@@ -7,7 +7,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
 import { refreshVisitGeofences } from "@/lib/visitDetection/manager";
 import { setLocallyMutedVisitRestaurant } from "@/lib/visitDetection/storage";
-import type { MutedVisitRestaurant } from "@findeat/types";
+import type { MutedVisitRestaurant } from "@rpik/types";
 import { Redirect, useFocusEffect } from "expo-router";
 import { MapPinIcon } from "phosphor-react-native";
 import { useCallback, useState } from "react";

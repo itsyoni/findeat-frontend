@@ -25,7 +25,7 @@
   },
   "types": {
     "RESTAURANT_DISPUTE": "יש לבדוק את המסעדה בפוסט שלך",
-    "MODERATION_ACTION": "FindEat ביצעה פעולה על התוכן שלך",
+    "MODERATION_ACTION": "Rpik ביצעה פעולה על התוכן שלך",
     "APPEAL_DECISION": "הערעור שלך נבדק",
     "FRIEND_POST": "{{name}} שיתף/ה פוסט חדש",
     "POST_TAG": "{{name}} תייג/ה אותך בפוסט",

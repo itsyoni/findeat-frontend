@@ -78,7 +78,7 @@ function enter(
     candidates,
     userId,
     restaurantId,
-    restaurantName: "FindEat Cafe",
+    restaurantName: "Rpik Cafe",
     now: enteredAt,
     enabled: true,
     muted: false,

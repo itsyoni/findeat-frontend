@@ -1,7 +1,7 @@
 import {
   RESTAURANT_WEEKDAYS,
   type RestaurantOpeningHours,
-} from "@findeat/types";
+} from "@rpik/types";
 
 export function createEmptyOpeningHours(): RestaurantOpeningHours {
   const timezone =

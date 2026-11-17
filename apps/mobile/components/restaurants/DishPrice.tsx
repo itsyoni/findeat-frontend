@@ -1,4 +1,4 @@
-import type { Dish } from "@findeat/types";
+import type { Dish } from "@rpik/types";
 import { CheersIcon } from "phosphor-react-native";
 import { View } from "react-native";
 import Text from "../common/AppText";

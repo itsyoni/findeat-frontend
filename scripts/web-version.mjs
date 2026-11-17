@@ -59,7 +59,7 @@ if (command === "check") {
       `Web version mismatch: package.json is ${current}; ${mismatches.join("; ")}`,
     );
   }
-  console.log(`FindEat web version ${current} is synchronized.`);
+  console.log(`Rpik web version ${current} is synchronized.`);
   process.exit(0);
 }
 
@@ -69,7 +69,7 @@ if (!next || !semverPattern.test(next)) {
     "Provide a version in major.minor.patch format, for example 1.2.0",
   );
 }
-if (next === current) throw new Error(`FindEat web is already at version ${current}`);
+if (next === current) throw new Error(`Rpik web is already at version ${current}`);
 
 webPackage.version = next;
 if (!rootLock.packages?.["apps/web"]) {
@@ -88,4 +88,4 @@ await Promise.all([
   writeFile(files.webLock, `${JSON.stringify(webLock, null, 2)}\n`),
 ]);
 
-console.log(`FindEat web version updated: ${current} → ${next}`);
+console.log(`Rpik web version updated: ${current} → ${next}`);

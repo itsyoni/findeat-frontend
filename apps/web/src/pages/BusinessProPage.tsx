@@ -12,7 +12,7 @@ import { UsersThreeIcon } from "@phosphor-icons/react/dist/csr/UsersThree";
 import type {
   ManagedRestaurant,
   RestaurantBusinessProStatus,
-} from "@findeat/types";
+} from "@rpik/types";
 import { request } from "../lib/api";
 import { businessPaths, navigateTo } from "../lib/navigation";
 
@@ -29,7 +29,7 @@ const readyFeatures = [
     icon: CalendarCheckIcon,
     title: "Native reservation management",
     detail:
-      "Accept FindEat bookings, manage tables and covers, record guest requests, confirm arrivals, and track cancellations or no-shows.",
+      "Accept Rpik bookings, manage tables and covers, record guest requests, confirm arrivals, and track cancellations or no-shows.",
     action: "Open reservations",
     path: businessPaths.reservations,
   },
@@ -53,7 +53,7 @@ const readyFeatures = [
     icon: UsersThreeIcon,
     title: "Team roles and permissions",
     detail:
-      "Invite FindEat users to the restaurant team, create custom roles, and decide who can manage menus, bookings, offers, content, messages, or analytics.",
+      "Invite Rpik users to the restaurant team, create custom roles, and decide who can manage menus, bookings, offers, content, messages, or analytics.",
     action: "Manage team",
     path: businessPaths.team,
   },
@@ -71,7 +71,7 @@ const upcomingFeatures = [
   {
     title: "Your own restaurant club",
     detail:
-      "Create a free or paid member club with exclusive benefits, birthday perks, member consent, and a restaurant-owned audience inside FindEat.",
+      "Create a free or paid member club with exclusive benefits, birthday perks, member consent, and a restaurant-owned audience inside Rpik.",
   },
   {
     title: "Loyalty points and member wallets",
@@ -171,9 +171,9 @@ export function BusinessProPage({ restaurant }: { restaurant?: ManagedRestaurant
       <section className="relative overflow-hidden rounded-[32px] border border-line bg-[radial-gradient(circle_at_82%_10%,rgba(255,184,77,.34),transparent_28%),radial-gradient(circle_at_16%_100%,rgba(255,114,85,.28),transparent_38%),var(--surface)] p-10 max-[700px]:p-6">
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-100/80 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.14em] text-amber-900 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-100">
-            <CrownSimpleIcon size={15} weight="fill" /> FindEat Business Pro
+            <CrownSimpleIcon size={15} weight="fill" /> Rpik Business Pro
           </div>
-          <h1 className="mb-0 mt-6 text-5xl font-black leading-[1.02] tracking-[-.05em] text-ink max-[700px]:text-4xl">Turn your FindEat profile into an operating system for your restaurant.</h1>
+          <h1 className="mb-0 mt-6 text-5xl font-black leading-[1.02] tracking-[-.05em] text-ink max-[700px]:text-4xl">Turn your Rpik profile into an operating system for your restaurant.</h1>
           <p className="mb-0 mt-5 max-w-2xl text-lg leading-8 text-muted max-[700px]:text-base max-[700px]:leading-7">Know what guests want, bring them back, manage bookings, and give your team the tools to act—all without mixing the restaurant with anyone’s personal profile.</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {active ? (
@@ -188,7 +188,7 @@ export function BusinessProPage({ restaurant }: { restaurant?: ManagedRestaurant
       </section>
 
       <section>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4"><div><p className="m-0 text-xs font-black uppercase tracking-[.15em] text-emerald-600">Ready to use</p><h2 className="mb-0 mt-2 text-3xl font-black tracking-tight text-ink">Tools already built into FindEat</h2></div><span className="rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-black text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">Available now</span></div>
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4"><div><p className="m-0 text-xs font-black uppercase tracking-[.15em] text-emerald-600">Ready to use</p><h2 className="mb-0 mt-2 text-3xl font-black tracking-tight text-ink">Tools already built into Rpik</h2></div><span className="rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-black text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">Available now</span></div>
         <div className="grid grid-cols-3 gap-4 max-[1000px]:grid-cols-2 max-[650px]:grid-cols-1">
           {readyFeatures.map((feature) => {
             const Icon = feature.icon;
@@ -202,7 +202,7 @@ export function BusinessProPage({ restaurant }: { restaurant?: ManagedRestaurant
         <div className="mt-6 grid grid-cols-2 gap-3 max-[700px]:grid-cols-1">{upcomingFeatures.map((feature, index) => <article className="rounded-2xl border border-line bg-surface p-5" key={feature.title}><div className="flex items-center justify-between gap-3"><span className="text-[10px] font-black uppercase tracking-[.12em] text-accent">Roadmap {String(index + 1).padStart(2, "0")}</span><span className="rounded-full bg-surface-subtle px-2.5 py-1 text-[9px] font-black text-muted">PLANNED</span></div><h3 className="mb-0 mt-3 text-lg font-black text-ink">{feature.title}</h3><p className="mb-0 mt-2 text-sm leading-6 text-muted">{feature.detail}</p></article>)}</div>
       </section>
 
-      <section className="grid grid-cols-[1fr_auto] items-center gap-6 rounded-3xl bg-ink p-8 text-surface max-[700px]:grid-cols-1 max-[700px]:p-6"><div><h2 className="m-0 text-3xl font-black">Built for the restaurant—not a personal profile.</h2><p className="mb-0 mt-3 max-w-3xl text-sm leading-6 opacity-75">Restaurant posts, reservations, analytics, offers, teams, and future club members remain restaurant-owned. Staff use their FindEat identity for secure access, while all business activity stays separate and attributable in the management workspace.</p></div>{!active ? <button disabled={requesting || requested} className="min-h-12 whitespace-nowrap rounded-xl border-0 bg-accent px-5 font-black text-white disabled:opacity-60" onClick={() => void requestUpgrade()}>{requested ? "Request received" : "Request Business Pro"}</button> : <CrownSimpleIcon size={44} weight="fill" className="text-amber-300" />}</section>
+      <section className="grid grid-cols-[1fr_auto] items-center gap-6 rounded-3xl bg-ink p-8 text-surface max-[700px]:grid-cols-1 max-[700px]:p-6"><div><h2 className="m-0 text-3xl font-black">Built for the restaurant—not a personal profile.</h2><p className="mb-0 mt-3 max-w-3xl text-sm leading-6 opacity-75">Restaurant posts, reservations, analytics, offers, teams, and future club members remain restaurant-owned. Staff use their Rpik identity for secure access, while all business activity stays separate and attributable in the management workspace.</p></div>{!active ? <button disabled={requesting || requested} className="min-h-12 whitespace-nowrap rounded-xl border-0 bg-accent px-5 font-black text-white disabled:opacity-60" onClick={() => void requestUpgrade()}>{requested ? "Request received" : "Request Business Pro"}</button> : <CrownSimpleIcon size={44} weight="fill" className="text-amber-300" />}</section>
     </div>
   );
 }

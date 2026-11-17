@@ -4,7 +4,7 @@ import { Platform } from "react-native";
 import type {
   VisitDetectionMode,
   VisitDetectionPreferences,
-} from "@findeat/types";
+} from "@rpik/types";
 import { api } from "@/lib/api";
 import { getSharedForegroundLocation } from "@/lib/location/foregroundLocation";
 import {

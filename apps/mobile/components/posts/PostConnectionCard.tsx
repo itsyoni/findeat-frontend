@@ -1,7 +1,7 @@
 import Text from "@/components/common/AppText";
 import DirectionalIcon from "@/components/common/icons/DirectionalIcon";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import type { LinkedPost, PostType } from "@findeat/types";
+import type { LinkedPost, PostType } from "@rpik/types";
 import { router } from "expo-router";
 import {
   CaretDownIcon,

@@ -15,7 +15,7 @@ import ProfileDetailsEditor, {
 } from "@/components/profile/ProfileDetailsEditor";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
-import { getErrorMessage } from "@findeat/utils";
+import { getErrorMessage } from "@rpik/utils";
 import { uploadImage } from "@/lib/uploadImage";
 import { normalizeFrontCameraPhoto } from "@/lib/normalizeCameraPhoto";
 import SingleImageCropEditor, {

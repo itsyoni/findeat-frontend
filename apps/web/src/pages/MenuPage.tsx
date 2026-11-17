@@ -16,7 +16,7 @@ import { XIcon } from "@phosphor-icons/react/dist/csr/X";
 import { ForkKnifeIcon } from "@phosphor-icons/react/dist/csr/ForkKnife";
 import { MartiniIcon } from "@phosphor-icons/react/dist/csr/Martini";
 import { MagicWandIcon } from "@phosphor-icons/react/dist/csr/MagicWand";
-import type { Dish, Menu, MenuCollection, MenuSectionType } from "@findeat/types";
+import type { Dish, Menu, MenuCollection, MenuSectionType } from "@rpik/types";
 import { DishEditorModal } from "../components/DishEditorModal";
 import { DishFoodTags } from "../components/DishFoodTags";
 import { DishInsightsModal } from "../components/DishInsightsModal";
@@ -594,7 +594,7 @@ export function MenuPage({
           <p className="eyebrow [color:var(--accent)] [font-size:12px] [font-weight:800] [letter-spacing:0.12em] [margin:20px_0_8px] [.error-page-copy_&]:[margin:0_0_14px] [.error-page-copy>p:not(&)]:[max-width:570px] [.error-page-copy>p:not(&)]:[margin-bottom:0] [.error-page-copy>p:not(&)]:[color:var(--muted)] [.error-page-copy>p:not(&)]:[font-size:clamp(16px,_2vw,_19px)] [.error-page-copy>p:not(&)]:[line-height:1.65] max-[760px]:[.error-page-copy>p:not(&)]:[margin-inline:auto] [.legal-hero_&]:[margin-top:0] [.legal-hero>p:not(&):not(.legal-effective)]:[color:#625d56] [.legal-hero>p:not(&):not(.legal-effective)]:[font-size:16px] [.legal-hero>p:not(&):not(.legal-effective)]:[line-height:1.75] [.deletion-hero_&]:[margin-top:0] [.admin-monitor-card-heading_&]:[margin:0_0_5px] [.premium-title_&]:[margin-bottom:8px] max-[650px]:[.messages-heading_&]:[display:none] dark:[.legal-hero>p:not(&):not(.legal-effective)]:[color:#bcb5ac] [.restaurant-badges-page_&]:[color:#ff7255] [.restaurant-badges-page_&]:[font-size:12px] [.restaurant-badges-page_&]:[font-weight:800] [.restaurant-badges-page_&]:[letter-spacing:0.14em] [.restaurant-badges-page_&]:[text-transform:uppercase]">RESTAURANT MENU</p>
           <h2>Menu</h2>
           <p className="muted [.login-card>&]:[line-height:1.55] [color:var(--muted)] max-[650px]:[.messages-heading_&]:[display:none] max-[800px]:[.support-admin-content_.support-heading_&]:[display:none]">
-            Build the menu customers see on your FindEat profile.
+            Build the menu customers see on your Rpik profile.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 max-[520px]:grid max-[520px]:w-full max-[520px]:grid-cols-2">

@@ -49,7 +49,7 @@ if (command === "check") {
   if (mismatches.length) {
     throw new Error(`Mobile version mismatch: app.json is ${current}; ${mismatches.join("; ")}`);
   }
-  console.log(`FindEat mobile version ${current} is synchronized.`);
+  console.log(`Rpik mobile version ${current} is synchronized.`);
   process.exit(0);
 }
 
@@ -57,7 +57,7 @@ const next = command === "set" ? requestedVersion : nextVersion(current, command
 if (!next || !semverPattern.test(next)) {
   throw new Error("Provide a version in major.minor.patch format, for example 1.2.0");
 }
-if (next === current) throw new Error(`FindEat is already at version ${current}`);
+if (next === current) throw new Error(`Rpik is already at version ${current}`);
 
 appJson.expo.version = next;
 mobilePackage.version = next;
@@ -72,4 +72,4 @@ await Promise.all([
   writeFile(files.lock, `${JSON.stringify(lock, null, 2)}\n`),
 ]);
 
-console.log(`FindEat mobile version updated: ${current} → ${next}`);
+console.log(`Rpik mobile version updated: ${current} → ${next}`);

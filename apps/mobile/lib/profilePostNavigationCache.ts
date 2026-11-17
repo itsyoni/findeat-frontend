@@ -1,4 +1,4 @@
-import type { Post, PostType } from "@findeat/types/post";
+import type { Post, PostType } from "@rpik/types/post";
 
 const profilePostNavigationCache = new Map<string, Post[]>();
 

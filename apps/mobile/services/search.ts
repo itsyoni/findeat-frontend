@@ -1,7 +1,7 @@
 import { api } from "@/lib/api";
 import { mergeRestaurantSearchResults } from "@/lib/restaurantSearchResults";
-import { sortSearchResults } from "@findeat/utils";
-import type { SearchEntityType, SearchResultItem } from "@findeat/types";
+import { sortSearchResults } from "@rpik/utils";
+import type { SearchEntityType, SearchResultItem } from "@rpik/types";
 
 export async function refreshRecentSearchItems(
   items: SearchResultItem[],
@@ -20,7 +20,7 @@ export async function refreshRecentSearchItems(
           };
         }
 
-        // Google-only suggestions have no FindEat profile to refresh yet.
+        // Google-only suggestions have no Rpik profile to refresh yet.
         if (item.type === "RESTAURANT" && !item.restaurantSuggestion) {
           const restaurant = await api.restaurants.get(item.id);
           return {
@@ -145,7 +145,7 @@ export async function searchChatTargets(
 ): Promise<SearchResultItem[]> {
   const [users, restaurants] = await Promise.all([
     api.users.search(query),
-    api.restaurants.searchFindEat(query),
+    api.restaurants.searchRpik(query),
   ]);
 
   const mappedUsers: SearchResultItem[] = users.map((user) => ({

@@ -9,11 +9,11 @@ import Tabs from "@/components/common/Tabs";
 import RelationshipActionButton from "@/components/profile/RelationshipActionButton";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
-import { ConnectionItem, UserRelationship } from "@findeat/types";
+import { ConnectionItem, UserRelationship } from "@rpik/types";
 import {
   getNextRelationshipAfterToggle,
   shouldRemoveFollowRelationship,
-} from "@findeat/utils";
+} from "@rpik/utils";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, TouchableOpacity, View } from "react-native";

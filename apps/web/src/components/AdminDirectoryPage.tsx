@@ -11,7 +11,7 @@ import type {
   AdminDirectorySearchRestaurant,
   AdminDirectorySearchResult,
   AdminDirectorySearchUser,
-} from "@findeat/types";
+} from "@rpik/types";
 import { request } from "../lib/api";
 import { confirmAction } from "../lib/appConfirm";
 

@@ -1,4 +1,4 @@
-import type { KnownIssueStatus } from "@findeat/types";
+import type { KnownIssueStatus } from "@rpik/types";
 
 const knownIssueStatusLabel: Record<KnownIssueStatus, string> = {
   INVESTIGATING: "Investigating",

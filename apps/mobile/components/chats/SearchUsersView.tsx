@@ -6,7 +6,7 @@ import {
   getRecentSearches,
   removeRecentSearch,
 } from "@/lib/recentSearches";
-import { RecentSearchItem, UserSummary } from "@findeat/types";
+import { RecentSearchItem, UserSummary } from "@rpik/types";
 import { router } from "expo-router";
 import { XIcon } from "phosphor-react-native";
 import { useEffect, useState } from "react";

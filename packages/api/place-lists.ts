@@ -7,7 +7,7 @@ import type {
   PlaceListWriteInput,
   PlaceListItineraryAssignment,
   RestaurantPlaceLists,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createPlaceListsApi(api: AxiosInstance) {

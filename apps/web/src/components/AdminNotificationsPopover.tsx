@@ -7,7 +7,7 @@ import { LightbulbIcon } from "@phosphor-icons/react/dist/csr/Lightbulb";
 import { MapPinLineIcon } from "@phosphor-icons/react/dist/csr/MapPinLine";
 import { SealCheckIcon } from "@phosphor-icons/react/dist/csr/SealCheck";
 import { XIcon } from "@phosphor-icons/react/dist/csr/X";
-import type { AdminActivityItem, AdminDashboardSection } from "@findeat/types";
+import type { AdminActivityItem, AdminDashboardSection } from "@rpik/types";
 
 const icons = {
   SUPPORT: HeadsetIcon,
@@ -61,7 +61,7 @@ export function AdminNotificationsPopover({
       <div className="pointer-events-none fixed inset-0 z-40 hidden bg-[#171717]/45 backdrop-blur-lg max-[800px]:block max-[800px]:pointer-events-auto" aria-hidden="true" />
       <div className="notifications-popover [position:absolute] [z-index:50] [right:0] [top:calc(100%_+_12px)] [width:min(420px,calc(100vw_-_32px))] [max-height:min(620px,calc(100vh_-_104px))] [overflow:hidden] [border:1px_solid_var(--line)] [border-radius:20px] [background:var(--surface)] [box-shadow:0_24px_70px_#2f211429] [&_.restaurant-notification-list]:[max-height:calc(min(620px,100vh_-_104px)_-_70px)] [&_.restaurant-notification-list]:[overflow-y:auto] [&_.restaurant-notification-list]:[border:0] [&_.restaurant-notification-list]:[border-radius:0] [&_.restaurant-notification-list]:[box-shadow:none] [&_.restaurant-notification-row]:[min-height:76px] [&_.restaurant-notification-row]:[padding:12px_16px] [&_.notification-avatar]:[width:42px] [&_.notification-avatar]:[height:42px] max-[800px]:[position:fixed] max-[800px]:[top:72px] max-[800px]:[right:12px] max-[800px]:[left:12px] max-[800px]:[width:auto] max-[800px]:[max-height:calc(100vh_-_84px)] max-[800px]:[top:64px] max-[800px]:[bottom:12px] max-[800px]:[max-height:none] max-[600px]:[right:8px] max-[600px]:[bottom:8px] max-[600px]:[left:8px] max-[600px]:[border-radius:17px] admin-notifications-popover [width:min(430px,calc(100vw_-_32px))]" ref={rootRef} role="dialog" aria-modal="true" aria-label="Admin notifications">
       <div className="notifications-popover-heading [display:flex] [align-items:center] [justify-content:space-between] [gap:12px] [min-height:70px] [padding:14px_16px_13px_20px] [border-bottom:1px_solid_var(--line)] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[font-size:17px] [&_small]:[max-width:280px] [&_small]:[margin-top:3px] [&_small]:[overflow:hidden] [&_small]:[color:var(--muted)] [&_small]:[font-size:10px] [&_small]:[text-overflow:ellipsis] [&_small]:[white-space:nowrap]">
-        <div><strong>Admin notifications</strong><small>Open items across FindEat</small></div>
+        <div><strong>Admin notifications</strong><small>Open items across Rpik</small></div>
         <div className="flex shrink-0 items-center gap-1.5">
           {items.length > 0 ? (
             <>

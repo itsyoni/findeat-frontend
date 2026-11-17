@@ -1,5 +1,5 @@
 import { api } from "@/lib/api";
-import type { Profile } from "@findeat/types";
+import type { Profile } from "@rpik/types";
 import { useCallback, useEffect, useState } from "react";
 
 export function useUserProfile(id?: string) {

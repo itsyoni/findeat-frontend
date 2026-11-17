@@ -7,7 +7,7 @@ import {
   type RestaurantOpeningPeriod,
   type RestaurantOpeningTime,
   type RestaurantWeekday,
-} from "@findeat/types";
+} from "@rpik/types";
 import { CheersIcon } from "@phosphor-icons/react/dist/csr/Cheers";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown";
 import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";

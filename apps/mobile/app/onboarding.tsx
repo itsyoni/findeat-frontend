@@ -17,11 +17,11 @@ import {
   type OnboardingState,
   type OnboardingStep,
   type UserRelationship,
-} from "@findeat/types";
+} from "@rpik/types";
 import {
   getNextRelationshipAfterToggle,
   shouldRemoveFollowRelationship,
-} from "@findeat/utils";
+} from "@rpik/utils";
 import * as Haptics from "expo-haptics";
 import { BlurView } from "expo-blur";
 import { Camera } from "expo-camera";

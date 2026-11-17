@@ -1,5 +1,5 @@
 import { api } from '@/lib/api';
-import type { RestaurantPostSection, RestaurantPostsPage } from '@findeat/types';
+import type { RestaurantPostSection, RestaurantPostsPage } from '@rpik/types';
 import { useInfiniteQuery } from '@tanstack/react-query';
 
 export function useRestaurantPosts(

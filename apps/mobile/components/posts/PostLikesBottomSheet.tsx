@@ -2,7 +2,7 @@ import AppBottomSheet from "@/components/common/AppBottomSheet";
 import Avatar from "@/components/common/Avatar";
 import Text from "@/components/common/AppText";
 import { api } from "@/lib/api";
-import type { UserRelationship, UserSummary } from "@findeat/types";
+import type { UserRelationship, UserSummary } from "@rpik/types";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -13,7 +13,7 @@ import RelationshipActionButton from "@/components/profile/RelationshipActionBut
 import {
   getNextRelationshipAfterToggle,
   shouldRemoveFollowRelationship,
-} from "@findeat/utils";
+} from "@rpik/utils";
 import { useAuth } from "@/contexts/AuthContext";
 
 type LikeUser = UserSummary & { relationship: UserRelationship | null };

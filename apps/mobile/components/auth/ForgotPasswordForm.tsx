@@ -2,7 +2,7 @@ import { AppAlert as Alert } from "@/lib/appAlert";
 import Text from '@/components/common/AppText';
 import { TextInput } from '@/components/common';
 import { api } from '@/lib/api';
-import { getErrorMessage } from '@findeat/utils';
+import { getErrorMessage } from '@rpik/utils';
 import { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';

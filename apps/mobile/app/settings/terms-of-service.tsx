@@ -1,5 +1,5 @@
 import LegalDocumentScreen from "@/components/settings/LegalDocumentScreen";
-import { LEGAL_URLS, TERMS_OF_SERVICE } from "@findeat/legal";
+import { LEGAL_URLS, TERMS_OF_SERVICE } from "@rpik/legal";
 import { useTranslation } from "react-i18next";
 
 export default function TermsOfServiceScreen() {

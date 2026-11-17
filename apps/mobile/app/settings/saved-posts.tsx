@@ -5,7 +5,7 @@ import SettingsHeader from "@/components/settings/SettingsHeader";
 import useSettingsDirection from "@/components/settings/useSettingsDirection";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { Post, SavedPostAttribution } from "@findeat/types";
+import type { Post, SavedPostAttribution } from "@rpik/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import ProgressiveImage from "@/components/common/ProgressiveImage";
 import { router, useFocusEffect } from "expo-router";

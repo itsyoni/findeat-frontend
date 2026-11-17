@@ -1,4 +1,4 @@
-import type { CreatorImpactSummary } from "@findeat/types";
+import type { CreatorImpactSummary } from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createCreatorImpactApi(api: AxiosInstance) {

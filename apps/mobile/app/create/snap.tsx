@@ -43,7 +43,7 @@ import type {
   SnapTextOverlay,
   SoundSelection,
   ReviewInviteeDraft,
-} from "@findeat/types";
+} from "@rpik/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePostUpload } from "@/contexts/PostUploadContext";
 import { Image } from "expo-image";

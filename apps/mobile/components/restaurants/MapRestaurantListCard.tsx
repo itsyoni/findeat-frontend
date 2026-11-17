@@ -1,7 +1,7 @@
 import Avatar from "@/components/common/Avatar";
 import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import type { Restaurant } from "@findeat/types";
+import type { Restaurant } from "@rpik/types";
 import {
   BookmarkSimpleIcon,
   CheckCircleIcon,

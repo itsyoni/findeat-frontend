@@ -3,7 +3,7 @@ import Avatar from "@/components/common/Avatar";
 import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { DishDetails } from "@findeat/types";
+import type { DishDetails } from "@rpik/types";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { ForkKnifeIcon, HeartIcon, StarIcon } from "phosphor-react-native";
 import DirectionalIcon from "@/components/common/icons/DirectionalIcon";
@@ -15,7 +15,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { DishCompatibilityChips } from "@/components/restaurants/FoodCompatibility";
 import { AppAlert as Alert } from "@/lib/appAlert";
 import { publishDishFavoriteChange } from "@/lib/dishFavorites";
-import { getMobileCompatibleImageUrl } from "@findeat/utils";
+import { getMobileCompatibleImageUrl } from "@rpik/utils";
 import { userDisplayName, usernameLabel } from "@/lib/userIdentity";
 import DishPrice from "@/components/restaurants/DishPrice";
 

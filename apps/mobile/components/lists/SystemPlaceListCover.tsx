@@ -1,4 +1,4 @@
-import type { PlaceListSystemType } from "@findeat/types";
+import type { PlaceListSystemType } from "@rpik/types";
 import { LinearGradient } from "expo-linear-gradient";
 import {
   BookmarkSimpleIcon,

@@ -1,4 +1,4 @@
-import type { PostType } from "@findeat/types";
+import type { PostType } from "@rpik/types";
 
 export function filterPostsByType<T extends { type: PostType }>(
   posts: T[] | undefined,

@@ -4,7 +4,7 @@ import type {
   KnownIssueInput,
   KnownIssueSeverity,
   KnownIssueStatus,
-} from "@findeat/types";
+} from "@rpik/types";
 import { BugIcon, PlusIcon } from "@phosphor-icons/react";
 import { CustomDropdown } from "./CustomDropdown";
 import { KnownIssueStatusBadge } from "./known-issues/KnownIssueStatusBadge";

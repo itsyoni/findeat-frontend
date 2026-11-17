@@ -2,8 +2,8 @@ import Text from "@/components/common/AppText";
 import type {
   RestaurantResolvedOpeningHours as OpeningHours,
   RestaurantWeekday,
-} from "@findeat/types";
-import { RESTAURANT_WEEKDAYS } from "@findeat/types";
+} from "@rpik/types";
+import { RESTAURANT_WEEKDAYS } from "@rpik/types";
 import { CaretDownIcon, ClockIcon } from "phosphor-react-native";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";

@@ -1,7 +1,7 @@
 import Text from "@/components/common/AppText";
 import Avatar from "@/components/common/Avatar";
-import type { SearchResultItem } from "@findeat/types/search";
-import type { UserRelationship } from "@findeat/types";
+import type { SearchResultItem } from "@rpik/types/search";
+import type { UserRelationship } from "@rpik/types";
 import { View } from "react-native";
 import RestaurantBadge from "@/components/restaurants/RestaurantBadge";
 import { useTranslation } from "react-i18next";

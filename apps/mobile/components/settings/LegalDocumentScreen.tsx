@@ -1,7 +1,7 @@
 import Text from "@/components/common/AppText";
 import SettingsHeader from "@/components/settings/SettingsHeader";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import type { LegalDocument } from "@findeat/legal";
+import type { LegalDocument } from "@rpik/legal";
 import { Linking, ScrollView, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ArrowSquareOutIcon } from "phosphor-react-native";

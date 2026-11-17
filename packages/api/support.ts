@@ -2,7 +2,7 @@ import type { AxiosInstance } from "axios";
 import type {
   CreateSupportTicketInput,
   SupportTicket,
-} from "@findeat/types";
+} from "@rpik/types";
 
 export function createSupportApi(client: AxiosInstance) {
   return {

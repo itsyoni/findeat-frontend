@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import { CreateReviewDraft } from "@findeat/types/review";
+import { CreateReviewDraft } from "@rpik/types/review";
 import {
   FlatList,
   ScrollView,
@@ -12,7 +12,7 @@ import { AppButton, ThemedSafeAreaView } from "@/components/common";
 import DishCard from "../components/DishCard";
 import RestaurantBadge from "@/components/restaurants/RestaurantBadge";
 import PostVisibilitySelector from "@/components/posts/PostVisibilitySelector";
-import type { PostVisibility } from "@findeat/types";
+import type { PostVisibility } from "@rpik/types";
 import SaveDraftButton from "@/components/posts/SaveDraftButton";
 import { useTranslation } from "react-i18next";
 import Avatar from "@/components/common/Avatar";

@@ -4,7 +4,7 @@ import SettingsHeader from '@/components/settings/SettingsHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAppTheme } from '@/contexts/ThemeContext';
 import { api } from '@/lib/api';
-import type { ProductUpdate } from '@findeat/types';
+import type { ProductUpdate } from '@rpik/types';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ViewToken } from 'react-native';
 import { FlatList, Switch, View } from 'react-native';

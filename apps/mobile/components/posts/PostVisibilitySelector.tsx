@@ -1,6 +1,6 @@
 import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import type { PostVisibility } from "@findeat/types";
+import type { PostVisibility } from "@rpik/types";
 import {
   GlobeHemisphereWestIcon,
   LockIcon,

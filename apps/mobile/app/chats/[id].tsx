@@ -10,7 +10,7 @@ import {
   loadChatDraft,
   saveChatDraft,
 } from "@/lib/chatDrafts";
-import { Chat, Message, MessageSnap } from "@findeat/types/chat";
+import { Chat, Message, MessageSnap } from "@rpik/types/chat";
 import {
   router,
   Stack,
@@ -1779,7 +1779,7 @@ export default function ChatScreen() {
                                         numberOfLines={1}
                                         className="min-w-0 flex-1 font-bold text-black dark:text-white"
                                       >
-                                        {item.post.restaurant?.name ?? t("findEatPost")}
+                                        {item.post.restaurant?.name ?? t("rpikPost")}
                                       </Text>
                                       {item.post.restaurant?.name ? <RestaurantBadge /> : null}
                                     </View>

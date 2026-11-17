@@ -1,4 +1,4 @@
-# FindEat Business
+# Rpik Business
 
 Restaurant management dashboard for claimed restaurant owners and managers.
 

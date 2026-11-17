@@ -1,7 +1,7 @@
 import Avatar from '@/components/common/Avatar';
 import AppBottomSheet from '@/components/common/AppBottomSheet';
 import FullScreenImageViewer from '@/components/common/FullScreenImageViewer';
-import { Restaurant } from '@findeat/types';
+import { Restaurant } from '@rpik/types';
 import { router } from 'expo-router';
 import { CalendarCheckIcon, ChatCircleIcon, DotsThreeIcon, FireIcon, MapPinIcon, NotePencilIcon } from 'phosphor-react-native';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
@@ -143,7 +143,7 @@ export default function RestaurantHeader({ restaurant, loading = false, onToggle
     : reservation?.provider === 'TABIT'
       ? 'Tabit'
       : reservation?.provider === 'FINDEAT'
-        ? 'FindEat'
+        ? 'Rpik'
       : reservation?.provider === 'OTHER'
         ? t('externalBookingProvider')
         : null;

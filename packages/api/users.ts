@@ -7,7 +7,7 @@ import type {
   UserRelationship,
   UserSearchResult,
   FollowSuggestion,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createUsersApi(api: AxiosInstance) {

@@ -1,4 +1,4 @@
-import type { Post } from "@findeat/types";
+import type { Post } from "@rpik/types";
 import { Image } from "expo-image";
 
 const scheduled = new Set<string>();

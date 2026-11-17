@@ -13,8 +13,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
 import { uploadImage } from "@/lib/uploadImage";
-import type { Dish, Post, ReviewItem } from "@findeat/types";
-import type { ReviewDishFormDraft } from "@findeat/types/review";
+import type { Dish, Post, ReviewItem } from "@rpik/types";
+import type { ReviewDishFormDraft } from "@rpik/types/review";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {

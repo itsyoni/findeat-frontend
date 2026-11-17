@@ -5,7 +5,7 @@ import SearchBar from "@/components/common/inputs/SearchBar";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
 import { getSuggestedFriends, searchFriends } from "@/services/search";
-import type { SearchResultItem } from "@findeat/types/search";
+import type { SearchResultItem } from "@rpik/types/search";
 import { router, Stack } from "expo-router";
 import {
   CheckCircleIcon,

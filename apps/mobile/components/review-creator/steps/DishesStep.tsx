@@ -4,7 +4,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import type {
   ReviewDishDraft,
   ReviewDishFormDraft,
-} from "@findeat/types/review";
+} from "@rpik/types/review";
 import {
   ForkKnifeIcon,
   PlusCircleIcon,

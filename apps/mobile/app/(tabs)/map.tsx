@@ -28,8 +28,8 @@ import {
   RestaurantHotspotActivity,
   RestaurantHotspotActivityItem,
   RestaurantBadgeKey,
-} from "@findeat/types";
-import type { MapViewMode } from "@findeat/types";
+} from "@rpik/types";
+import type { MapViewMode } from "@rpik/types";
 import type { LocationObject } from "expo-location";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -1366,7 +1366,7 @@ export default function MapScreen() {
   function mapSearchResultKey(result: MapSearchResult) {
     if (isMapAreaResult(result)) return `area-${result.googlePlaceId}`;
     return result.source === "FINDEAT"
-      ? `findeat-${result.restaurant.id}`
+      ? `rpik-${result.restaurant.id}`
       : `google-${result.googlePlaceId}`;
   }
 

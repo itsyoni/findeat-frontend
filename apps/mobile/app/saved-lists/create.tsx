@@ -8,7 +8,7 @@ import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
 import { uploadImage } from "@/lib/uploadImage";
 import * as ImagePicker from "expo-image-picker";
-import type { PlaceListEventType } from "@findeat/types";
+import type { PlaceListEventType } from "@rpik/types";
 import { router, Stack } from "expo-router";
 import {
   CalendarBlankIcon,

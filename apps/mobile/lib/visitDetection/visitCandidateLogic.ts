@@ -1,5 +1,5 @@
-import type { RestaurantVisitCandidate } from "@findeat/types";
-import type { VisitDetectionMode } from "@findeat/types";
+import type { RestaurantVisitCandidate } from "@rpik/types";
+import type { VisitDetectionMode } from "@rpik/types";
 import {
   VISIT_CANDIDATE_STALE_MS,
   VISIT_CANDIDATE_RETENTION_MS,

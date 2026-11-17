@@ -11,7 +11,7 @@ import type {
   SocialAuthInput,
   SocialAuthResult,
   AuthTokens,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createAuthApi(api: AxiosInstance) {

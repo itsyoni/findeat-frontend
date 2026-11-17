@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import type { Profile } from "@findeat/types";
+import type { Profile } from "@rpik/types";
 import { useTranslation } from "react-i18next";
 import { getProfileTagLabel } from "./ProfileTagPickerPage";
 

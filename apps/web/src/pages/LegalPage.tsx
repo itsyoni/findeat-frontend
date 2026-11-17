@@ -3,8 +3,8 @@ import {
   LEGAL_URLS,
   PRIVACY_POLICY,
   TERMS_OF_SERVICE,
-} from "@findeat/legal";
-import type { LegalDocument } from "@findeat/legal";
+} from "@rpik/legal";
+import type { LegalDocument } from "@rpik/legal";
 import type { LegalPageKind } from "../lib/legalRoutes";
 
 function LegalHeader({ active }: { active: LegalPageKind }) {
@@ -14,7 +14,7 @@ function LegalHeader({ active }: { active: LegalPageKind }) {
     <header className="sticky top-0 z-40 grid h-19 w-full grid-cols-[1fr_auto_1fr] items-center border-b border-[#e7e2db] bg-[#fffdfa]/95 px-11 backdrop-blur-lg dark:border-line dark:bg-surface/95 max-[820px]:grid-cols-[1fr_auto] max-[820px]:px-5">
       <a className="inline-flex items-center justify-self-start gap-2.5 text-ink no-underline" href="/">
         <span className="grid size-9 place-items-center rounded-xl bg-ink text-[19px] font-black text-[#faf9f6]">F</span>
-        <strong className="text-lg tracking-[-.02em]">FindEat</strong>
+        <strong className="text-lg tracking-[-.02em]">Rpik</strong>
       </a>
       <nav className="flex items-center gap-1 max-[820px]:hidden" aria-label="Legal pages">
         <a className={navClass(active === "privacy")} href="/privacy">
@@ -40,7 +40,7 @@ function LegalHeader({ active }: { active: LegalPageKind }) {
 function LegalFooter() {
   return (
     <footer className="grid min-h-25 grid-cols-[auto_1fr_auto] items-center gap-4 border-t border-line bg-[#171717] px-11 py-6 text-[#faf9f6] max-[820px]:grid-cols-1 max-[820px]:px-5.5">
-      <strong>FindEat</strong>
+      <strong>Rpik</strong>
       <span className="text-xs text-[#aaa39b]">Find places worth sharing.</span>
       <nav className="flex gap-1.25 max-[820px]:flex-wrap" aria-label="Footer legal links">
         <a className="px-2.5 py-2 text-[11px] font-bold text-[#d8d2cb] no-underline hover:bg-white/5 hover:text-[#faf9f6] max-[820px]:pl-0 max-[820px]:pr-3.5" href={LEGAL_URLS.privacy}>Privacy Policy</a>
@@ -59,7 +59,7 @@ function DocumentPage({
   document: LegalDocument;
 }) {
   useEffect(() => {
-    document.title = `${legalDocument.title} | FindEat`;
+    document.title = `${legalDocument.title} | Rpik`;
   }, [legalDocument.title]);
 
   return (
@@ -79,7 +79,7 @@ function DocumentPage({
         </aside>
         <article className="min-w-0">
           <div className="mb-12 rounded-[30px] border border-[#e4ded5] bg-surface px-10.5 py-9.5 shadow-[0_24px_70px_#44351d0a] max-[820px]:rounded-3xl max-[820px]:px-6 max-[820px]:py-7">
-            <p className="mt-0 mb-2 text-xs font-extrabold tracking-[.12em] text-accent">FINDEAT LEGAL</p>
+            <p className="mt-0 mb-2 text-xs font-extrabold tracking-[.12em] text-accent">RPIK LEGAL</p>
             <h1 className="mb-2.5 max-w-170 text-[clamp(40px,6vw,66px)] leading-[.98] tracking-[-.055em]">{legalDocument.title}</h1>
             <p className="mt-0 mb-6.5 text-xs font-extrabold text-[#b46745]">
               Effective date: {legalDocument.effectiveDate}
@@ -115,7 +115,7 @@ function DocumentPage({
 
 function AccountDeletionPage() {
   useEffect(() => {
-    document.title = "Delete your FindEat account | FindEat";
+    document.title = "Delete your Rpik account | Rpik";
   }, []);
 
   return (
@@ -124,10 +124,10 @@ function AccountDeletionPage() {
       <main className="mx-auto w-full max-w-260 px-8.5 pt-19.5 pb-25 max-[820px]:px-4.5 max-[820px]:py-12">
         <section className="mb-10.5 max-w-185">
           <p className="mb-2 text-xs font-extrabold tracking-[.12em] text-accent">YOUR ACCOUNT, YOUR CHOICE</p>
-          <h1 className="mb-4.25 text-[clamp(43px,7vw,72px)] leading-[.96] tracking-[-.055em]">Delete your FindEat account</h1>
+          <h1 className="mb-4.25 text-[clamp(43px,7vw,72px)] leading-[.96] tracking-[-.055em]">Delete your Rpik account</h1>
           <p className="max-w-167.5 text-[17px] leading-[1.7] text-[#5f5a53] dark:text-muted">
             You can permanently delete your account and associated data from
-            the FindEat app. If you cannot access the app, you can submit a
+            the Rpik app. If you cannot access the app, you can submit a
             deletion request by email.
           </p>
         </section>
@@ -152,13 +152,13 @@ function AccountDeletionPage() {
             <span className="mb-4.5 inline-flex rounded-full bg-accent-soft px-2.25 py-1.25 text-[10px] font-black tracking-[.06em] text-accent uppercase">No app access?</span>
             <h2 className="mb-3.5 text-2xl tracking-[-.025em]">Request deletion by email</h2>
             <p className="text-sm leading-7 text-[#5f5a53] dark:text-muted">
-              Email us from the address connected to your FindEat account. Use
-              the subject “Delete my FindEat account” and include your
+              Email us from the address connected to your Rpik account. Use
+              the subject “Delete my Rpik account” and include your
               username.
             </p>
             <a
               className="my-1 mb-4.25 inline-flex rounded-[11px] bg-soft px-3.25 py-2.5 font-bold text-[#aa4f31] no-underline"
-              href="mailto:privacy@findeat.space?subject=Delete%20my%20FindEat%20account"
+              href="mailto:privacy@findeat.space?subject=Delete%20my%20Rpik%20account"
             >
               privacy@findeat.space
             </a>

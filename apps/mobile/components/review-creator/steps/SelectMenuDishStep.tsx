@@ -2,7 +2,7 @@ import { SkeletonList, TextInput , ThemedSafeAreaView } from "@/components/commo
 import Text from "@/components/common/AppText";
 import KeyboardAwareFormScrollView from "@/components/common/layout/KeyboardAwareFormScrollView";
 import { api } from "@/lib/api";
-import { Dish, Restaurant } from "@findeat/types";
+import { Dish, Restaurant } from "@rpik/types";
 import { useEffect, useMemo, useState } from "react";
 import {
   TouchableOpacity,

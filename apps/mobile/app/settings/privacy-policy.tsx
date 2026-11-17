@@ -1,5 +1,5 @@
 import LegalDocumentScreen from "@/components/settings/LegalDocumentScreen";
-import { LEGAL_URLS, PRIVACY_POLICY } from "@findeat/legal";
+import { LEGAL_URLS, PRIVACY_POLICY } from "@rpik/legal";
 import { useTranslation } from "react-i18next";
 
 export default function PrivacyPolicyScreen() {

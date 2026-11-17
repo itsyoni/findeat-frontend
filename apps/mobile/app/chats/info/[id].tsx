@@ -5,7 +5,7 @@ import RestaurantBadge from "@/components/restaurants/RestaurantBadge";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { Chat } from "@findeat/types";
+import type { Chat } from "@rpik/types";
 import { router, Stack, useFocusEffect, useLocalSearchParams } from "expo-router";
 import {
   ChatCircleIcon,

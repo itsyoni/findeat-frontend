@@ -1,4 +1,4 @@
-import type { LegalSection } from "@findeat/types";
+import type { LegalSection } from "@rpik/types";
 
 export type LegalDocument = {
   title: string;
@@ -14,10 +14,10 @@ export const LEGAL_URLS = {
 } as const;
 
 export const TERMS_OF_SERVICE: LegalDocument = {
-  title: "FindEat Terms of Service",
+  title: "Rpik Terms of Service",
   effectiveDate: "August 11, 2026",
   introduction: [
-    'These Terms of Service ("Terms") govern your use of the FindEat mobile application, website, restaurant-management tools, and related services (collectively, the "Service").',
+    'These Terms of Service ("Terms") govern your use of the Rpik mobile application, website, restaurant-management tools, and related services (collectively, the "Service").',
     "By creating an account, accessing, or using the Service, you agree to these Terms. If you do not agree, do not use the Service.",
   ],
   sections: [
@@ -44,14 +44,14 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       title: "3. Restaurant profiles and business accounts",
       paragraphs: [
         "Restaurant information may come from restaurant owners, public sources, third-party place providers, and community contributions. A restaurant representative may request to claim a restaurant profile and may be asked to provide verification information.",
-        "A claimed restaurant may publish official content and manage business information, menus, and messages. Claim approval does not mean that FindEat endorses the restaurant or guarantees the accuracy of its information.",
+        "A claimed restaurant may publish official content and manage business information, menus, and messages. Claim approval does not mean that Rpik endorses the restaurant or guarantees the accuracy of its information.",
       ],
     },
     {
       title: "4. Your content",
       paragraphs: [
         "You retain ownership of the photos, videos, reviews, captions, comments, messages, menu information, and other material you submit to the Service.",
-        "You grant FindEat a worldwide, non-exclusive, royalty-free, sublicensable license to host, store, reproduce, display, format, transmit, and distribute your content only as needed to operate, improve, secure, and promote the Service. This license is subject to your privacy and visibility choices and ends when the content is deleted, except where copies must remain for a limited time in backups or where content was lawfully shared and retained by another user.",
+        "You grant Rpik a worldwide, non-exclusive, royalty-free, sublicensable license to host, store, reproduce, display, format, transmit, and distribute your content only as needed to operate, improve, secure, and promote the Service. This license is subject to your privacy and visibility choices and ends when the content is deleted, except where copies must remain for a limited time in backups or where content was lawfully shared and retained by another user.",
         "You represent that you have the rights and permissions needed to submit your content and to grant this license.",
       ],
     },
@@ -88,21 +88,21 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       title: "8. Intellectual property",
       paragraphs: [
-        "The Service, including its software, design, branding, and FindEat name and logo, is owned by or licensed to FindEat and is protected by applicable law.",
+        "The Service, including its software, design, branding, and Rpik name and logo, is owned by or licensed to Rpik and is protected by applicable law.",
         "These Terms do not give you permission to copy, modify, distribute, sell, or reverse engineer the Service except where applicable law does not allow that restriction.",
       ],
     },
     {
       title: "9. Maps, restaurant information, food, and allergens",
       paragraphs: [
-        "Restaurant addresses, opening hours, menus, prices, ratings, dietary tags, allergen indicators, and map information may be incomplete, delayed, or inaccurate. Restaurants can change ingredients and preparation methods without updating FindEat.",
-        "FindEat does not provide medical, nutritional, food-safety, or allergy advice. Always confirm critical information directly with the restaurant, particularly if you have an allergy or dietary restriction.",
+        "Restaurant addresses, opening hours, menus, prices, ratings, dietary tags, allergen indicators, and map information may be incomplete, delayed, or inaccurate. Restaurants can change ingredients and preparation methods without updating Rpik.",
+        "Rpik does not provide medical, nutritional, food-safety, or allergy advice. Always confirm critical information directly with the restaurant, particularly if you have an allergy or dietary restriction.",
       ],
     },
     {
       title: "10. Third-party services",
       paragraphs: [
-        "The Service may display information from or link to third-party services, maps, websites, app stores, or restaurants. Their services and terms are separate from ours, and FindEat is not responsible for third-party content or practices.",
+        "The Service may display information from or link to third-party services, maps, websites, app stores, or restaurants. Their services and terms are separate from ours, and Rpik is not responsible for third-party content or practices.",
         "GIF search and GIF media are provided through GIPHY. When you use GIF features, GIPHY's API Terms of Service and Privacy Policy apply to GIPHY's processing and content.",
       ],
     },
@@ -123,14 +123,14 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       title: "13. Disclaimers",
       paragraphs: [
-        'To the fullest extent permitted by law, the Service is provided "as is" and "as available." FindEat disclaims implied warranties of merchantability, fitness for a particular purpose, non-infringement, and accuracy.',
+        'To the fullest extent permitted by law, the Service is provided "as is" and "as available." Rpik disclaims implied warranties of merchantability, fitness for a particular purpose, non-infringement, and accuracy.',
         "Nothing in these Terms excludes a warranty or right that cannot lawfully be excluded.",
       ],
     },
     {
       title: "14. Limitation of liability",
       paragraphs: [
-        "To the fullest extent permitted by law, FindEat will not be liable for indirect, incidental, special, consequential, or punitive damages, loss of data, lost profits, restaurant experiences, food safety issues, or harm caused by another user or third party.",
+        "To the fullest extent permitted by law, Rpik will not be liable for indirect, incidental, special, consequential, or punitive damages, loss of data, lost profits, restaurant experiences, food safety issues, or harm caused by another user or third party.",
         "These limitations do not apply where liability cannot be limited under applicable law.",
       ],
     },
@@ -156,16 +156,16 @@ export const TERMS_OF_SERVICE: LegalDocument = {
 };
 
 export const PRIVACY_POLICY: LegalDocument = {
-  title: "FindEat Privacy Policy",
+  title: "Rpik Privacy Policy",
   effectiveDate: "August 14, 2026",
   introduction: [
-    'This Privacy Policy explains how FindEat ("FindEat", "we", "us", or "our") collects, uses, shares, and protects information when you use the FindEat mobile application, website, restaurant-management tools, and related services (collectively, the "Service").',
-    "FindEat is based in Israel. This policy applies to users, restaurant representatives, and visitors to our public web pages.",
+    'This Privacy Policy explains how Rpik ("Rpik", "we", "us", or "our") collects, uses, shares, and protects information when you use the Rpik mobile application, website, restaurant-management tools, and related services (collectively, the "Service").',
+    "Rpik is based in Israel. This policy applies to users, restaurant representatives, and visitors to our public web pages.",
   ],
   sections: [
     {
       title: "1. Information you provide",
-      paragraphs: ["Depending on how you use FindEat, you may provide:"],
+      paragraphs: ["Depending on how you use Rpik, you may provide:"],
       bullets: [
         "Account information, including email address, username, display name, encrypted password, language, and account settings.",
         "Optional profile information, including biography, profile and cover images, birthday, pronouns, allergies, dietary restrictions, food preferences, and favorite cuisines.",
@@ -191,7 +191,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     {
       title: "3. Device permissions",
       paragraphs: [
-        "FindEat requests device access only when it supports a feature you choose to use. You can manage permissions in FindEat settings and your device settings.",
+        "Rpik requests device access only when it supports a feature you choose to use. You can manage permissions in Rpik settings and your device settings.",
       ],
       bullets: [
         "Location: with permission, precise or approximate location may be processed to show nearby restaurants, calculate distance, center the map, and improve local suggestions. If you separately enable Visit Detection, your device may also monitor regions around a limited set of nearby restaurants in the background to recognize a likely visit and remind you afterwards. You can search manually without location access and disable Visit Detection at any time.",
@@ -212,7 +212,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         "When you enable Visit Detection, process restaurant-region entry and exit events on your device to decide whether to offer a post or review reminder after a likely visit.",
         "Provide support, respond to reports, moderate content, prevent abuse, and enforce our Terms.",
         "Maintain, troubleshoot, analyze, and improve the Service.",
-        "Comply with legal obligations and protect users, FindEat, and third parties.",
+        "Comply with legal obligations and protect users, Rpik, and third parties.",
       ],
     },
     {
@@ -230,7 +230,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         "With other users: profile details and content are shown according to your account and post visibility. Messages are shared with their recipients. Public restaurant reviews and aggregated activity may be visible to restaurant representatives.",
         "With collaborators: information in a shared folder, group conversation, or jointly managed restaurant is visible to authorized participants.",
         "With service providers: vendors process data for hosting, databases, media storage, email, maps and place search, push notifications, app distribution, web hosting, security, and support. These include providers such as Railway, Neon, Cloudflare, Resend, Mapbox, Google, Apple, Expo, and Vercel, as applicable.",
-        "With GIPHY: FindEat uses GIPHY to provide GIF search and GIF media in comments and chats. Search and media requests are sent directly from your device to GIPHY, which processes the related technical and usage information under its own Privacy Policy. GIPHY's Privacy Policy is available at https://support.giphy.com/hc/en-us/articles/360032872931-GIPHY-Privacy-Policy.",
+        "With GIPHY: Rpik uses GIPHY to provide GIF search and GIF media in comments and chats. Search and media requests are sent directly from your device to GIPHY, which processes the related technical and usage information under its own Privacy Policy. GIPHY's Privacy Policy is available at https://support.giphy.com/hc/en-us/articles/360032872931-GIPHY-Privacy-Policy.",
         "For legal and safety reasons: information may be disclosed when reasonably necessary to comply with law, respond to lawful requests, investigate fraud or abuse, enforce our Terms, or protect rights and safety.",
         "Business changes: information may be transferred as part of a merger, financing, acquisition, reorganization, or sale of assets, subject to appropriate safeguards.",
       ],
@@ -238,7 +238,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     {
       title: "7. Public and private content",
       paragraphs: [
-        "Public content may be seen and shared by anyone. Friends-only content is limited to eligible mutual connections, and private content is intended only for you, subject to necessary processing by FindEat and its service providers.",
+        "Public content may be seen and shared by anyone. Friends-only content is limited to eligible mutual connections, and private content is intended only for you, subject to necessary processing by Rpik and its service providers.",
         "Private messages are visible to conversation participants and are processed by our systems to deliver the conversation, support safety features, and respond to valid reports or legal requirements.",
       ],
     },
@@ -247,9 +247,9 @@ export const PRIVACY_POLICY: LegalDocument = {
       paragraphs: [
         "We retain information while your account is active and as needed to provide the Service. A deactivated account remains stored so it can be reactivated, while its profile and content are hidden.",
         "Snaps are visible for up to 24 hours. Expired snap records and their uploaded media are removed through automated cleanup when the Service is active.",
-        "When you permanently delete your account, FindEat removes your profile details, posts, reviews, snaps, uploaded profile and content media, follows, saves, notifications, support requests, and restaurant-management access. Messages are marked deleted and comments are cleared so other users' conversations and threads remain understandable without identifying you.",
+        "When you permanently delete your account, Rpik removes your profile details, posts, reviews, snaps, uploaded profile and content media, follows, saves, notifications, support requests, and restaurant-management access. Messages are marked deleted and comments are cleared so other users' conversations and threads remain understandable without identifying you.",
         "Temporary copies may remain in backups until they are overwritten. We may retain limited security, fraud-prevention, transaction, or legal records when reasonably necessary or required by law.",
-        "Visit Detection candidates—including the restaurant, approximate entry and exit times, duration, and reminder state—are kept locally on your device. Restaurants you mute from these reminders are stored with your account so the preference follows you across devices. FindEat does not use this feature to store a route history, home, or workplace.",
+        "Visit Detection candidates—including the restaurant, approximate entry and exit times, duration, and reminder state—are kept locally on your device. Restaurants you mute from these reminders are stored with your account so the preference follows you across devices. Rpik does not use this feature to store a route history, home, or workplace.",
       ],
     },
     {
@@ -268,7 +268,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     {
       title: "10. International processing",
       paragraphs: [
-        "FindEat and its providers may process information in Israel, the European Economic Area, the United States, and other countries. Where required, we use appropriate contractual or legal safeguards for international transfers.",
+        "Rpik and its providers may process information in Israel, the European Economic Area, the United States, and other countries. Where required, we use appropriate contractual or legal safeguards for international transfers.",
       ],
     },
     {
@@ -280,7 +280,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     {
       title: "12. Children",
       paragraphs: [
-        "FindEat is not directed to children under 13, and we do not knowingly collect personal information from a child under 13. If you believe a child has provided information contrary to this policy, contact privacy@findeat.space.",
+        "Rpik is not directed to children under 13, and we do not knowingly collect personal information from a child under 13. If you believe a child has provided information contrary to this policy, contact privacy@findeat.space.",
       ],
     },
     {

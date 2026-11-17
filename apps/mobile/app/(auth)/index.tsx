@@ -512,7 +512,7 @@ export default function AuthIndexScreen() {
                     }}
                   />
                   <Text weight="black" style={{ color: "#F8F5EF", fontSize: 22 }}>
-                    FindEat
+                    Rpik
                   </Text>
                 </View>
               )}

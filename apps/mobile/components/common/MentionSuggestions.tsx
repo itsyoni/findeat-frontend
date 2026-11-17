@@ -2,7 +2,7 @@ import Avatar from "@/components/common/Avatar";
 import Text from "@/components/common/AppText";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
-import type { UserSummary } from "@findeat/types";
+import type { UserSummary } from "@rpik/types";
 import { useEffect, useMemo, useState } from "react";
 import { TouchableOpacity, View } from "react-native";
 

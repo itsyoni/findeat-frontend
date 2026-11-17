@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import type {
   AdminDashboardSection,
   BusinessDashboardSection,
-} from "@findeat/types";
+} from "@rpik/types";
 
 export const businessPaths: Record<BusinessDashboardSection, string> = {
   overview: "/home",

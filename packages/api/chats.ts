@@ -1,4 +1,4 @@
-import { Chat, Message, SendMessagePayload } from "@findeat/types";
+import { Chat, Message, SendMessagePayload } from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createChatsApi(api: AxiosInstance) {

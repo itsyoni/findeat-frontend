@@ -4,7 +4,7 @@ import TextInput from "@/components/common/inputs/AppTextInput";
 import { api } from "@/lib/api";
 import { getFreshDeviceLocation } from "@/lib/currentLocation";
 import { mergeRestaurantSearchResults } from "@/lib/restaurantSearchResults";
-import type { SelectedRestaurant } from "@findeat/types";
+import type { SelectedRestaurant } from "@rpik/types";
 import {
   CheckCircleIcon,
   MagnifyingGlassIcon,
@@ -30,7 +30,7 @@ type Props = {
 
 function itemKey(item: SelectedRestaurant) {
   return item.source === "FINDEAT"
-    ? `findeat-${item.restaurant.id}`
+    ? `rpik-${item.restaurant.id}`
     : `google-${item.googlePlaceId}`;
 }
 

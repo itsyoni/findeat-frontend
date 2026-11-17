@@ -6,12 +6,12 @@
     "allowSyntheticDefaultImports": true,
     "paths": {
       "@/*": ["./*"],
-      "@findeat/legal": ["../../packages/legal/index.ts"],
-      "@findeat/types": ["../../packages/types/index.ts"],
-      "@findeat/types/*": ["../../packages/types/*"],
-      "@findeat/utils/*": ["../../packages/utils/*"],
-      "@findeat/api": ["../../packages/api/index.ts"],
-      "@findeat/api/*": ["../../packages/api/*"]
+      "@rpik/legal": ["../../packages/legal/index.ts"],
+      "@rpik/types": ["../../packages/types/index.ts"],
+      "@rpik/types/*": ["../../packages/types/*"],
+      "@rpik/utils/*": ["../../packages/utils/*"],
+      "@rpik/api": ["../../packages/api/index.ts"],
+      "@rpik/api/*": ["../../packages/api/*"]
     }
   },
   "include": [

@@ -1,5 +1,5 @@
 import { ArrowClockwiseIcon, BugIcon } from "@phosphor-icons/react";
-import type { KnownIssue } from "@findeat/types";
+import type { KnownIssue } from "@rpik/types";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { KnownIssuesList } from "../components/known-issues/KnownIssuesList";
 import { PublicFeedbackDialog, type PublicFeedbackKind } from "../components/PublicFeedbackDialog";
@@ -25,7 +25,7 @@ export function KnownIssuesPage() {
   }, []);
 
   useEffect(() => {
-    document.title = "Known Issues | FindEat";
+    document.title = "Known Issues | Rpik";
     // Fetch once on route entry; subsequent retries are user initiated.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
@@ -39,7 +39,7 @@ export function KnownIssuesPage() {
       <header className="sticky top-0 z-40 flex min-h-19 flex-wrap items-center justify-between gap-3 border-b border-line bg-surface/95 px-5 py-3 backdrop-blur-lg sm:px-11">
         <a className="inline-flex items-center gap-2.5 text-ink no-underline" href="/">
           <span className="grid size-9 place-items-center rounded-xl bg-ink text-[19px] font-black text-surface">F</span>
-          <strong className="text-lg tracking-[-.02em]">FindEat</strong>
+          <strong className="text-lg tracking-[-.02em]">Rpik</strong>
         </a>
         <nav className="flex items-center gap-2 text-xs font-extrabold">
           <a className="rounded-xl px-3.5 py-2.5 text-muted no-underline hover:bg-soft hover:text-ink" href="/upcoming">Upcoming features</a>
@@ -52,10 +52,10 @@ export function KnownIssuesPage() {
           <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
             <BugIcon size={27} weight="duotone" />
           </span>
-          <p className="m-0 mt-5 text-xs font-black uppercase tracking-[.14em] text-accent">FindEat status</p>
+          <p className="m-0 mt-5 text-xs font-black uppercase tracking-[.14em] text-accent">Rpik status</p>
           <h1 className="m-0 mt-2 text-[clamp(38px,7vw,64px)] leading-none tracking-[-.055em]">Known Issues</h1>
           <p className="m-0 mt-4 max-w-2xl text-base leading-7 text-muted">
-            We’re tracking these issues and working on them. Report something new here and it will go directly to the FindEat team for review.
+            We’re tracking these issues and working on them. Report something new here and it will go directly to the Rpik team for review.
           </p>
           <div className="mt-6 flex flex-wrap gap-2.5">
             <button type="button" onClick={() => setFeedbackKind("BUG")} className="inline-flex items-center gap-2 rounded-xl border-0 bg-accent px-4 py-3 text-sm font-extrabold text-[#faf9f6]"><BugIcon size={18} weight="fill" /> Spotted a bug?</button>
@@ -98,7 +98,7 @@ export function KnownIssuesPage() {
         )}
       </main>
       <footer className="flex min-h-24 flex-wrap items-center justify-between gap-3 border-t border-line bg-[#171717] px-5 py-6 text-[#faf9f6] sm:px-11">
-        <div><strong>FindEat</strong><span className="ml-3 text-xs text-[#aaa39b]">Find places worth sharing.</span></div>
+        <div><strong>Rpik</strong><span className="ml-3 text-xs text-[#aaa39b]">Find places worth sharing.</span></div>
         <nav className="flex gap-4 text-xs font-bold"><a className="text-[#d8d2cb] no-underline" href="/privacy">Privacy</a><a className="text-[#d8d2cb] no-underline" href="/terms">Terms</a></nav>
       </footer>
       <PublicFeedbackDialog kind={feedbackKind} onClose={() => setFeedbackKind(null)} />

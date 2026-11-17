@@ -3,11 +3,11 @@ import Text from "@/components/common/AppText";
 import RelationshipActionButton from "@/components/profile/RelationshipActionButton";
 import { homeFeedQueryKey } from "@/hooks/useFeed";
 import { api } from "@/lib/api";
-import type { FollowSuggestion, UserRelationship } from "@findeat/types";
+import type { FollowSuggestion, UserRelationship } from "@rpik/types";
 import {
   getNextRelationshipAfterToggle,
   shouldRemoveFollowRelationship,
-} from "@findeat/utils";
+} from "@rpik/utils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useRef } from "react";

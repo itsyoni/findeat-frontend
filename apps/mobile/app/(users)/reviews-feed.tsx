@@ -5,7 +5,7 @@ import SharePostBottomSheet from "@/components/chats/share/SharePostBottomSheet"
 import ReviewFeed from "@/components/posts/review/ReviewFeed";
 import DirectionalIcon from "@/components/common/icons/DirectionalIcon";
 import { api } from "@/lib/api";
-import { Post } from "@findeat/types/post";
+import { Post } from "@rpik/types/post";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 

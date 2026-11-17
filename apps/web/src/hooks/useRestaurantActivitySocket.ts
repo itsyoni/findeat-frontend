@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { AppNotification } from "@findeat/types";
+import type { AppNotification } from "@rpik/types";
 import { io } from "socket.io-client";
 import { API_URL, getAccessToken } from "../lib/api";
 import { SOCKET_CLIENT_METADATA } from "../lib/socketMetadata";

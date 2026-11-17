@@ -3,7 +3,7 @@ import Text from "@/components/common/AppText";
 import DirectionalIcon from "@/components/common/icons/DirectionalIcon";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
-import type { Message } from "@findeat/types";
+import type { Message } from "@rpik/types";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { MagnifyingGlassIcon, StarIcon, XIcon } from "phosphor-react-native";
 import { useEffect, useState } from "react";

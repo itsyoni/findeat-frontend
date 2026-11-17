@@ -1,6 +1,6 @@
 import Text from "@/components/common/AppText";
 import Avatar from "@/components/common/Avatar";
-import { Post } from "@findeat/types/post";
+import { Post } from "@rpik/types/post";
 import { router } from "expo-router";
 import {
   ChatCircleIcon,

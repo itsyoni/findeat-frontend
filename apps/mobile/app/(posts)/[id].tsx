@@ -5,7 +5,7 @@ import SharePostBottomSheet from "@/components/chats/share/SharePostBottomSheet"
 import ContentFeed from "@/components/posts/content/ContentFeed";
 import ReviewFeed from "@/components/posts/review/ReviewFeed";
 import { api } from "@/lib/api";
-import { Post, PostType } from "@findeat/types/post";
+import { Post, PostType } from "@rpik/types/post";
 import {
   router,
   Stack,

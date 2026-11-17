@@ -10,7 +10,7 @@ import type {
   ReviewRecommendedFor,
   UserRelationship,
   UserSummary,
-} from "@findeat/types";
+} from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 function canonicalMediaDimension(value: number, fallback: number) {

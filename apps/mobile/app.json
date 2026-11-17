@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "FindEat",
+    "name": "Rpik",
     "slug": "mobile",
     "scheme": "findeat",
     "version": "1.20.0",
@@ -11,8 +11,8 @@
       "supportsTablet": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "FindEat uses your camera so you can capture food posts and profile photos.",
-        "NSPhotoLibraryUsageDescription": "FindEat uses your photo library so you can choose photos and short videos for posts and your profile."
+        "NSCameraUsageDescription": "Rpik uses your camera so you can capture food posts and profile photos.",
+        "NSPhotoLibraryUsageDescription": "Rpik uses your photo library so you can choose photos and short videos for posts and your profile."
       }
     },
     "android": {
@@ -47,12 +47,12 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/findeat-splash.png",
+          "image": "./assets/images/rpik-splash.png",
           "imageWidth": 260,
           "resizeMode": "contain",
           "backgroundColor": "#363535",
           "dark": {
-            "image": "./assets/images/findeat-splash.png",
+            "image": "./assets/images/rpik-splash.png",
             "backgroundColor": "#363535"
           }
         }
@@ -71,24 +71,24 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "FindEat uses your camera so you can capture photos and short videos for posts and Snaps.",
-          "microphonePermission": "FindEat uses your microphone only while you record a video with sound.",
+          "cameraPermission": "Rpik uses your camera so you can capture photos and short videos for posts and Snaps.",
+          "microphonePermission": "Rpik uses your microphone only while you record a video with sound.",
           "recordAudioAndroid": true
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "FindEat uses your photo library so you can choose photos and short videos for posts, reviews, dishes, and your profile.",
-          "cameraPermission": "FindEat uses your camera so you can capture photos for posts and reviews.",
-          "microphonePermission": "FindEat uses your microphone only while you record a video with sound."
+          "photosPermission": "Rpik uses your photo library so you can choose photos and short videos for posts, reviews, dishes, and your profile.",
+          "cameraPermission": "Rpik uses your camera so you can capture photos for posts and reviews.",
+          "microphonePermission": "Rpik uses your microphone only while you record a video with sound."
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "FindEat uses your photo library when you choose media for posts, reviews, dishes, Snaps, and your profile.",
-          "savePhotosPermission": "FindEat saves photos to your gallery only when you choose Save to gallery.",
+          "photosPermission": "Rpik uses your photo library when you choose media for posts, reviews, dishes, Snaps, and your profile.",
+          "savePhotosPermission": "Rpik saves photos to your gallery only when you choose Save to gallery.",
           "granularPermissions": [
             "photo"
           ]
@@ -97,9 +97,9 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "FindEat uses your location to show nearby restaurants, calculate distance, and recognize likely restaurant visits when enabled.",
-          "locationAlwaysAndWhenInUsePermission": "When Visit Detection is enabled, FindEat uses region monitoring to recognize likely restaurant visits and remind you afterwards, even when the app is not open.",
-          "locationAlwaysPermission": "When Visit Detection is enabled, FindEat uses region monitoring to recognize likely restaurant visits and remind you afterwards, even when the app is not open.",
+          "locationWhenInUsePermission": "Rpik uses your location to show nearby restaurants, calculate distance, and recognize likely restaurant visits when enabled.",
+          "locationAlwaysAndWhenInUsePermission": "When Visit Detection is enabled, Rpik uses region monitoring to recognize likely restaurant visits and remind you afterwards, even when the app is not open.",
+          "locationAlwaysPermission": "When Visit Detection is enabled, Rpik uses region monitoring to recognize likely restaurant visits and remind you afterwards, even when the app is not open.",
           "isIosBackgroundLocationEnabled": true,
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false

@@ -3,7 +3,7 @@ import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 type GetToken = () => string | null | Promise<string | null>;
 type RefreshAccessToken = () => Promise<string | null>;
 type RetryableRequestConfig = InternalAxiosRequestConfig & {
-  _findeatAuthRetry?: boolean;
+  _rpikAuthRetry?: boolean;
 };
 
 export function createApiClient(
@@ -52,13 +52,13 @@ export function createApiClient(
     if (
       error.response?.status !== 401 ||
       !config ||
-      config._findeatAuthRetry ||
+      config._rpikAuthRetry ||
       !refreshAccessToken
     ) {
       throw error;
     }
 
-    config._findeatAuthRetry = true;
+    config._rpikAuthRetry = true;
     const accessToken = await refreshAccessToken();
     if (!accessToken) throw error;
 

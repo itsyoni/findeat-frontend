@@ -5,7 +5,7 @@ import useSettingsDirection from "@/components/settings/useSettingsDirection";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { useToast } from "@/contexts/ToastContext";
 import { api } from "@/lib/api";
-import type { KnownIssue } from "@findeat/types";
+import type { KnownIssue } from "@rpik/types";
 import { router } from "expo-router";
 import { BugIcon, CheckCircleIcon } from "phosphor-react-native";
 import { useCallback, useEffect, useState } from "react";

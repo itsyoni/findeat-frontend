@@ -8,7 +8,7 @@ import { updatePostInFeedCache } from "@/hooks/useFeed";
 import { api } from "@/lib/api";
 import { pickReviewImage } from "@/lib/reviewImagePicker";
 import { uploadImage } from "@/lib/uploadImage";
-import type { Post, ReviewItem } from "@findeat/types";
+import type { Post, ReviewItem } from "@rpik/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import {

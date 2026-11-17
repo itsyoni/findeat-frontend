@@ -1,5 +1,5 @@
 import { api } from '@/lib/api';
-import type { NotificationsPage } from '@findeat/types';
+import type { NotificationsPage } from '@rpik/types';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 
 export const notificationsQueryKey = ['notifications'] as const;

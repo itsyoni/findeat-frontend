@@ -4,7 +4,7 @@ import SearchBar from "@/components/common/inputs/SearchBar";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { setPendingListLocation } from "@/lib/listLocationSelection";
 import { api } from "@/lib/api";
-import type { SelectedAddress } from "@findeat/types";
+import type { SelectedAddress } from "@rpik/types";
 import { router, useLocalSearchParams } from "expo-router";
 import { MapPinIcon } from "phosphor-react-native";
 import { useEffect, useState } from "react";

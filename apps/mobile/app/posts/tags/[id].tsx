@@ -3,7 +3,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { useToast } from "@/contexts/ToastContext";
 import { updatePostInFeedCache } from "@/hooks/useFeed";
 import { api } from "@/lib/api";
-import type { ReviewInviteeDraft } from "@findeat/types";
+import type { ReviewInviteeDraft } from "@rpik/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";

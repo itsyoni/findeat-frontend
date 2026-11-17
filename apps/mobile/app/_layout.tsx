@@ -317,7 +317,7 @@ function BrandedLaunchScreen() {
       }}
     >
       <Image
-        source={require("../assets/images/findeat-splash.png")}
+        source={require("../assets/images/rpik-splash.png")}
         contentFit="contain"
         style={{ width: "78%", maxWidth: 340, aspectRatio: 1 }}
       />
@@ -331,7 +331,7 @@ function BrandedLaunchScreen() {
           letterSpacing: 1.2,
         }}
       >
-        FindEat
+        Rpik
       </Text>
     </View>
   );

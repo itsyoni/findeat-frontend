@@ -1,4 +1,4 @@
-import type { SocialAuthInput } from "@findeat/types";
+import type { SocialAuthInput } from "@rpik/types";
 import { Platform } from "react-native";
 
 const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim();

@@ -21,10 +21,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     process.env.EXPO_PUBLIC_VISIT_DETECTION_DIAGNOSTICS_UI === "true";
 
   const name = isDevelopment
-    ? "FindEat Dev"
+    ? "Rpik Dev"
     : isPreview
-      ? "FindEat Preview"
-      : "FindEat";
+      ? "Rpik Preview"
+      : "Rpik";
 
   const bundleIdentifier = isDevelopment
     ? "com.itsyoni.findeat.dev"

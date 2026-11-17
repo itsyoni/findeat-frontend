@@ -8,7 +8,7 @@ import type {
   PlaceListSummary,
   PlaceSaveStatus,
   UserRestaurant,
-} from "@findeat/types";
+} from "@rpik/types";
 import { BottomSheetScrollView, BottomSheetTextInput } from "@gorhom/bottom-sheet";
 import { useQueryClient } from "@tanstack/react-query";
 import {

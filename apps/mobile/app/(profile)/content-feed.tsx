@@ -5,7 +5,7 @@ import { CommentsBottomSheet } from "@/components/common";
 import ContentFeedList from "@/components/posts/content/ContentFeed";
 import { useMyProfile } from "@/hooks/useMyProfile";
 import { api } from "@/lib/api";
-import { filterPostsByType } from "@findeat/utils";
+import { filterPostsByType } from "@rpik/utils";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import DirectionalIcon from "@/components/common/icons/DirectionalIcon";
 import { useCallback, useMemo, useState } from "react";

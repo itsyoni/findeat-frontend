@@ -3,7 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { api } from "@/lib/api";
 import { getSharedForegroundLocation } from "@/lib/location/foregroundLocation";
-import type { ActiveCountry } from "@findeat/types";
+import type { ActiveCountry } from "@rpik/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQueryClient } from "@tanstack/react-query";
 import * as Location from "expo-location";

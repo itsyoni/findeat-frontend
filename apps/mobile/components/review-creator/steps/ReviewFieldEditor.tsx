@@ -5,7 +5,7 @@ import type {
   CreateReviewDraft,
   ReviewExperienceTag,
   ReviewRecommendedFor,
-} from "@findeat/types";
+} from "@rpik/types";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import * as Haptics from "expo-haptics";
 import {

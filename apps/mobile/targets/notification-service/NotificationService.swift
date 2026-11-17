@@ -126,7 +126,7 @@ final class NotificationService: UNNotificationServiceExtension {
             content: content.body,
             speakableGroupName: nil,
             conversationIdentifier: data["conversationId"] as? String,
-            serviceName: "FindEat",
+            serviceName: "Rpik",
             sender: sender,
             attachments: nil
         )

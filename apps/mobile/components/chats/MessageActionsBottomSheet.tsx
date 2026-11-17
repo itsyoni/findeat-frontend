@@ -2,7 +2,7 @@ import AppBottomSheet from '@/components/common/AppBottomSheet';
 import Text from '@/components/common/AppText';
 import { useAppTheme } from '@/contexts/ThemeContext';
 import { useToast } from '@/contexts/ToastContext';
-import type { Message } from '@findeat/types';
+import type { Message } from '@rpik/types';
 import { BottomSheetView } from '@gorhom/bottom-sheet';
 import * as Clipboard from 'expo-clipboard';
 import { ArrowBendUpLeftIcon, CopyIcon, PencilSimpleIcon, StarIcon, TrashIcon, UserMinusIcon, UsersIcon } from 'phosphor-react-native';

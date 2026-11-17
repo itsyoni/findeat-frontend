@@ -25,7 +25,7 @@
   },
   "types": {
     "RESTAURANT_DISPUTE": "Check the restaurant on your post",
-    "MODERATION_ACTION": "FindEat took action on your content",
+    "MODERATION_ACTION": "Rpik took action on your content",
     "APPEAL_DECISION": "Your moderation appeal was reviewed",
     "FRIEND_POST": "{{name}} shared a new post",
     "POST_TAG": "{{name}} tagged you in a post",

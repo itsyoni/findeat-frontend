@@ -6,7 +6,7 @@ import SettingsHeader from '@/components/settings/SettingsHeader';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAppTheme } from '@/contexts/ThemeContext';
 import { api } from '@/lib/api';
-import { getErrorMessage } from '@findeat/utils';
+import { getErrorMessage } from '@rpik/utils';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WarningCircleIcon } from 'phosphor-react-native';

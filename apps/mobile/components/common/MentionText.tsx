@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import type { UserSummary } from "@findeat/types";
+import type { UserSummary } from "@rpik/types";
 import { router } from "expo-router";
 import type { ComponentProps } from "react";
 

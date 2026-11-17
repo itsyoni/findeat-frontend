@@ -4,7 +4,7 @@ import {
   COMMENT_PIN_LIMIT_ERROR,
   useComments,
 } from "@/hooks/useComments";
-import type { Comment } from "@findeat/types";
+import type { Comment } from "@rpik/types";
 import {
   BottomSheetFooter,
   type BottomSheetFooterProps,
@@ -42,7 +42,7 @@ import { api } from "@/lib/api";
 import MentionSuggestions from "./MentionSuggestions";
 import MentionText from "./MentionText";
 import { useToast } from "@/contexts/ToastContext";
-import { getErrorMessage } from "@findeat/utils";
+import { getErrorMessage } from "@rpik/utils";
 import GifPickerBottomSheet, { type GifSelection } from "./GifPickerBottomSheet";
 import AdaptiveGif from "./AdaptiveGif";
 import Animated, {

@@ -3,7 +3,7 @@ import type {
   MapPreferences,
   RestaurantMapFilter,
   RestaurantMapSort,
-} from "@findeat/types";
+} from "@rpik/types";
 
 export const DEFAULT_MAP_PREFERENCES: MapPreferences = {
   filter: "ALL",

@@ -5,7 +5,7 @@ import { Skeleton, SkeletonList, SkeletonPulse, ThemedSafeAreaView } from "@/com
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
 import { uploadImage } from "@/lib/uploadImage";
-import { Chat } from "@findeat/types/chat";
+import { Chat } from "@rpik/types/chat";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import {
   CameraIcon,

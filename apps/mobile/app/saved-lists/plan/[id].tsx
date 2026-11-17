@@ -13,7 +13,7 @@ import {
   setTripFolderReminder,
   type TripReminderSettings,
 } from "@/lib/tripReminders";
-import type { PlaceListDetail } from "@findeat/types";
+import type { PlaceListDetail } from "@rpik/types";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { LinearGradient } from "expo-linear-gradient";

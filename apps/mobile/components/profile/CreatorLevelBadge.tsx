@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import { getCreatorLevel } from "@findeat/types";
+import { getCreatorLevel } from "@rpik/types";
 import { MedalIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";
 import { TouchableOpacity } from "react-native";

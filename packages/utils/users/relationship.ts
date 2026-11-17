@@ -1,5 +1,5 @@
-import type { UserRelationship } from "@findeat/types";
-import type { SearchEntityType } from "@findeat/types";
+import type { UserRelationship } from "@rpik/types";
+import type { SearchEntityType } from "@rpik/types";
 
 export function isFollowingRelationship(
   relationship?: UserRelationship | null,

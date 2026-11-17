@@ -1,4 +1,4 @@
-import type { Sound } from "@findeat/types";
+import type { Sound } from "@rpik/types";
 import type { AxiosInstance } from "axios";
 
 export function createSoundsApi(api: AxiosInstance) {

@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import type { CityFilterLocation, SelectedRestaurant } from "@findeat/types";
+import type { CityFilterLocation, SelectedRestaurant } from "@rpik/types";
 
 export type MapRecentSearch = SelectedRestaurant | CityFilterLocation;
 

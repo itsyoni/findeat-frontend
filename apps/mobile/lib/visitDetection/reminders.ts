@@ -1,6 +1,6 @@
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
-import type { RestaurantVisitCandidate } from "@findeat/types";
+import type { RestaurantVisitCandidate } from "@rpik/types";
 import {
   VISIT_MAX_REMINDER_RETRIES,
   VISIT_NOTIFICATION_TYPE,

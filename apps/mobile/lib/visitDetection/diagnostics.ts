@@ -15,7 +15,7 @@ export {
 
 const VISIT_DETECTION_DIAGNOSTICS_ENABLED = true;
 const PREFIX = "[VisitDetection]";
-const STORAGE_KEY = "@findeat/visit-detection-diagnostics/v1";
+const STORAGE_KEY = "@rpik/visit-detection-diagnostics/v1";
 
 let storageQueue = Promise.resolve();
 

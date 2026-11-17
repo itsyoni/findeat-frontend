@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import type { DishCompatibility, Restaurant } from "@findeat/types";
+import type { DishCompatibility, Restaurant } from "@rpik/types";
 import {
   CheckCircleIcon,
   SparkleIcon,

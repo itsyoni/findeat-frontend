@@ -7,8 +7,8 @@ import {
   ReviewDishFormDraft,
   ReviewInviteeDraft,
   SelectedReviewDish,
-} from "@findeat/types/review";
-import type { PostVisibility, SelectedRestaurant } from "@findeat/types";
+} from "@rpik/types/review";
+import type { PostVisibility, SelectedRestaurant } from "@rpik/types";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { AppState, View } from "react-native";

@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import type {
   ReportReason,
   ReportTargetType,
-} from "@findeat/types";
+} from "@rpik/types";
 import { CheckCircleIcon, FlagIcon } from "phosphor-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

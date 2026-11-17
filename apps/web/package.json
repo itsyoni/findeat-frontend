@@ -16,9 +16,9 @@
     "version:set": "node ../../scripts/web-version.mjs set"
   },
   "dependencies": {
-    "@findeat/legal": "*",
-    "@findeat/types": "*",
     "@phosphor-icons/react": "^2.1.10",
+    "@rpik/legal": "*",
+    "@rpik/types": "*",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "socket.io-client": "^4.7.5"
@@ -26,6 +26,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.3",
+    "@types/esrecurse": "4.3.1",
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

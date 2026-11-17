@@ -1,4 +1,4 @@
-import { Chat } from "@findeat/types/chat";
+import { Chat } from "@rpik/types/chat";
 import { ChatCircleIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";
 import {

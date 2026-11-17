@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { KeyboardEvent } from "react";
-import type { RestaurantReview } from "@findeat/types";
+import type { RestaurantReview } from "@rpik/types";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { ChatCircleIcon } from "@phosphor-icons/react/dist/csr/ChatCircle";
 import { ForkKnifeIcon } from "@phosphor-icons/react/dist/csr/ForkKnife";

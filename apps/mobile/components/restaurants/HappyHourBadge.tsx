@@ -1,5 +1,5 @@
 import Text from "@/components/common/AppText";
-import type { Restaurant } from "@findeat/types";
+import type { Restaurant } from "@rpik/types";
 import { CheersIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";

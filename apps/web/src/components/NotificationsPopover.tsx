@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { AppNotification, BusinessDashboardSection, ManagedRestaurant } from '@findeat/types'
+import type { AppNotification, BusinessDashboardSection, ManagedRestaurant } from '@rpik/types'
 import { BellSlashIcon } from '@phosphor-icons/react/dist/csr/BellSlash'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 

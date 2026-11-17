@@ -63,7 +63,7 @@ import type {
   ReviewInviteeDraft,
   SelectedRestaurant,
   SoundSelection,
-} from "@findeat/types";
+} from "@rpik/types";
 import {
   CameraView,
   useCameraPermissions,

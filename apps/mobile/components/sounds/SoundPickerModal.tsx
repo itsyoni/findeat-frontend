@@ -2,7 +2,7 @@ import Text from "@/components/common/AppText";
 import { useAppTheme } from "@/contexts/ThemeContext";
 import { useActiveCountry } from "@/contexts/ActiveCountryContext";
 import { api } from "@/lib/api";
-import type { Sound, SoundSelection } from "@findeat/types";
+import type { Sound, SoundSelection } from "@rpik/types";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { preload, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";

@@ -1,4 +1,4 @@
-import type { PostVisibility } from "@findeat/types";
+import type { PostVisibility } from "@rpik/types";
 import { LockIcon, UsersThreeIcon } from "phosphor-react-native";
 
 type Props = {

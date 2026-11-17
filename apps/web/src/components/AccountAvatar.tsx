@@ -1,4 +1,4 @@
-import type { BusinessAccount } from '@findeat/types'
+import type { BusinessAccount } from '@rpik/types'
 
 export function AccountAvatar({ account }: { account: BusinessAccount }) {
   return account.avatarUrl

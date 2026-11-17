@@ -23,7 +23,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Reanimated, { FadeIn, FadeOut, ZoomIn, ZoomOut } from "react-native-reanimated";
 
-const GUIDE_ILLUSTRATION = require("@/assets/images/alerts/findeat-guide.png");
+const GUIDE_ILLUSTRATION = require("@/assets/images/alerts/rpik-guide.png");
 
 function inferredTone(request: AppAlertRequest | null, buttons: AlertButton[]) {
   if (request?.options?.tone) return request.options.tone;

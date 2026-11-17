@@ -6,7 +6,7 @@ import {
   type Menu,
   type RestaurantOpeningHours,
   type RestaurantFoodCertificationDetails,
-} from "@findeat/types";
+} from "@rpik/types";
 import { request, uploadImage } from "../lib/api";
 import { OpeningHoursEditor } from "../components/OpeningHoursEditor";
 import { normalizeOpeningHours } from "../components/openingHours";
@@ -450,7 +450,7 @@ export function ProfilePage({
             <div className="address-change-locked [display:flex] [align-items:center] [justify-content:space-between] [gap:18px] [padding:18px] [&_strong]:[margin:0] [&_p]:[margin:0] [&_p]:[margin-top:4px] [&_p]:[color:var(--muted)] [&_p]:[font-size:12px] max-[800px]:[align-items:flex-start] max-[800px]:[flex-direction:column]">
               <div>
                 <strong>Need to correct or change the address?</strong>
-                <p>Send a verified change request to FindEat administration.</p>
+                <p>Send a verified change request to Rpik administration.</p>
               </div>
               <button
                 type="button"

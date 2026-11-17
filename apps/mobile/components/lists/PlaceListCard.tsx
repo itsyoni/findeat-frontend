@@ -1,6 +1,6 @@
 import Text from "@/components/common/AppText";
 import Avatar from "@/components/common/Avatar";
-import type { PlaceListSummary } from "@findeat/types";
+import type { PlaceListSummary } from "@rpik/types";
 import ProgressiveImage from "@/components/common/ProgressiveImage";
 import { CalendarBlankIcon } from "phosphor-react-native";
 import { useTranslation } from "react-i18next";

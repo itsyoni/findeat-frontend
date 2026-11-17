@@ -3,7 +3,7 @@ import type {
   RestaurantVisitCandidate,
   VisitDetectionCandidate,
   VisitDetectionPreferences,
-} from "@findeat/types";
+} from "@rpik/types";
 
 const ACTIVE_USER_KEY = "findeat_visit_detection_active_user";
 const LANGUAGE_KEY = "findeat_visit_detection_language";

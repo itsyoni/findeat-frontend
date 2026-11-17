@@ -1,4 +1,4 @@
-import { Restaurant } from "@findeat/types";
+import { Restaurant } from "@rpik/types";
 import { View } from "react-native";
 import ProgressiveImage from "@/components/common/ProgressiveImage";
 import Text from "../common/AppText";

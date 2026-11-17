@@ -8,7 +8,7 @@ import { getSuggestedFriends, searchFriends } from "@/services/search";
 import type {
   ReviewInviteeDraft,
   SearchResultItem,
-} from "@findeat/types";
+} from "@rpik/types";
 import { CheckCircleIcon, UsersThreeIcon, XIcon } from "phosphor-react-native";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";

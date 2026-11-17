@@ -31,7 +31,7 @@ const errorContent: Record<
     eyebrow: "ACCESS DENIED",
     title: "This table isn’t yours.",
     description:
-      "You don’t have permission to open this area. If you think this is a mistake, ask a FindEat administrator for access.",
+      "You don’t have permission to open this area. If you think this is a mistake, ask a Rpik administrator for access.",
   },
   404: {
     eyebrow: "PAGE NOT FOUND",
@@ -49,7 +49,7 @@ const errorContent: Record<
     eyebrow: "TEMPORARILY UNAVAILABLE",
     title: "The kitchen is taking a break.",
     description:
-      "FindEat can’t reach the service right now. Check your connection or try again shortly.",
+      "Rpik can’t reach the service right now. Check your connection or try again shortly.",
   },
 };
 
@@ -92,20 +92,20 @@ export function ErrorPage({
   const content = errorContent[status];
 
   useEffect(() => {
-    document.title = `${status} · ${title ?? content.title} | FindEat`;
+    document.title = `${status} · ${title ?? content.title} | Rpik`;
     return () => {
-      document.title = "FindEat for Business";
+      document.title = "Rpik for Business";
     };
   }, [content.title, status, title]);
 
   return (
     <main className="relative isolate grid min-h-dvh grid-rows-[auto_1fr_auto] overflow-hidden bg-page px-[clamp(24px,5vw,72px)] pt-8 pb-6.5 text-ink before:absolute before:top-[-24vw] before:right-[-14vw] before:-z-2 before:size-[60vw] before:rounded-full before:bg-[radial-gradient(circle,color-mix(in_srgb,var(--accent)_17%,transparent),transparent_68%)] before:content-[''] after:absolute after:bottom-[-32vw] after:left-[-20vw] after:-z-2 after:size-[70vw] after:rounded-full after:bg-[radial-gradient(circle,color-mix(in_srgb,var(--warning)_12%,transparent),transparent_68%)] after:content-[''] max-[760px]:px-5.5 max-[760px]:pt-5.5 max-[760px]:pb-6">
       <div className="absolute inset-0 -z-1 bg-[linear-gradient(color-mix(in_srgb,var(--line)_58%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--line)_58%,transparent)_1px,transparent_1px)] bg-size-[56px_56px] opacity-40 [mask-image:linear-gradient(to_bottom,#0b0b0a,transparent_82%)]" aria-hidden="true" />
-      <a className="inline-flex items-center justify-self-start gap-2.75 text-ink no-underline" href="/" aria-label="FindEat home">
+      <a className="inline-flex items-center justify-self-start gap-2.75 text-ink no-underline" href="/" aria-label="Rpik home">
         <span className="grid size-11 place-items-center rounded-[15px] border border-line bg-surface shadow-panel">
-          <img className="size-7.75 object-contain" src="/findeat-favicon.svg" alt="" />
+          <img className="size-7.75 object-contain" src="/rpik-logo.png" alt="" />
         </span>
-        <strong className="text-[19px] tracking-[-.03em]">FindEat</strong>
+        <strong className="text-[19px] tracking-[-.03em]">Rpik</strong>
       </a>
 
       <section className="mx-auto grid w-full max-w-280 grid-cols-[minmax(0,1fr)_minmax(320px,.8fr)] items-center gap-[clamp(40px,7vw,110px)] py-13.5 max-[760px]:grid-cols-1 max-[760px]:gap-4 max-[760px]:py-11">

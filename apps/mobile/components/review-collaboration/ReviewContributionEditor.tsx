@@ -8,7 +8,7 @@ import {
   pickReviewImage,
   type ReviewImageSource,
 } from "@/lib/reviewImagePicker";
-import type { ReviewDishMedia } from "@findeat/types";
+import type { ReviewDishMedia } from "@rpik/types";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TouchableOpacity, View } from "react-native";
