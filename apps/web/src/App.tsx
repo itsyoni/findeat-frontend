@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
-import { DashboardPage } from './pages/DashboardPage'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { legalPageKind } from './lib/legalRoutes'
 import { PublicLegalPage } from './pages/LegalPage'
+import { LandingPage } from './pages/LandingPage'
 import { LoginPage } from './pages/LoginPage'
 import { navigateTo, usePathname } from './lib/navigation'
 import { invalidateRequestCache } from './lib/api'
@@ -10,6 +10,11 @@ import { ErrorPage } from './components/ErrorPage'
 import { KnownIssuesPage } from './pages/KnownIssuesPage'
 import { UpcomingFeaturesPage } from './pages/UpcomingFeaturesPage'
 import { BusinessProPage } from './pages/BusinessProPage'
+
+const DashboardPage = lazy(async () => {
+  const dashboard = await import('./pages/DashboardPage')
+  return { default: dashboard.DashboardPage }
+})
 
 export default function App() {
   const pathname = usePathname()
@@ -32,8 +37,8 @@ export default function App() {
     && !knownDashboardPath
 
   useEffect(() => {
-    if (legalPage || knownIssuesPage || upcomingFeaturesPage || publicBusinessProPage || notFound) return
-    if (authenticated && (pathname === '/' || pathname === '/login')) {
+    if (pathname === '/' || legalPage || knownIssuesPage || upcomingFeaturesPage || publicBusinessProPage || notFound) return
+    if (authenticated && pathname === '/login') {
       navigateTo('/home', true)
     } else if (!authenticated && pathname !== '/login') {
       navigateTo('/login', true)
@@ -47,6 +52,9 @@ export default function App() {
     navigateTo('/login', true)
   }, [])
 
+  if (pathname === '/') {
+    return <LandingPage />
+  }
   if (legalPage) {
     return <PublicLegalPage kind={legalPage} />
   }
@@ -79,7 +87,7 @@ export default function App() {
   }
 
   return authenticated
-    ? <DashboardPage onLogout={logout} />
+    ? <Suspense fallback={<p className="p-6" role="status">Loading dashboard…</p>}><DashboardPage onLogout={logout} /></Suspense>
     : <LoginPage onLogin={() => {
       setAuthenticated(true)
       navigateTo('/home', true)
