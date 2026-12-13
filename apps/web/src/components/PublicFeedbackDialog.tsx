@@ -59,7 +59,7 @@ export function PublicFeedbackDialog({ kind, onClose }: Props) {
             <div>
               <span className="mx-auto grid size-15 place-items-center rounded-2xl bg-success-soft text-success"><CheckCircleIcon size={34} weight="fill" /></span>
               <h2 className="mt-5 text-3xl">Thank you.</h2>
-              <p className="mx-auto max-w-sm leading-6 text-muted">Your {isBug ? "bug report" : "feature idea"} reached the Rpik team for review.</p>
+              <p className="mx-auto max-w-sm leading-6 text-muted">Your {isBug ? "bug report" : "feature idea"} reached the FindEat team for review.</p>
               <button type="button" onClick={onClose} className="mt-3 rounded-xl border-0 bg-ink px-6 py-3 font-extrabold text-surface">Done</button>
             </div>
           </div>
@@ -68,12 +68,12 @@ export function PublicFeedbackDialog({ kind, onClose }: Props) {
             <span className={`grid size-12 place-items-center rounded-2xl ${isBug ? "bg-danger-soft text-danger" : "bg-accent-soft text-accent"}`}>
               {isBug ? <BugIcon size={27} weight="duotone" /> : <LightbulbIcon size={27} weight="duotone" />}
             </span>
-            <p className="mt-5 mb-1 text-xs font-black uppercase tracking-[.12em] text-accent">Help shape Rpik</p>
+            <p className="mt-5 mb-1 text-xs font-black uppercase tracking-[.12em] text-accent">Help shape FindEat</p>
             <h2 id="feedback-dialog-title" className="m-0 text-3xl tracking-[-.035em]">{isBug ? "Spotted a bug?" : "Suggest a feature"}</h2>
-            <p className="mt-2 leading-6 text-muted">{isBug ? "Tell us what happened and what you expected instead." : "Tell us what would make Rpik more useful for you."}</p>
+            <p className="mt-2 leading-6 text-muted">{isBug ? "Tell us what happened and what you expected instead." : "Tell us what would make FindEat more useful for you."}</p>
             <form className="mt-6 grid gap-4" onSubmit={submit}>
               <label className="grid gap-2 text-sm font-bold">Short title
-                <input className="min-h-12 rounded-xl border border-line bg-surface-subtle px-3.5 text-ink outline-none focus:border-accent focus:ring-3 focus:ring-accent/15" value={subject} onChange={(event) => setSubject(event.target.value)} minLength={3} maxLength={120} required placeholder={isBug ? "What isn’t working?" : "What should Rpik add?"} />
+                <input className="min-h-12 rounded-xl border border-line bg-surface-subtle px-3.5 text-ink outline-none focus:border-accent focus:ring-3 focus:ring-accent/15" value={subject} onChange={(event) => setSubject(event.target.value)} minLength={3} maxLength={120} required placeholder={isBug ? "What isn’t working?" : "What should FindEat add?"} />
               </label>
               <label className="grid gap-2 text-sm font-bold">Details
                 <textarea className="min-h-34 resize-y rounded-xl border border-line bg-surface-subtle p-3.5 text-ink outline-none focus:border-accent focus:ring-3 focus:ring-accent/15" value={message} onChange={(event) => setMessage(event.target.value)} minLength={10} maxLength={5000} required placeholder="The more context you share, the better we can understand it." />
